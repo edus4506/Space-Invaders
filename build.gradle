@@ -3,7 +3,7 @@ plugins {
     id  'application'
 }
 
-group = 'com.tiago.hero'
+group = 'com.t04g06.spaceinvaders'
 version = '1.0-SNAPSHOT'
 
 repositories {
@@ -22,5 +22,5 @@ test {
 }
 
 application{
-    mainClass.set("App")
+    mainClass.set("com.t04g06.spaceinvaders.Application")
 }
