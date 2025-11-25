@@ -1,4 +1,4 @@
-package gamecore;
+package com.t04g06.spaceinvaders.controller;
 
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -9,7 +9,9 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 
-import screens.*;
+import com.t04g06.spaceinvaders.view.Level1Screen;
+import com.t04g06.spaceinvaders.view.MenuScreen;
+import com.t04g06.spaceinvaders.view.ScreenView;
 
 import java.io.IOException;
 
@@ -74,3 +76,4 @@ public class Game {
         }
     }
 }
+

@@ -1,4 +1,4 @@
-package gameobjects;
+package com.t04g06.spaceinvaders.model;
 
 import com.googlecode.lanterna.*;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -55,4 +55,3 @@ public class Space {
     }
 
 }
-

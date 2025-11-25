@@ -1,11 +1,10 @@
-package screens;
+package com.t04g06.spaceinvaders.view;
 
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-
-import gameobjects.*;
+import com.t04g06.spaceinvaders.model.Space;
 
 public class Level1Screen implements ScreenView {
 
