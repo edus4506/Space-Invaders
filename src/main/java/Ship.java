@@ -15,9 +15,11 @@ public class Ship {
         int x = position.getX();
         int y = position.getY();
 
-        graphics.putString(x,     y,     "  #");
-        graphics.putString(x,     y + 1, " ###");
-        graphics.putString(x,     y + 2, "#####");
+        graphics.putString(x,     y,     " /-\\ ");
+        graphics.putString(x,     y + 1, "/###\\");
+        graphics.putString(x,     y + 2, "|###|");
+        graphics.putString(x,     y + 3, " \\-/ ");
+
     }
 
     public Position getPosition() {
