@@ -5,9 +5,6 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.terminal.Terminal;
 
 import com.t04g06.spaceinvaders.controller.GameplayController;
 import com.t04g06.spaceinvaders.controller.MenuController;
@@ -18,8 +15,7 @@ import com.t04g06.spaceinvaders.view.GameplayScreen;
 import com.t04g06.spaceinvaders.view.PauseScreen;
 import com.t04g06.spaceinvaders.view.MenuScreen;
 import com.t04g06.spaceinvaders.view.ScreenView;
-
-import java.io.IOException;
+import com.t04g06.spaceinvaders.utils.TerminalCreator;
 
 public class Game {
 
@@ -38,26 +34,19 @@ public class Game {
 
     public Game() {
         try {
-            TerminalSize size = new TerminalSize(150, 50);
-            DefaultTerminalFactory factory = new DefaultTerminalFactory().setInitialTerminalSize(size);
-
-            Terminal terminal = factory.createTerminal();
-            screen = new TerminalScreen(terminal);
-            screen.setCursorPosition(null);
-            screen.startScreen();
-            screen.doResizeIfNecessary();
-
-            menuScreen = new MenuScreen();
-            pauseScreen = new PauseScreen();
-
-            createNewGame();
-
-            menuController = new MenuController(menuScreen, gameplayScreen);
-            pauseController = new PauseController(pauseScreen, gameplayScreen, menuScreen);
-
-        } catch (IOException e) {
-            e.printStackTrace();
+            TerminalCreator creator = new TerminalCreator(1024, 1000);
+            screen = creator.getScreen();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
+
+        menuScreen = new MenuScreen();
+        pauseScreen = new PauseScreen();
+
+        createNewGame();
+
+        menuController = new MenuController(menuScreen, gameplayScreen);
+        pauseController = new PauseController(pauseScreen, gameplayScreen, menuScreen);
 
         currentScreen = menuScreen;
         currentController = menuController;
@@ -73,14 +62,6 @@ public class Game {
 
         if (pauseController != null) {
             pauseController.setGameplayScreen(gameplayScreen);
-        }
-    }
-
-    public void exitGame() {
-        try {
-            screen.close();
-        } catch (IOException e) {
-            e.printStackTrace();
         }
     }
 
@@ -141,12 +122,9 @@ public class Game {
                         currentController = menuController;
                     }
                 }
-
-                Thread.sleep(16);
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
-
 }

@@ -17,9 +17,6 @@ public class GameplayScreen implements ScreenView {
         space.draw(g, size.getColumns(),  size.getRows());
     }
 
-    @Override
-    public void handleInput(KeyStroke key) {
-    }
     public Space getSpace() {
         return space;
     }

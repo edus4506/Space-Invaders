@@ -6,5 +6,4 @@ import com.googlecode.lanterna.input.KeyStroke;
 
 public interface ScreenView {
     void draw(TextGraphics g, TerminalSize size);
-    void handleInput(KeyStroke key);
 }

@@ -33,8 +33,4 @@ public class PauseScreen implements ScreenView {
             g.putString(x, h / 2 + i, options[i]);
         }
     }
-
-    @Override
-    public void handleInput(KeyStroke key) {
-    }
 }
