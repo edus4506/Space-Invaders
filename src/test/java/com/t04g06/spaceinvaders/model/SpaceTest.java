@@ -8,10 +8,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 public class SpaceTest {
 
     @Test
-    public void testConstructor(){
+    public void testConstructor() {
         Space space = new Space(150, 50);
         Ship ship = space.getShip();
+        Enemy enemy = space.getEnemy();
         assertNotNull(ship, "Ship should not be null");
+        assertNotNull(enemy, "Enemy should not be null");
     }
 
     @Test

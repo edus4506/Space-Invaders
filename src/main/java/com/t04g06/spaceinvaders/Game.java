@@ -6,10 +6,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
-import com.t04g06.spaceinvaders.controller.GameplayController;
-import com.t04g06.spaceinvaders.controller.MenuController;
-import com.t04g06.spaceinvaders.controller.PauseController;
-import com.t04g06.spaceinvaders.controller.ShipController;
+import com.t04g06.spaceinvaders.controller.*;
 import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.view.GameplayScreen;
 import com.t04g06.spaceinvaders.view.PauseScreen;
@@ -17,7 +14,7 @@ import com.t04g06.spaceinvaders.view.MenuScreen;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.utils.TerminalCreator;
 
-public class Game {
+public class Game implements ScreenSwitcher {
 
     private Screen screen;
     private ScreenView currentScreen;
@@ -28,13 +25,17 @@ public class Game {
     private GameplayScreen gameplayScreen;
 
     private ShipController shipController;
+    private EnemyController enemyController;
     private MenuController menuController;
     private GameplayController gameplayController;
     private PauseController pauseController;
 
+    private final long ENEMY_MOVE_INTERVAL = 100;
+    private long lastEnemyMoveTime = 0;
+
     public Game() {
         try {
-            TerminalCreator creator = new TerminalCreator(1024, 1000);
+            TerminalCreator creator = new TerminalCreator(128, 96);
             screen = creator.getScreen();
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -55,19 +56,35 @@ public class Game {
     private void createNewGame() {
         int width = screen.getTerminalSize().getColumns();
         int height = screen.getTerminalSize().getRows();
+
         Space space = new Space(width, height);
         gameplayScreen = new GameplayScreen(space);
-        shipController = new ShipController(space.getShip(), space);
-        gameplayController = new GameplayController(gameplayScreen, pauseScreen, shipController, gameplayScreen);
 
-        if (pauseController != null) {
+        shipController = new ShipController(space.getShip(), space);
+        enemyController = new EnemyController(space.getEnemy(), space);
+
+        gameplayController = new GameplayController(
+                gameplayScreen,
+                pauseScreen,
+                shipController,
+                gameplayScreen,
+                enemyController,
+                this
+        );
+
+        if (pauseController != null)
             pauseController.setGameplayScreen(gameplayScreen);
-        }
+    }
+
+    @Override
+    public void switchTo(ScreenView screenView) {
+        currentScreen = screenView;
     }
 
     public void run() {
         try {
             while (true) {
+
                 screen.clear();
                 TextGraphics g = screen.newTextGraphics();
                 TerminalSize size = screen.getTerminalSize();
@@ -76,24 +93,19 @@ public class Game {
 
                 KeyStroke key = screen.pollInput();
 
-                if (currentController instanceof MenuController) {
-                    MenuController mController = (MenuController) currentController;
-
-                    if (key != null) {
+                if (key != null) {
+                    if (currentController instanceof MenuController mController) {
                         mController.handleInput(key);
+                        currentScreen = mController.getCurrentScreen();
+
+                        if (key.getKeyType() == KeyType.Enter) {
+                            createNewGame();
+                            currentScreen = gameplayScreen;
+                            currentController = gameplayController;
+                        }
                     }
 
-                    currentScreen = mController.getCurrentScreen();
-
-                    if (currentScreen == gameplayScreen) {
-                        createNewGame();
-                        currentController = gameplayController;
-                    }
-
-                } else if (currentController instanceof GameplayController) {
-                    GameplayController gController = (GameplayController) currentController;
-
-                    if (key != null) {
+                    else if (currentController instanceof GameplayController gController) {
                         if (key.getKeyType() == KeyType.Escape) {
                             currentScreen = pauseScreen;
                             currentController = pauseController;
@@ -102,24 +114,28 @@ public class Game {
                         }
                     }
 
-                } else if (currentController instanceof PauseController) {
-                    PauseController pController = (PauseController) currentController;
-
-                    if (key != null) {
+                    else if (currentController instanceof PauseController pController) {
                         pController.handleInput(key);
+                        currentScreen = pController.getCurrentScreen();
+
+                        if (pController.isRestartRequested()) {
+                            createNewGame();
+                            currentScreen = gameplayScreen;
+                            currentController = gameplayController;
+                            pController.resetRestartFlag();
+                        } else if (currentScreen == gameplayScreen) {
+                            currentController = gameplayController;
+                        } else if (currentScreen == menuScreen) {
+                            currentController = menuController;
+                        }
                     }
+                }
 
-                    currentScreen = pController.getCurrentScreen();
-
-                    if (pController.isRestartRequested()) {
-                        createNewGame();
-                        currentScreen = gameplayScreen;
-                        currentController = gameplayController;
-                        pController.resetRestartFlag();
-                    } else if (currentScreen == gameplayScreen) {
-                        currentController = gameplayController;
-                    } else if (currentScreen == menuScreen) {
-                        currentController = menuController;
+                if (currentController instanceof GameplayController gController) {
+                    long now = System.currentTimeMillis();
+                    if (now - lastEnemyMoveTime >= ENEMY_MOVE_INTERVAL) {
+                        gController.updateEnemyMovement();
+                        lastEnemyMoveTime = now;
                     }
                 }
             }

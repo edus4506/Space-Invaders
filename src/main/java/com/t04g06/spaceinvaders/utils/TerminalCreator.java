@@ -43,10 +43,9 @@ public class TerminalCreator {
 
     private AWTTerminalFontConfiguration loadFont() throws Exception {
         InputStream is = TerminalCreator.class.getResourceAsStream("/fonts/square.ttf");
-        if (is == null) throw new RuntimeException("square.ttf não encontrado em /fonts/");
 
         Font base = Font.createFont(Font.TRUETYPE_FONT, is);
-        Font font = base.deriveFont(Font.PLAIN, 1f);
+        Font font = base.deriveFont(Font.PLAIN, 8f);
 
         return AWTTerminalFontConfiguration.newInstance(font, font);
     }
@@ -55,9 +54,6 @@ public class TerminalCreator {
         return screen;
     }
 
-    public TextGraphics getGraphics() {
-        return screen.newTextGraphics();
-    }
 
     public void close() {
         try {

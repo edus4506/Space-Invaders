@@ -8,15 +8,18 @@ public class Space {
     private final int height;
     private final int width;
     private final Ship ship;
+    private final Enemy enemy;
 
     public Space(int width, int height){
         this.height = height;
         this.width = width;
         this.ship = new Ship(width/2, height-5);
+        this.enemy = new Enemy(width/2, 10);
 
     }
 
     public Ship getShip() { return ship; }
+    public Enemy getEnemy() { return  enemy; }
 
     public int getMinX() {return 0;}
     public int getMinY() {return height - 10;}
@@ -28,5 +31,6 @@ public class Space {
         screen.fillRectangle(new TerminalPosition(0, 0),
                 new TerminalSize(fullWidth, fullHeight), ' ');
         ship.draw(screen);
+        enemy.draw(screen);
     }
-  }
+}

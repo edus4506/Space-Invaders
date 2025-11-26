@@ -2,7 +2,6 @@ package com.t04g06.spaceinvaders.view;
 
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.input.KeyStroke;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
 

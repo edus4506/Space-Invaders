@@ -25,4 +25,3 @@ public class MenuController {
         return currentScreen;
     }
 }
-
