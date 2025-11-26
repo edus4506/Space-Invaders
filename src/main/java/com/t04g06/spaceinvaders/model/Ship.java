@@ -32,9 +32,20 @@ public class Ship {
         this.position = p;
     }
 
-    public void moveLeft() {this.position = new Position(this.position.getX() - 1, this.position.getY());}
-    public void moveRight() {this.position = new Position(this.position.getX() + 1, this.position.getY());}
-    public void moveUp() {this.position = new Position(this.position.getX(), this.position.getY() - 1);}
-    public void moveDown() {this.position = new Position(this.position.getX(), this.position.getY() + 1);}
-
+    public void moveLeft() {
+        Position newPos = new Position(this.position.getX() - 1, this.position.getY());
+        setPosition(newPos);
+    }
+    public void moveRight() {
+        Position newPos = new Position(this.position.getX() + 1, this.position.getY());
+        setPosition(newPos);
+    }
+    public void moveUp() {
+        Position newPos = new Position(position.getX(), position.getY() - 1);
+        setPosition(newPos);
+    }
+    public void moveDown() {
+        Position newPos = new Position(position.getX(), position.getY() + 1);
+        setPosition(newPos);
+    }
 }

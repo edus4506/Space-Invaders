@@ -93,30 +93,41 @@ public class Game {
                 currentScreen.draw(g, size);
                 screen.refresh();
 
-                KeyStroke key = screen.readInput();
-                if (key == null) continue;
+                KeyStroke key = screen.pollInput();
 
                 if (currentController instanceof MenuController) {
                     MenuController mController = (MenuController) currentController;
-                    mController.handleInput(key);
+
+                    if (key != null) {
+                        mController.handleInput(key);
+                    }
+
                     currentScreen = mController.getCurrentScreen();
 
                     if (currentScreen == gameplayScreen) {
                         createNewGame();
                         currentController = gameplayController;
                     }
+
                 } else if (currentController instanceof GameplayController) {
                     GameplayController gController = (GameplayController) currentController;
-                    KeyType keyType = key.getKeyType();
-                    if (keyType == KeyType.Escape) {
-                        currentScreen = pauseScreen;
-                        currentController = pauseController;
-                    } else {
-                        gController.handleInput(key);
+
+                    if (key != null) {
+                        if (key.getKeyType() == KeyType.Escape) {
+                            currentScreen = pauseScreen;
+                            currentController = pauseController;
+                        } else {
+                            gController.handleInput(key);
+                        }
                     }
+
                 } else if (currentController instanceof PauseController) {
                     PauseController pController = (PauseController) currentController;
-                    pController.handleInput(key);
+
+                    if (key != null) {
+                        pController.handleInput(key);
+                    }
+
                     currentScreen = pController.getCurrentScreen();
 
                     if (pController.isRestartRequested()) {
@@ -130,9 +141,12 @@ public class Game {
                         currentController = menuController;
                     }
                 }
+
+                Thread.sleep(16);
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
 }
