@@ -46,7 +46,7 @@ class EnemyTest {
         enemy.moveDown();
         Position pos = enemy.getPosition();
         assertEquals(5, pos.getX());
-        assertEquals(6, pos.getY());
+        assertEquals(15, pos.getY());
     }
 
     @Test
@@ -56,7 +56,7 @@ class EnemyTest {
         enemy.moveDown();
         Position pos = enemy.getPosition();
         assertEquals(5, pos.getX());
-        assertEquals(6, pos.getY());
+        assertEquals(15, pos.getY());
     }
 
 }

@@ -138,6 +138,7 @@ public class Game implements ScreenSwitcher {
                         lastEnemyMoveTime = now;
                     }
                 }
+                Thread.sleep(10);
             }
         } catch (Exception e) {
             e.printStackTrace();
