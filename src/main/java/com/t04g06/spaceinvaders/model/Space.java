@@ -16,8 +16,6 @@ public class Space {
 
     }
 
-    public int getWidth() { return width; }
-    public int getHeight() { return height; }
     public Ship getShip() { return ship; }
 
     public int getMinX() {return 0;}

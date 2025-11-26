@@ -2,7 +2,6 @@ package com.t04g06.spaceinvaders.model;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.t04g06.spaceinvaders.model.Space;
 
 public class Ship {
 
