@@ -33,7 +33,7 @@ public class Ship {
     }
 
     int getShipHeight() {
-        return 3;
+        return 4;
     }
 
     int getShipWidth() {
