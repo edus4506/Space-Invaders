@@ -22,8 +22,8 @@ public class Space {
 
     public int getMinX() {return 0;}
     public int getMinY() {return height - 10;}
-    public int getMaxX() {return width;}
-    public int getMaxY() {return height;}
+    public int getMaxX() {return width - 5;}
+    public int getMaxY() {return height - 4;}
 
     public void draw(TextGraphics screen, int fullWidth, int fullHeight) {
         screen.setBackgroundColor(TextColor.Factory.fromString("#336699"));

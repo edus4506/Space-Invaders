@@ -5,21 +5,15 @@ import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 
 public class MenuScreen implements ScreenView {
 
-    private Runnable onStart;
-    private Runnable onExit;
     private BufferedImage menuImage;
 
-    public MenuScreen(Runnable onStart, Runnable onExit) {
-        this.onStart = onStart;
-        this.onExit = onExit;
-
+    public MenuScreen() {
         try {
             menuImage = ImageIO.read(
                     getClass().getResourceAsStream("/menu.png")
@@ -48,13 +42,11 @@ public class MenuScreen implements ScreenView {
 
         center(g, h - 6, "=== SPACE INVADERS ===", w);
         center(g, h - 4, "Press ENTER to start", w);
-        center(g, h - 2, "Press q to exit", w);
+        center(g, h - 2, "Press Q to exit", w);
     }
 
     @Override
     public void handleInput(KeyStroke key) {
-        if (key.getKeyType() == KeyType.Enter) onStart.run();
-        if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') onExit.run();
     }
 
     private void drawImage(TextGraphics g, BufferedImage img, int posX, int posY) {
