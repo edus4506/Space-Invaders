@@ -5,16 +5,25 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class Space {
 
-    private int height;
-    private int width;
-    private Ship ship;
+    private final int height;
+    private final int width;
+    private final Ship ship;
 
     public Space(int width, int height){
         this.height = height;
         this.width = width;
-        ship = new Ship(width/2, height-5);
+        this.ship = new Ship(width/2, height-5);
 
     }
+
+    public int getWidth() { return width; }
+    public int getHeight() { return height; }
+    public Ship getShip() { return ship; }
+
+    public int getMinX() {return 0;}
+    public int getMinY() {return height - 10;}
+    public int getMaxX() {return width;}
+    public int getMaxY() {return height;}
 
     public void draw(TextGraphics screen, int fullWidth, int fullHeight) {
         screen.setBackgroundColor(TextColor.Factory.fromString("#336699"));
@@ -22,36 +31,4 @@ public class Space {
                 new TerminalSize(fullWidth, fullHeight), ' ');
         ship.draw(screen);
     }
-
-
-    public Position moveUp() {
-
-        return new Position(ship.getPosition().getX(), ship.getPosition().getY() - 1);
-    }
-
-    public Position moveDown() {
-        return new Position(ship.getPosition().getX(), ship.getPosition().getY() + 1);
-    }
-
-    public Position moveLeft() {
-        return new Position(ship.getPosition().getX()-1, ship.getPosition().getY());
-    }
-
-    public Position moveRight() {
-        return new Position(ship.getPosition().getX()+1, ship.getPosition().getY());
-    }
-
-    public void moveShip(Position pos, int screenWidth, int screenHeight){
-        int lim_x = pos.getX();
-        int lim_y = pos.getY();
-
-        if(lim_x < 0) return;
-        if(lim_x + ship.getShipWidth() > screenWidth) return;
-
-        if(lim_y < screenHeight - 10) return;
-        if(lim_y + ship.getShipHeight() > screenHeight) return;
-
-        ship.setPosition(pos);
-    }
-
-}
+  }
