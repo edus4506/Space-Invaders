@@ -97,7 +97,7 @@ public class Game implements ScreenSwitcher {
                     if (currentController instanceof MenuController mController) {
                         mController.handleInput(key);
                         
-                        if (currentScreen == menuScreen && key.getKeyType() == KeyType.Character && (key.getCharacter() == 'p' || key.getCharacter() == 'P')) {
+                        if (currentScreen == menuScreen && key.getKeyType() == KeyType.Enter) {
                             createNewGame();
                             currentScreen = gameplayScreen;
                             currentController = gameplayController;

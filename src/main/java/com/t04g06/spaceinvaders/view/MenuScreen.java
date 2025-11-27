@@ -13,12 +13,12 @@ public class MenuScreen implements ScreenView {
     public void draw(TextGraphics g, TerminalSize size) {
 
         if (background == null) {
-            ImageCreator.Dimensions dim = ImageCreator.getDimensions("/menu_c.png");
+            ImageCreator.Dimensions dim = ImageCreator.getDimensions("/menu_background.png");
 
             int px = (size.getColumns() - dim.width()) / 2;
             int py = (size.getRows() - dim.height()) / 2;
 
-            background = new ImageCreator("/menu_c.png", new Position(px, py));
+            background = new ImageCreator("/menu_background.png", new Position(px, py));
         }
 
         background.draw(g);
