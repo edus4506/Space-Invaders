@@ -67,7 +67,4 @@ public class PauseTest {
         assertEquals(currentScreen, controller.getCurrentScreen());
         assertFalse(controller.isRestartRequested());
     }
-
-
-
 }

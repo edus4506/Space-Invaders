@@ -1,0 +1,32 @@
+package com.t04g06.spaceinvaders.model;
+
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
+
+public class Bullet {
+
+    private Position position;
+    private boolean active;
+
+    public Bullet(int x, int y) {
+        this.position = new Position(x, y);
+        this.active = true;
+    }
+
+    public void moveUp() {
+        if (active) {
+            position = new Position(position.getX(), position.getY() - 1);
+            if (position.getY() < 0) active = false;
+        }
+    }
+
+    public void draw(TextGraphics graphics) {
+        if (active) {
+            graphics.setForegroundColor(TextColor.ANSI.RED);
+            graphics.putString(position.getX(), position.getY() - 2, "^");
+        }
+    }
+
+    public boolean isActive() { return active; }
+    public Position getPosition() { return position; }
+}
