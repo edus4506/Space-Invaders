@@ -17,11 +17,16 @@ public class MenuController {
 
     public void handleInput(KeyStroke key) {
         if (key == null) return;
-        if (key.getKeyType() == KeyType.Enter) currentScreen = gameplayScreen;
-        if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') System.exit(0);
+        if (key.getKeyType() == KeyType.Character && (key.getCharacter() == 'p' || key.getCharacter() == 'P')) currentScreen = gameplayScreen;
+        else if (key.getKeyType() == KeyType.Character && (key.getCharacter() == 'q' || key.getCharacter() == 'Q')) System.exit(0);
+
     }
 
     public ScreenView getCurrentScreen() {
         return currentScreen;
+    }
+
+    public void reset() {
+        currentScreen = menuScreen;
     }
 }

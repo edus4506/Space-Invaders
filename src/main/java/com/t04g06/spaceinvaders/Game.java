@@ -96,9 +96,8 @@ public class Game implements ScreenSwitcher {
                 if (key != null) {
                     if (currentController instanceof MenuController mController) {
                         mController.handleInput(key);
-                        currentScreen = mController.getCurrentScreen();
-
-                        if (key.getKeyType() == KeyType.Enter) {
+                        
+                        if (currentScreen == menuScreen && key.getKeyType() == KeyType.Character && (key.getCharacter() == 'p' || key.getCharacter() == 'P')) {
                             createNewGame();
                             currentScreen = gameplayScreen;
                             currentController = gameplayController;
@@ -116,17 +115,19 @@ public class Game implements ScreenSwitcher {
 
                     else if (currentController instanceof PauseController pController) {
                         pController.handleInput(key);
-                        currentScreen = pController.getCurrentScreen();
 
-                        if (pController.isRestartRequested()) {
+                        if (key.getKeyType() == KeyType.Character && (key.getCharacter() == 'r' || key.getCharacter() == 'R')) {
                             createNewGame();
                             currentScreen = gameplayScreen;
                             currentController = gameplayController;
                             pController.resetRestartFlag();
-                        } else if (currentScreen == gameplayScreen) {
+                        } else if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
                             currentController = gameplayController;
-                        } else if (currentScreen == menuScreen) {
+                            currentScreen = gameplayScreen;
+                        } else if (key.getKeyType() == KeyType.Character && (key.getCharacter() == 'm' || key.getCharacter() == 'M')) {
                             currentController = menuController;
+                            currentScreen = menuScreen;
+                            menuController.reset();
                         }
                     }
                 }
