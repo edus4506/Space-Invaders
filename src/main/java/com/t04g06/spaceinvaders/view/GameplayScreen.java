@@ -1,6 +1,7 @@
 package com.t04g06.spaceinvaders.view;
 
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.Space;
 
@@ -13,10 +14,8 @@ public class GameplayScreen implements ScreenView {
 
     @Override
     public void draw(TextGraphics g, TerminalSize size) {
-        space.draw(g, size.getColumns(),  size.getRows());
-    }
-
-    public Space getSpace() {
-        return space;
+        g.setBackgroundColor(TextColor.ANSI.BLACK);
+        g.fill(' ');
+        space.draw(g, size.getColumns(), size.getRows());
     }
 }

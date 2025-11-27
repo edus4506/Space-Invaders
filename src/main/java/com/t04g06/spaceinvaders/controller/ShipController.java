@@ -38,4 +38,7 @@ public class ShipController {
                 ship.moveDown();
         }
     }
+    public Ship getShip() {
+        return ship;
+    }
 }

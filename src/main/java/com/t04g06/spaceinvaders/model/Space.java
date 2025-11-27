@@ -27,7 +27,7 @@ public class Space {
     public int getMaxY() {return height - 4;}
 
     public void draw(TextGraphics screen, int fullWidth, int fullHeight) {
-        screen.setBackgroundColor(TextColor.Factory.fromString("#336699"));
+        screen.setBackgroundColor(TextColor.ANSI.BLACK);
         screen.fillRectangle(new TerminalPosition(0, 0),
                 new TerminalSize(fullWidth, fullHeight), ' ');
         ship.draw(screen);

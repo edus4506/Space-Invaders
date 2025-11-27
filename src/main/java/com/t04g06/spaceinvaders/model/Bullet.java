@@ -22,8 +22,12 @@ public class Bullet {
 
     public void draw(TextGraphics graphics) {
         if (active) {
-            graphics.setForegroundColor(TextColor.ANSI.RED);
-            graphics.putString(position.getX(), position.getY() - 2, "^");
+            graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT);
+            int x = position.getX();
+            int y = position.getY();
+            graphics.putString(x,     y,     "^");
+            graphics.putString(x - 1,     y + 1,    "^");
+            graphics.putString(x + 1,     y + 1,    "^");
         }
     }
 

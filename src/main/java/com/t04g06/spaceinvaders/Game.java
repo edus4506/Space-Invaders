@@ -89,6 +89,16 @@ public class Game implements ScreenSwitcher {
                 TextGraphics g = screen.newTextGraphics();
                 TerminalSize size = screen.getTerminalSize();
                 currentScreen.draw(g, size);
+
+                if (currentController instanceof GameplayController gController) {
+                    long now = System.currentTimeMillis();
+                    if (now - lastEnemyMoveTime >= ENEMY_MOVE_INTERVAL) {
+                        gController.updateEnemyMovement();
+                        lastEnemyMoveTime = now;
+                    }
+                    gController.updateBullet(g);
+                }
+
                 screen.refresh();
 
                 KeyStroke key = screen.pollInput();
@@ -96,7 +106,7 @@ public class Game implements ScreenSwitcher {
                 if (key != null) {
                     if (currentController instanceof MenuController mController) {
                         mController.handleInput(key);
-                        
+
                         if (currentScreen == menuScreen && key.getKeyType() == KeyType.Enter) {
                             createNewGame();
                             currentScreen = gameplayScreen;
@@ -132,13 +142,6 @@ public class Game implements ScreenSwitcher {
                     }
                 }
 
-                if (currentController instanceof GameplayController gController) {
-                    long now = System.currentTimeMillis();
-                    if (now - lastEnemyMoveTime >= ENEMY_MOVE_INTERVAL) {
-                        gController.updateEnemyMovement();
-                        lastEnemyMoveTime = now;
-                    }
-                }
                 Thread.sleep(10);
             }
         } catch (Exception e) {
