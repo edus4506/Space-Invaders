@@ -8,15 +8,23 @@ import com.t04g06.spaceinvaders.view.ScreenView;
 import com.googlecode.lanterna.input.KeyStroke;
 
 public class GameplayController {
+
     private GameplayScreen gameplayScreen;
     private PauseScreen pauseScreen;
     private ShipController shipController;
     private ScreenView currentScreen;
-    private EnemyController enemyController;
+    private EnemyGroupController enemyController;
     private ScreenSwitcher screenSwitcher;
     private BulletController bulletController;
 
-    public GameplayController(GameplayScreen gameplayScreen, PauseScreen pauseScreen, ShipController shipController, ScreenView currentScreen, EnemyController enemyController, ScreenSwitcher screenSwitcher) {
+    public GameplayController(
+            GameplayScreen gameplayScreen,
+            PauseScreen pauseScreen,
+            ShipController shipController,
+            ScreenView currentScreen,
+            EnemyGroupController enemyController,
+            ScreenSwitcher screenSwitcher
+    ) {
         this.gameplayScreen = gameplayScreen;
         this.pauseScreen = pauseScreen;
         this.shipController = shipController;
@@ -33,6 +41,7 @@ public class GameplayController {
             screenSwitcher.switchTo(pauseScreen);
             return;
         }
+
         shipController.handleInput(key);
 
         if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
@@ -40,10 +49,11 @@ public class GameplayController {
         }
     }
 
-    public ScreenView getCurrentScreen() {
-        return currentScreen;
+    public void updateEnemyMovement() {
+        enemyController.update();
     }
 
-    public void updateEnemyMovement() {enemyController.update();}
-    public void updateBullet(TextGraphics graphics) {bulletController.update(graphics);}
+    public void updateBullet(TextGraphics graphics) {
+        bulletController.update(graphics);
+    }
 }

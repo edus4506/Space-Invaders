@@ -5,12 +5,11 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
-
 import com.t04g06.spaceinvaders.controller.*;
 import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.view.GameplayScreen;
-import com.t04g06.spaceinvaders.view.PauseScreen;
 import com.t04g06.spaceinvaders.view.MenuScreen;
+import com.t04g06.spaceinvaders.view.PauseScreen;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.utils.TerminalCreator;
 
@@ -25,7 +24,7 @@ public class Game implements ScreenSwitcher {
     private GameplayScreen gameplayScreen;
 
     private ShipController shipController;
-    private EnemyController enemyController;
+    private EnemyGroupController enemyController;
     private MenuController menuController;
     private GameplayController gameplayController;
     private PauseController pauseController;
@@ -61,7 +60,9 @@ public class Game implements ScreenSwitcher {
         gameplayScreen = new GameplayScreen(space);
 
         shipController = new ShipController(space.getShip(), space);
-        enemyController = new EnemyController(space.getEnemy(), space);
+        EnemyGroupController enemyController =
+                new EnemyGroupController(space.getEnemies(), space);
+        this.enemyController = enemyController;
 
         gameplayController = new GameplayController(
                 gameplayScreen,
@@ -126,15 +127,21 @@ public class Game implements ScreenSwitcher {
                     else if (currentController instanceof PauseController pController) {
                         pController.handleInput(key);
 
-                        if (key.getKeyType() == KeyType.Character && (key.getCharacter() == 'r' || key.getCharacter() == 'R')) {
+                        if (key.getKeyType() == KeyType.Character &&
+                                (key.getCharacter() == 'r' || key.getCharacter() == 'R')) {
                             createNewGame();
                             currentScreen = gameplayScreen;
                             currentController = gameplayController;
                             pController.resetRestartFlag();
-                        } else if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
+                        }
+
+                        else if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
                             currentController = gameplayController;
                             currentScreen = gameplayScreen;
-                        } else if (key.getKeyType() == KeyType.Character && (key.getCharacter() == 'm' || key.getCharacter() == 'M')) {
+                        }
+
+                        else if (key.getKeyType() == KeyType.Character &&
+                                (key.getCharacter() == 'm' || key.getCharacter() == 'M')) {
                             currentController = menuController;
                             currentScreen = menuScreen;
                             menuController.reset();

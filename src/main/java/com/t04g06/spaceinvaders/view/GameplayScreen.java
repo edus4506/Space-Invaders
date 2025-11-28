@@ -6,6 +6,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.Space;
 
 public class GameplayScreen implements ScreenView {
+
     private Space space;
 
     public GameplayScreen(Space space) {
@@ -17,5 +18,9 @@ public class GameplayScreen implements ScreenView {
         g.setBackgroundColor(TextColor.ANSI.BLACK);
         g.fill(' ');
         space.draw(g, size.getColumns(), size.getRows());
+    }
+
+    public MenuScreen getMenuScreen() {
+        return new MenuScreen();
     }
 }
