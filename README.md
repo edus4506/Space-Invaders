@@ -14,17 +14,17 @@ For a more detailed version of this description, see [this file](./docs/README.m
 
 ### Main Menu   
 
-![Main Menu](docs/images/screenshots/MainMenu.png)  
+![Main Menu](images/screenshots/MainMenu.png)  
 **Fig 1. Main Menu**
 
 ### Gameplay
 
-![Gameplay](docs/images/screenshots/Gameplay.png)  
+![Gameplay](images/screenshots/Gameplay.png)  
 **Fig 2. Gameplay**
 
 ### Pause Screen
 
-![PauseScreen](docs/images/screenshots/PauseScreen.png)  
+![PauseScreen](images/screenshots/PauseScreen.png)  
 **Fig 3. PauseScreen**
 
 ---
