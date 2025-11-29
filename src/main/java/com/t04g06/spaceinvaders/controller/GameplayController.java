@@ -17,6 +17,9 @@ public class GameplayController {
     private ScreenSwitcher screenSwitcher;
     private BulletController bulletController;
 
+    private long lastShotTime = 0;
+    private final long SHOT_COOLDOWN = 500;
+
     public GameplayController(
             GameplayScreen gameplayScreen,
             PauseScreen pauseScreen,
@@ -45,7 +48,11 @@ public class GameplayController {
         shipController.handleInput(key);
 
         if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
-            bulletController.shoot(shipController.getShip());
+            long now = System.currentTimeMillis();
+            if (now - lastShotTime >= SHOT_COOLDOWN) {
+                bulletController.shoot(shipController.getShip());
+                lastShotTime = now;
+            }
         }
     }
 

@@ -85,8 +85,6 @@ public class Game implements ScreenSwitcher {
     public void run() {
         try {
             while (true) {
-
-                screen.clear();
                 TextGraphics g = screen.newTextGraphics();
                 TerminalSize size = screen.getTerminalSize();
                 currentScreen.draw(g, size);
@@ -97,6 +95,7 @@ public class Game implements ScreenSwitcher {
                         gController.updateEnemyMovement();
                         lastEnemyMoveTime = now;
                     }
+                    Thread.sleep(10);
                     gController.updateBullet(g);
                 }
 
@@ -149,7 +148,6 @@ public class Game implements ScreenSwitcher {
                     }
                 }
 
-                Thread.sleep(10);
             }
         } catch (Exception e) {
             e.printStackTrace();

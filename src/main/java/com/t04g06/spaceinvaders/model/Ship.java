@@ -39,12 +39,4 @@ public class Ship {
         Position newPos = new Position(this.position.getX() + 1, this.position.getY());
         setPosition(newPos);
     }
-    public void moveUp() {
-        Position newPos = new Position(position.getX(), position.getY() - 1);
-        setPosition(newPos);
-    }
-    public void moveDown() {
-        Position newPos = new Position(position.getX(), position.getY() + 1);
-        setPosition(newPos);
-    }
 }

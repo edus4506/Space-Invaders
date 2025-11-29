@@ -5,23 +5,25 @@ import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Ship;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class BulletController {
 
-    private Bullet currentBullet;
+    private List<Bullet> bulletList = new ArrayList<>();
 
     public void shoot(Ship ship) {
-        if (currentBullet == null || !currentBullet.isActive()) {
-            Position shipPos = ship.getPosition();
-            currentBullet = new Bullet(shipPos.getX() + 2, shipPos.getY() - 2);
-        }
+        Position p = ship.getPosition();
+        bulletList.add(new Bullet(p.getX() + 2, p.getY() - 2));
     }
 
     public void update(TextGraphics graphics) {
-        if (currentBullet != null && currentBullet.isActive()) {
-            currentBullet.moveUp();
-            currentBullet.draw(graphics);
+        for (int i=0; i<bulletList.size(); i++) {
+            Bullet b = bulletList.get(i);
+            b.moveUp();
+            b.draw(graphics);
+            if (b.getPosition().getY() < 0)
+                bulletList.remove(b);
         }
     }
-
-    public Bullet getCurrentBullet() { return currentBullet; }
 }
