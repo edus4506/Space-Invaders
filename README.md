@@ -14,20 +14,20 @@ For a more detailed version of this description, see [this file](./docs/README.m
 
 ### Main Menu   
 
-![Main Menu](images/screenshots/MainMenu.png)  
+![Main Menu](docs/Images/Screenshots/MainMenu.png)
 **Fig 1. Main Menu**
 
 ### Gameplay
 
-![Gameplay](images/screenshots/Gameplay.png)  
+![Gameplay](docs/Images/Screenshots/Gameplay.png)
 **Fig 2. Gameplay**
 
 ### Pause Screen
 
-![PauseScreen](images/screenshots/PauseScreen.png)  
+![PauseScreen](docs/Images/Screenshots/PauseScreen.png)
 **Fig 3. PauseScreen**
 
----
+--- 
 
 ## Implemented Features
 

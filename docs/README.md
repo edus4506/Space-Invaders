@@ -14,17 +14,19 @@ This project was developed by David Gomes, Eduardo Santos, and Tiago Ribeiro for
 ## Screenshots
 
 ### Main Menu
-![Main Menu](images/screenshots/MainMenu.png)
+
+![Main Menu](docs/Images/Screenshots/MainMenu.png)
 **Fig 1. Main Menu**
 
 ### Gameplay
-![Gameplay](images/screenshots/Gameplay.png)
+
+![Gameplay](docs/Images/Screenshots/Gameplay.png)
 **Fig 2. Gameplay**
 
 ### Pause Screen
-![Pause Screen](images/screenshots/PauseScreen.png)
-**Fig 3. Pause Screen**
 
+![PauseScreen](docs/Images/Screenshots/PauseScreen.png)
+**Fig 3. PauseScreen**
 ---
 
 ## Implemented Features
@@ -71,7 +73,7 @@ To improve maintainability, readability, and extensibility, the following patter
 ---
 
 ## Testing
-![Test Coverage](images/screenshots/TestCoverage.png)
+![Test Coverage](docs/Images/Screenshots/TestCoverage.png)
 **Fig 4. Test Coverage**
 
 ---
