@@ -7,8 +7,6 @@ Enemies move automatically with predictable patterns, creating strategic challen
 
 This project was developed by David Gomes, Eduardo Santos, and Tiago Ribeiro for LDTS.
 
-> For a more detailed version of this description, see [this file](./docs/README.md).
-
 ---
 
 ## Screenshots
@@ -16,17 +14,21 @@ This project was developed by David Gomes, Eduardo Santos, and Tiago Ribeiro for
 ### Main Menu
 
 ![Main Menu](Images/Screenshots/MainMenu.png)
+
 **Fig 1. Main Menu**
 
 ### Gameplay
 
 ![Gameplay](Images/Screenshots/Gameplay.png)
+
 **Fig 2. Gameplay**
 
 ### Pause Screen
 
 ![PauseScreen](Images/Screenshots/PauseScreen.png)
+
 **Fig 3. PauseScreen**
+
 ---
 
 ## Implemented Features
@@ -54,6 +56,7 @@ Currently, the game uses a basic **MVC (Model-View-Controller)** architecture:
 * **Model:** Includes classes like `Ship`, `Enemy`, `Space`, and `Position`.
 * **View:** Consists of Lanterna screens.
 * **Controller:** Includes `MenuController`, `GameplayController`, and `PauseController`.
+
 To improve maintainability, readability, and extensibility, the following patterns are planned:
 * **State Pattern:** To replace `instanceof` checks for screen switching.
 * **Factory / Abstract Factory:** To standardize screen and controller creation.
@@ -74,6 +77,7 @@ To improve maintainability, readability, and extensibility, the following patter
 
 ## Testing
 ![Test Coverage](Images/Screenshots/TestCoverage.png)
+
 **Fig 4. Test Coverage**
 
 ---

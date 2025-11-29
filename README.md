@@ -15,16 +15,19 @@ For a more detailed version of this description, see [this file](./docs/README.m
 ### Main Menu   
 
 ![Main Menu](docs/Images/Screenshots/MainMenu.png)
+
 **Fig 1. Main Menu**
 
 ### Gameplay
 
 ![Gameplay](docs/Images/Screenshots/Gameplay.png)
+
 **Fig 2. Gameplay**
 
 ### Pause Screen
 
 ![PauseScreen](docs/Images/Screenshots/PauseScreen.png)
+
 **Fig 3. PauseScreen**
 
 --- 
