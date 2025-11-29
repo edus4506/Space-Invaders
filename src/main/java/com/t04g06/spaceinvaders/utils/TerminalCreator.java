@@ -53,11 +53,4 @@ public class TerminalCreator {
     public Screen getScreen() {
         return screen;
     }
-
-
-    public void close() {
-        try {
-            screen.close();
-        } catch (Exception ignored) {}
-    }
 }

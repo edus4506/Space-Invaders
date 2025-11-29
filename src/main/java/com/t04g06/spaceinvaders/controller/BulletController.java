@@ -22,6 +22,7 @@ public class BulletController {
             currentBullet.draw(graphics);
         }
     }
-
-    public Bullet getCurrentBullet() { return currentBullet; }
+    public Bullet getCurrentBullet(){
+        return currentBullet;
+    }
 }
