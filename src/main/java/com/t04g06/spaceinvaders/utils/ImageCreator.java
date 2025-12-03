@@ -1,5 +1,6 @@
 package com.t04g06.spaceinvaders.utils;
 
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -13,20 +14,52 @@ public class ImageCreator {
 
     private final BufferedImage image;
     private final Position position;
+    private final TextGraphics g;
 
-    public ImageCreator(String path, Position position) {
+    public ImageCreator(String path, Position position, TextGraphics g) {
+
+        this.g = g;
+
         try {
             InputStream is = getClass().getResourceAsStream(path);
-            if (is == null) throw new RuntimeException("Imagem não encontrada: " + path);
 
             this.image = ImageIO.read(is);
             this.position = position;
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+        draw();
     }
 
-    public void draw(TextGraphics g) {
+    public ImageCreator(String path, String s, TextGraphics g, TerminalSize size) {
+
+        this.g = g;
+
+        try (InputStream is = getClass().getResourceAsStream(path)) {
+            BufferedImage img = ImageIO.read(is);
+
+            if ("centro".equals(s)) {
+                ImageCreator.Dimensions dim = ImageCreator.getDimensions(path);
+
+                int px = (size.getColumns() - dim.width()) / 2;
+                int py = (size.getRows() - dim.height()) / 2;
+
+                this.position = new Position(px, py);
+
+            } else {
+                this.position = new Position(0, 0);
+            }
+
+            this.image = img;
+
+            draw();
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void draw() {
         for (int x = 0; x < image.getWidth(); x++) {
             for (int y = 0; y < image.getHeight(); y++) {
 
@@ -46,7 +79,7 @@ public class ImageCreator {
         }
     }
 
-    public static record Dimensions(int width, int height) {}
+    public record Dimensions(int width, int height) {}
 
     public static Dimensions getDimensions(String path) {
         try {

@@ -2,24 +2,17 @@ package com.t04g06.spaceinvaders.view;
 
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.t04g06.spaceinvaders.utils.ImageCreator;
 
 public class PauseScreen implements ScreenView {
 
-    private final String[] options;
-    private final String title;
-
-    public PauseScreen() {
-        this.title = "PAUSED";
-        this.options = new String[]{
-                "Press SPACE to continue",
-                "Press R to restart",
-                "Press M to return to Main Menu",
-                "Press Q to leave"
-        };
-    }
-
     @Override
     public void draw(TextGraphics g, TerminalSize size) {
+        new ImageCreator("/default_pack/pauseBackground.png", "centro", g, size);
+
+        String[] options = {"Press SPACE to continue", "Press R to restart", "Press M to return to Main Menu", "Press Q to leave"};
+        String title = "PAUSED";
+
         int w = size.getColumns();
         int h = size.getRows();
 
