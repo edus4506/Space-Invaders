@@ -1,8 +1,5 @@
 package com.t04g06.spaceinvaders.model;
 
-import com.googlecode.lanterna.*;
-import com.googlecode.lanterna.graphics.TextGraphics;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,10 +14,9 @@ public class Space {
     public Space(int width, int height){
         this.height = height;
         this.width = width;
-        this.ship = new Ship(width/2, height-5);
+        this.ship = new Ship(width / 2, height - 5);
 
         int startX = width / 2 - (enemyCount * 6);
-
         int y = 10;
 
         for (int i = 0; i < enemyCount; i++) {
@@ -28,22 +24,27 @@ public class Space {
         }
     }
 
-    public Ship getShip() { return ship; }
-    public List<Enemy> getEnemies() { return enemies; }
+    public Ship getShip(){
+        return ship;
+    }
 
-    public int getMinX() { return 0; }
-    public int getMaxX() { return width - 5; }
-    public int getWidth() { return width; }
-    public int getHeight() { return height; }
+    public List<Enemy> getEnemies(){
+        return enemies;
+    }
 
-    public void draw(TextGraphics screen, int w, int h) {
-        screen.setBackgroundColor(TextColor.ANSI.BLACK);
-        screen.fillRectangle(new TerminalPosition(0, 0),
-                new TerminalSize(w, h), ' ');
+    public int getMinX(){
+        return 0;
+    }
 
-        ship.draw(screen);
+    public int getMaxX(){
+        return width - 5;
+    }
 
-        for (Enemy e : enemies)
-            e.draw(screen);
+    public int getWidth(){
+        return width;
+    }
+
+    public int getHeight(){
+        return height;
     }
 }

@@ -17,10 +17,10 @@ public class Enemy {
         int x = position.getX();
         int y = position.getY();
 
-        graphics.putString(x,     y,     "  ###  ");
-        graphics.putString(x,     y + 1, "#  #  #");
-        graphics.putString(x,     y + 2, "### ###");
-        graphics.putString(x,     y + 3, "  # #  ");
+        graphics.putString(x+2, y,"███");
+        graphics.putString(x,y+1,"█"); graphics.putString(x+3,y+1,"█"); graphics.putString(x+6,y+1,"█");
+        graphics.putString(x,y+2,"███"); graphics.putString(x+4,y+2,"███");
+        graphics.putString(x+2,y+3,"█"); graphics.putString(x+4,y+3,"█");
     }
 
     public Position getPosition() {
