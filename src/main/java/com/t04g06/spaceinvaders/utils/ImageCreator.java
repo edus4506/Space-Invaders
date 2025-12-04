@@ -17,14 +17,13 @@ public class ImageCreator {
     private final TextGraphics g;
 
     public ImageCreator(String path, Position position, TextGraphics g) {
-
-        this.g = g;
-
         try {
             InputStream is = getClass().getResourceAsStream(path);
 
             this.image = ImageIO.read(is);
             this.position = position;
+            this.g = g;
+
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -32,28 +31,17 @@ public class ImageCreator {
     }
 
     public ImageCreator(String path, String s, TextGraphics g, TerminalSize size) {
+        this(path, "centro".equals(s) ? centeredPosition(path, size) : new Position(0, 0), g);
+    }
 
-        this.g = g;
-
-        try (InputStream is = getClass().getResourceAsStream(path)) {
+    private static Position centeredPosition(String path, TerminalSize size) {
+        try (InputStream is = ImageCreator.class.getResourceAsStream(path)) {
             BufferedImage img = ImageIO.read(is);
 
-            if ("centro".equals(s)) {
-                ImageCreator.Dimensions dim = ImageCreator.getDimensions(path);
+            int px = (size.getColumns() - img.getWidth()) / 2;
+            int py = (size.getRows() - img.getHeight()) / 2;
 
-                int px = (size.getColumns() - dim.width()) / 2;
-                int py = (size.getRows() - dim.height()) / 2;
-
-                this.position = new Position(px, py);
-
-            } else {
-                this.position = new Position(0, 0);
-            }
-
-            this.image = img;
-
-            draw();
-
+            return new Position(px, py);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -76,20 +64,6 @@ public class ImageCreator {
                 TextCharacter pixel = new TextCharacter(' ', c, c);
                 g.setCharacter(position.getX() + x, position.getY() + y, pixel);
             }
-        }
-    }
-
-    public record Dimensions(int width, int height) {}
-
-    public static Dimensions getDimensions(String path) {
-        try {
-            InputStream is = ImageCreator.class.getResourceAsStream(path);
-
-            BufferedImage img = ImageIO.read(is);
-            return new Dimensions(img.getWidth(), img.getHeight());
-
-        } catch (Exception e) {
-            throw new RuntimeException(e);
         }
     }
 }
