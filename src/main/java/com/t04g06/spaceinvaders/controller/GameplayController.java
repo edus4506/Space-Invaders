@@ -4,7 +4,6 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.view.GameplayScreen;
 import com.t04g06.spaceinvaders.view.PauseScreen;
-import com.t04g06.spaceinvaders.view.ScreenView;
 import com.googlecode.lanterna.input.KeyStroke;
 
 public class GameplayController {
@@ -12,29 +11,26 @@ public class GameplayController {
     private GameplayScreen gameplayScreen;
     private PauseScreen pauseScreen;
     private ShipController shipController;
-    private ScreenView currentScreen;
     private EnemyGroupController enemyController;
     private ScreenSwitcher screenSwitcher;
     private BulletController bulletController;
 
     private long lastShotTime = 0;
-    private final long SHOT_COOLDOWN = 500;
+    private final long SHOT_COOLDOWN = 1000;
 
     public GameplayController(
             GameplayScreen gameplayScreen,
             PauseScreen pauseScreen,
             ShipController shipController,
-            ScreenView currentScreen,
             EnemyGroupController enemyController,
             ScreenSwitcher screenSwitcher
     ) {
         this.gameplayScreen = gameplayScreen;
         this.pauseScreen = pauseScreen;
         this.shipController = shipController;
-        this.currentScreen = currentScreen;
         this.enemyController = enemyController;
         this.screenSwitcher = screenSwitcher;
-        this.bulletController = new BulletController();
+        this.bulletController = new BulletController(gameplayScreen.getSpace());
     }
 
     public void handleInput(KeyStroke key) {
@@ -62,5 +58,9 @@ public class GameplayController {
 
     public void updateBullet(TextGraphics graphics) {
         bulletController.update(graphics);
+    }
+
+    public GameplayScreen getGameplayScreen() {
+        return gameplayScreen;
     }
 }

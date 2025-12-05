@@ -4,7 +4,6 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.view.GameplayScreen;
 import com.t04g06.spaceinvaders.view.PauseScreen;
-import com.t04g06.spaceinvaders.view.ScreenView;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +14,6 @@ public class GameplayTest {
     private GameplayScreen gameplayScreen;
     private PauseScreen pauseScreen;
     private ShipController shipController;
-    private ScreenView currentScreen;
     private EnemyGroupController enemyController;
     private ScreenSwitcher screenSwitcher;
     private GameplayController controller;
@@ -25,7 +23,6 @@ public class GameplayTest {
         gameplayScreen = mock(GameplayScreen.class);
         pauseScreen = mock(PauseScreen.class);
         shipController = mock(ShipController.class);
-        currentScreen = mock(ScreenView.class);
         enemyController = mock(EnemyGroupController.class);
         screenSwitcher = mock(ScreenSwitcher.class);
 
@@ -33,7 +30,6 @@ public class GameplayTest {
                 gameplayScreen,
                 pauseScreen,
                 shipController,
-                currentScreen,
                 enemyController,
                 screenSwitcher
         );

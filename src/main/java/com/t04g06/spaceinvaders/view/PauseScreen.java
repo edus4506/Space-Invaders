@@ -22,6 +22,7 @@ public class PauseScreen implements ScreenView {
         int h = size.getRows();
 
         g.setForegroundColor(new TextColor.RGB(200, 200, 255));
+        g.setBackgroundColor(new TextColor.RGB(12, 10, 10));
         int baseY = h / 2 +6;
 
         for (int i = 0; i < options.length; i++) {

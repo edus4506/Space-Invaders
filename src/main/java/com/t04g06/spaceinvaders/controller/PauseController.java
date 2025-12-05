@@ -50,4 +50,9 @@ public class PauseController {
         return currentScreen;
     }
     public void setGameplayScreen(ScreenView newGameplayScreen) { this.gameplayScreen = newGameplayScreen; }
+
+    public void setCurrentScreen(ScreenView screen) {
+        this.currentScreen = screen;
+    }
+
 }

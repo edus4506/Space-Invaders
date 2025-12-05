@@ -9,7 +9,11 @@ public class EnemyGroupController {
 
     private final List<Enemy> enemies;
     private final Space space;
+
     private boolean movingLeft = true;
+
+    private long lastMove = 0;
+    private long moveDelay = 100;
 
     public EnemyGroupController(List<Enemy> enemies, Space space) {
         this.enemies = enemies;
@@ -17,6 +21,10 @@ public class EnemyGroupController {
     }
 
     public void update() {
+
+        long now = System.currentTimeMillis();
+        if (now - lastMove < moveDelay) return;
+        lastMove = now;
 
         int minX = Integer.MAX_VALUE;
         int maxX = Integer.MIN_VALUE;

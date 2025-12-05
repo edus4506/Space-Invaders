@@ -13,6 +13,7 @@ public class Ship {
 
     public void draw(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
+        graphics.setBackgroundColor(new TextColor.RGB(12, 10, 10));
 
         int x = position.getX();
         int y = position.getY();

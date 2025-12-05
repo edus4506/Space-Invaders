@@ -2,28 +2,37 @@ package com.t04g06.spaceinvaders.controller;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.Bullet;
+import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Ship;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Iterator;
 
 public class BulletController {
 
-    private List<Bullet> bulletList = new ArrayList<>();
+    private final Space space;
+
+    public BulletController(Space space) {
+        this.space = space;
+    }
 
     public void shoot(Ship ship) {
         Position p = ship.getPosition();
-        bulletList.add(new Bullet(p.getX() + 2, p.getY() - 2));
+        Bullet newBullet = new Bullet(p.getX() + 2, p.getY() - 2);
+        space.getBullets().add(newBullet);
     }
 
     public void update(TextGraphics graphics) {
-        for (int i=0; i<bulletList.size(); i++) {
-            Bullet b = bulletList.get(i);
+        Iterator<Bullet> it = space.getBullets().iterator();
+
+        while (it.hasNext()) {
+            Bullet b = it.next();
             b.moveUp();
             b.draw(graphics);
-            if (b.getPosition().getY() < 0)
-                bulletList.remove(b);
+
+            if (b.getPosition().getY() < 0) {
+                it.remove();
+            }
         }
     }
 }

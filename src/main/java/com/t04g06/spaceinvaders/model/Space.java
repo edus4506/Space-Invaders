@@ -1,5 +1,7 @@
 package com.t04g06.spaceinvaders.model;
 
+import com.googlecode.lanterna.TerminalSize;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,6 +10,7 @@ public class Space {
     private final int height;
     private final int width;
     private final Ship ship;
+    private List<Bullet> bullets = new ArrayList<>();
     private final List<Enemy> enemies = new ArrayList<>();
     private final int enemyCount = 7;
 
@@ -22,6 +25,9 @@ public class Space {
         for (int i = 0; i < enemyCount; i++) {
             enemies.add(new Enemy(startX + i * 12, y));
         }
+    }
+    public TerminalSize getSize() {
+        return new TerminalSize(width, height);
     }
 
     public Ship getShip(){
@@ -47,4 +53,6 @@ public class Space {
     public int getHeight(){
         return height;
     }
+
+    public List<Bullet> getBullets() { return bullets; }
 }

@@ -1,23 +1,29 @@
 package com.t04g06.spaceinvaders;
 
-import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
+
 import com.t04g06.spaceinvaders.controller.*;
 import com.t04g06.spaceinvaders.model.Space;
+import com.t04g06.spaceinvaders.state.GameState;
+import com.t04g06.spaceinvaders.state.GameplayState;
+import com.t04g06.spaceinvaders.state.MenuState;
+import com.t04g06.spaceinvaders.state.PauseState; // CHANGED
 import com.t04g06.spaceinvaders.view.GameplayScreen;
 import com.t04g06.spaceinvaders.view.MenuScreen;
 import com.t04g06.spaceinvaders.view.PauseScreen;
-import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.utils.TerminalCreator;
+import com.t04g06.spaceinvaders.view.ScreenView;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class Game implements ScreenSwitcher {
 
     private Screen screen;
-    private ScreenView currentScreen;
-    private Object currentController;
+    private Map<StateType, GameState> states = new HashMap<>();
+    private GameState currentState;
 
     private MenuScreen menuScreen;
     private PauseScreen pauseScreen;
@@ -27,10 +33,11 @@ public class Game implements ScreenSwitcher {
     private EnemyGroupController enemyController;
     private MenuController menuController;
     private GameplayController gameplayController;
-    private PauseController pauseController;
+    private PauseController pauseController; // CHANGED
 
-    private final long ENEMY_MOVE_INTERVAL = 100;
-    private long lastEnemyMoveTime = 0;
+    public enum StateType {
+        MENU, GAMEPLAY, PAUSE
+    }
 
     public Game() {
         try {
@@ -45,14 +52,16 @@ public class Game implements ScreenSwitcher {
 
         createNewGame();
 
-        menuController = new MenuController(menuScreen, gameplayScreen);
+        menuController = new MenuController();
         pauseController = new PauseController(pauseScreen, gameplayScreen, menuScreen);
 
-        currentScreen = menuScreen;
-        currentController = menuController;
+        states.put(StateType.MENU, new MenuState(menuController));
+        states.put(StateType.GAMEPLAY, new GameplayState(gameplayController));
+        states.put(StateType.PAUSE, new PauseState(pauseController));
+        currentState = states.get(StateType.MENU);
     }
 
-    private void createNewGame() {
+    public void createNewGame() {
         int width = screen.getTerminalSize().getColumns();
         int height = screen.getTerminalSize().getRows();
 
@@ -60,97 +69,77 @@ public class Game implements ScreenSwitcher {
         gameplayScreen = new GameplayScreen(space);
 
         shipController = new ShipController(space.getShip(), space);
-        EnemyGroupController enemyController =
-                new EnemyGroupController(space.getEnemies(), space);
-        this.enemyController = enemyController;
+        enemyController = new EnemyGroupController(space.getEnemies(), space);
 
         gameplayController = new GameplayController(
                 gameplayScreen,
                 pauseScreen,
                 shipController,
-                gameplayScreen,
                 enemyController,
                 this
         );
 
         if (pauseController != null)
             pauseController.setGameplayScreen(gameplayScreen);
+
+        states.put(StateType.GAMEPLAY, new GameplayState(gameplayController));
     }
 
-    @Override
-    public void switchTo(ScreenView screenView) {
-        currentScreen = screenView;
+    public Screen getScreen() {
+        return screen;
+    }
+
+    public MenuScreen getMenuScreen() {
+        return menuScreen;
+    }
+
+    public GameplayScreen getGameplayScreen() {
+        return gameplayScreen;
+    }
+
+    public void changeState(StateType newState) {
+        if (currentState != null) {
+            currentState.exit(this);
+        }
+        currentState = states.get(newState);
+        if (currentState != null) {
+            currentState.enter(this);
+        }
     }
 
     public void run() {
         try {
             while (true) {
-                TextGraphics g = screen.newTextGraphics();
-                TerminalSize size = screen.getTerminalSize();
-                currentScreen.draw(g, size);
+                screen.clear();
+                TextGraphics graphics = screen.newTextGraphics();
 
-                if (currentController instanceof GameplayController gController) {
-                    long now = System.currentTimeMillis();
-                    if (now - lastEnemyMoveTime >= ENEMY_MOVE_INTERVAL) {
-                        gController.updateEnemyMovement();
-                        lastEnemyMoveTime = now;
-                    }
-                    Thread.sleep(10);
-                    gController.updateBullet(g);
-                }
+                currentState.update(this, graphics);
 
                 screen.refresh();
 
                 KeyStroke key = screen.pollInput();
-
                 if (key != null) {
-                    if (currentController instanceof MenuController mController) {
-                        mController.handleInput(key);
-
-                        if (currentScreen == menuScreen && key.getKeyType() == KeyType.Enter) {
-                            createNewGame();
-                            currentScreen = gameplayScreen;
-                            currentController = gameplayController;
-                        }
-                    }
-
-                    else if (currentController instanceof GameplayController gController) {
-                        if (key.getKeyType() == KeyType.Escape) {
-                            currentScreen = pauseScreen;
-                            currentController = pauseController;
-                        } else {
-                            gController.handleInput(key);
-                        }
-                    }
-
-                    else if (currentController instanceof PauseController pController) {
-                        pController.handleInput(key);
-
-                        if (key.getKeyType() == KeyType.Character &&
-                                (key.getCharacter() == 'r' || key.getCharacter() == 'R')) {
-                            createNewGame();
-                            currentScreen = gameplayScreen;
-                            currentController = gameplayController;
-                            pController.resetRestartFlag();
-                        }
-
-                        else if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
-                            currentController = gameplayController;
-                            currentScreen = gameplayScreen;
-                        }
-
-                        else if (key.getKeyType() == KeyType.Character &&
-                                (key.getCharacter() == 'm' || key.getCharacter() == 'M')) {
-                            currentController = menuController;
-                            currentScreen = menuScreen;
-                            menuController.reset();
-                        }
-                    }
+                    currentState.handleInput(this, key);
                 }
 
+                Thread.sleep(10);
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public void switchTo(ScreenView screenView) {
+        if (screenView == pauseScreen) {
+            changeState(StateType.PAUSE);
+        } else if (screenView == gameplayScreen) {
+            changeState(StateType.GAMEPLAY);
+        }
+    }
+
+    public PauseScreen getPauseScreen() {
+        return pauseScreen;
+    }
+
 }
