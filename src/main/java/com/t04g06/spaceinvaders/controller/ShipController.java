@@ -19,25 +19,24 @@ public class ShipController {
         int y = ship.getPosition().getY();
 
         if (key.getKeyType() == KeyType.ArrowLeft) {
-            if (x > space.getMinX())
-                ship.moveLeft();
+            if (x > 0)
+                moveLeft();
         }
 
         if (key.getKeyType() == KeyType.ArrowRight) {
-            if (x < space.getMaxX())
-                ship.moveRight();
-        }
-
-        if (key.getKeyType() == KeyType.ArrowUp) {
-            if (y > space.getMinY())
-                ship.moveUp();
-        }
-
-        if (key.getKeyType() == KeyType.ArrowDown) {
-            if (y < space.getMaxY())
-                ship.moveDown();
+            if (x < space.getWidth() - 7)
+                moveRight();
         }
     }
+
+    public void moveLeft(){
+        ship.moveLeft();
+    }
+
+    public void moveRight(){
+        ship.moveRight();
+    }
+
     public Ship getShip() {
         return ship;
     }

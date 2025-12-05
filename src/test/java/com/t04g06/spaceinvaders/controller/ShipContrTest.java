@@ -28,7 +28,6 @@ class ShipContrTest {
         Position pos = mock(Position.class);
         when(ship.getPosition()).thenReturn(pos);
         when(pos.getX()).thenReturn(5);
-        when(space.getMinX()).thenReturn(0);
 
         KeyStroke key = new KeyStroke(KeyType.ArrowLeft);
         controller.handleInput(key);
@@ -41,7 +40,6 @@ class ShipContrTest {
         Position pos = mock(Position.class);
         when(ship.getPosition()).thenReturn(pos);
         when(pos.getX()).thenReturn(0);
-        when(space.getMinX()).thenReturn(0);
 
         KeyStroke key = new KeyStroke(KeyType.ArrowLeft);
         controller.handleInput(key);
@@ -54,7 +52,7 @@ class ShipContrTest {
         Position pos = mock(Position.class);
         when(ship.getPosition()).thenReturn(pos);
         when(pos.getX()).thenReturn(5);
-        when(space.getMaxX()).thenReturn(10);
+        when(space.getWidth()).thenReturn(20);
 
         KeyStroke key = new KeyStroke(KeyType.ArrowRight);
         controller.handleInput(key);
@@ -66,64 +64,12 @@ class ShipContrTest {
     void testMoveRightAtMaxX() {
         Position pos = mock(Position.class);
         when(ship.getPosition()).thenReturn(pos);
-        when(pos.getX()).thenReturn(10);
-        when(space.getMaxX()).thenReturn(10);
+        when(pos.getX()).thenReturn(13);
+        when(space.getWidth()).thenReturn(20);
 
         KeyStroke key = new KeyStroke(KeyType.ArrowRight);
         controller.handleInput(key);
 
         verify(ship, never()).moveRight();
-    }
-
-    @Test
-    void testMoveUpWithinBounds() {
-        Position pos = mock(Position.class);
-        when(ship.getPosition()).thenReturn(pos);
-        when(pos.getY()).thenReturn(5);
-        when(space.getMinY()).thenReturn(0);
-
-        KeyStroke key = new KeyStroke(KeyType.ArrowUp);
-        controller.handleInput(key);
-
-        verify(ship, times(1)).moveUp();
-    }
-
-    @Test
-    void testMoveUpAtMinY() {
-        Position pos = mock(Position.class);
-        when(ship.getPosition()).thenReturn(pos);
-        when(pos.getY()).thenReturn(0);
-        when(space.getMinY()).thenReturn(0);
-
-        KeyStroke key = new KeyStroke(KeyType.ArrowUp);
-        controller.handleInput(key);
-
-        verify(ship, never()).moveUp();
-    }
-
-    @Test
-    void testMoveDownWithinBounds() {
-        Position pos = mock(Position.class);
-        when(ship.getPosition()).thenReturn(pos);
-        when(pos.getY()).thenReturn(5);
-        when(space.getMaxY()).thenReturn(10);
-
-        KeyStroke key = new KeyStroke(KeyType.ArrowDown);
-        controller.handleInput(key);
-
-        verify(ship, times(1)).moveDown();
-    }
-
-    @Test
-    void testMoveDownAtMaxY() {
-        Position pos = mock(Position.class);
-        when(ship.getPosition()).thenReturn(pos);
-        when(pos.getY()).thenReturn(10);
-        when(space.getMaxY()).thenReturn(10);
-
-        KeyStroke key = new KeyStroke(KeyType.ArrowDown);
-        controller.handleInput(key);
-
-        verify(ship, never()).moveDown();
     }
 }

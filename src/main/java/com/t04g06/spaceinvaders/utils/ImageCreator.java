@@ -1,5 +1,6 @@
 package com.t04g06.spaceinvaders.utils;
 
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -13,20 +14,40 @@ public class ImageCreator {
 
     private final BufferedImage image;
     private final Position position;
+    private final TextGraphics g;
 
-    public ImageCreator(String path, Position position) {
+    public ImageCreator(String path, Position position, TextGraphics g) {
         try {
             InputStream is = getClass().getResourceAsStream(path);
-            if (is == null) throw new RuntimeException("Imagem não encontrada: " + path);
 
             this.image = ImageIO.read(is);
             this.position = position;
+            this.g = g;
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        draw();
+    }
+
+    public ImageCreator(String path, String s, TextGraphics g, TerminalSize size) {
+        this(path, "centro".equals(s) ? centeredPosition(path, size) : new Position(0, 0), g);
+    }
+
+    private static Position centeredPosition(String path, TerminalSize size) {
+        try (InputStream is = ImageCreator.class.getResourceAsStream(path)) {
+            BufferedImage img = ImageIO.read(is);
+
+            int px = (size.getColumns() - img.getWidth()) / 2;
+            int py = (size.getRows() - img.getHeight()) / 2;
+
+            return new Position(px, py);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
-    public void draw(TextGraphics g) {
+    public void draw() {
         for (int x = 0; x < image.getWidth(); x++) {
             for (int y = 0; y < image.getHeight(); y++) {
 
@@ -43,20 +64,6 @@ public class ImageCreator {
                 TextCharacter pixel = new TextCharacter(' ', c, c);
                 g.setCharacter(position.getX() + x, position.getY() + y, pixel);
             }
-        }
-    }
-
-    public static record Dimensions(int width, int height) {}
-
-    public static Dimensions getDimensions(String path) {
-        try {
-            InputStream is = ImageCreator.class.getResourceAsStream(path);
-
-            BufferedImage img = ImageIO.read(is);
-            return new Dimensions(img.getWidth(), img.getHeight());
-
-        } catch (Exception e) {
-            throw new RuntimeException(e);
         }
     }
 }

@@ -1,11 +1,11 @@
 package com.t04g06.spaceinvaders.controller;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.t04g06.spaceinvaders.model.Bullet;
-import com.t04g06.spaceinvaders.model.Position;
-import com.t04g06.spaceinvaders.model.Ship;
+import com.t04g06.spaceinvaders.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -16,47 +16,52 @@ class BulletControllerTest {
     private Ship ship;
     private Position shipPosition;
     private TextGraphics graphics;
+    private Space space;
 
     @BeforeEach
     void setUp() {
-        bulletController = new BulletController();
+        space = mock(Space.class);
+        when(space.getBullets()).thenReturn(new ArrayList<>());
+
+        bulletController = new BulletController(space);
+
         ship = mock(Ship.class);
         shipPosition = mock(Position.class);
         when(ship.getPosition()).thenReturn(shipPosition);
+
         graphics = mock(TextGraphics.class);
     }
 
     @Test
-    void shoot_createsBulletWhenNoneExists() {
+    void shoot_addsBulletToSpace() {
         when(shipPosition.getX()).thenReturn(5);
         when(shipPosition.getY()).thenReturn(10);
 
         bulletController.shoot(ship);
 
-        Bullet bullet = bulletController.getCurrentBullet();
-        assertNotNull(bullet);
-        assertTrue(bullet.isActive());
-        assertEquals(7, bullet.getPosition().getX());
-        assertEquals(8, bullet.getPosition().getY());
+        assertEquals(1, space.getBullets().size());
+        Bullet b = space.getBullets().get(0);
+
+        assertEquals(7, b.getPosition().getX());
+        assertEquals(8, b.getPosition().getY());
     }
 
     @Test
-    void shoot_doesNotCreateNewBulletWhenActive() {
+    void update_movesBulletsUp() {
         when(shipPosition.getX()).thenReturn(5);
         when(shipPosition.getY()).thenReturn(10);
 
         bulletController.shoot(ship);
-        Bullet firstBullet = bulletController.getCurrentBullet();
+        Bullet b = space.getBullets().get(0);
 
-        bulletController.shoot(ship);
-        Bullet secondBullet = bulletController.getCurrentBullet();
+        bulletController.update(graphics);
 
-        assertSame(firstBullet, secondBullet);
+        assertEquals(7, b.getPosition().getX());
+        assertEquals(7, b.getPosition().getY());
     }
 
     @Test
-    void update_movesBulletUpAndDraws() {
-        when(ship.getPosition()).thenReturn(shipPosition);
+    void update_drawsBullets() {
         when(shipPosition.getX()).thenReturn(5);
         when(shipPosition.getY()).thenReturn(10);
 
@@ -64,12 +69,6 @@ class BulletControllerTest {
 
         bulletController.update(graphics);
 
-        Bullet bullet = bulletController.getCurrentBullet();
-        assertEquals(7, bullet.getPosition().getY());
-
-        bullet.draw(graphics);
-        verify(graphics, atLeastOnce()).setForegroundColor(any());
-        verify(graphics, atLeast(3)).putString(anyInt(), anyInt(), anyString());
+        verify(graphics, atLeastOnce()).putString(anyInt(), anyInt(), anyString());
     }
-
 }

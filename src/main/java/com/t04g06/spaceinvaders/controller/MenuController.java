@@ -2,31 +2,30 @@ package com.t04g06.spaceinvaders.controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import com.t04g06.spaceinvaders.view.ScreenView;
 
 public class MenuController {
-    private ScreenView menuScreen;
-    private ScreenView gameplayScreen;
-    private ScreenView currentScreen;
-
-    public MenuController(ScreenView menuScreen, ScreenView gameplayScreen) {
-        this.menuScreen = menuScreen;
-        this.gameplayScreen = gameplayScreen;
-        this.currentScreen = menuScreen;
-    }
+    private boolean startGame = false;
 
     public void handleInput(KeyStroke key) {
         if (key == null) return;
-        if (key.getKeyType() == KeyType.Enter) currentScreen = gameplayScreen;
-        else if (key.getKeyType() == KeyType.Character && (key.getCharacter() == 'q' || key.getCharacter() == 'Q')) System.exit(0);
 
+        if (key.getKeyType() == KeyType.Character) {
+            char c = key.getCharacter();
+            if (c == 'q' || c == 'Q') {
+                System.exit(0);
+            }
+        }
+
+        if (key.getKeyType() == KeyType.Enter) {
+            startGame = true;
+        }
     }
 
-    public ScreenView getCurrentScreen() {
-        return currentScreen;
+    public boolean shouldStartGame() {
+        return startGame;
     }
 
     public void reset() {
-        currentScreen = menuScreen;
+        startGame = false;
     }
 }

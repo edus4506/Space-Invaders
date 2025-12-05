@@ -13,6 +13,7 @@ public class Ship {
 
     public void draw(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
+        graphics.setBackgroundColor(new TextColor.RGB(12, 10, 10));
 
         int x = position.getX();
         int y = position.getY();
@@ -37,14 +38,6 @@ public class Ship {
     }
     public void moveRight() {
         Position newPos = new Position(this.position.getX() + 1, this.position.getY());
-        setPosition(newPos);
-    }
-    public void moveUp() {
-        Position newPos = new Position(position.getX(), position.getY() - 1);
-        setPosition(newPos);
-    }
-    public void moveDown() {
-        Position newPos = new Position(position.getX(), position.getY() + 1);
         setPosition(newPos);
     }
 }

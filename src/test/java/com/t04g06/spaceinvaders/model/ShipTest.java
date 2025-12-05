@@ -36,22 +36,6 @@ public class ShipTest {
     }
 
     @Test
-    public void testMoveUp() {
-        ship.moveUp();
-        Position pos = ship.getPosition();
-        assertEquals(5,pos.getX());
-        assertEquals(4, pos.getY());
-    }
-
-    @Test
-    public void testMoveDown() {
-        ship.moveDown();
-        Position pos = ship.getPosition();
-        assertEquals(5,pos.getX());
-        assertEquals(6, pos.getY());
-    }
-
-    @Test
     public void testSetPosition(){
         Position newPos = new Position(6,7);
         ship.setPosition(newPos);
