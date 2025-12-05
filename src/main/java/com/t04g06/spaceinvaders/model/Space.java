@@ -24,6 +24,8 @@ public class Space {
 
         for (int i = 0; i < enemyCount; i++) {
             enemies.add(new Enemy(startX + i * 12, y));
+            enemies.add(new Enemy(startX + i * 12, y+10));
+            enemies.add(new Enemy(startX + i * 12, y+20));
         }
     }
     public TerminalSize getSize() {

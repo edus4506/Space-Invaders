@@ -42,10 +42,14 @@ public class GameplayScreen implements ScreenView {
         new ImageCreator("/default_pack/numbers/" + s.charAt(1) + ".png", new Position(33, 3), g);
     }
 
-    public void drawHeart(TextGraphics g){
+    public void drawHeart(TextGraphics g) {
         new ImageCreator("/default_pack/heart.png", new Position(118, 2), g);
         new ImageCreator("/default_pack/heart.png", new Position(109, 2), g);
         new ImageCreator("/default_pack/heart.png", new Position(100, 2), g);
+    }
+
+    public void drawColision(Position colision, TextGraphics g) {
+        new ImageCreator("/default_pack/colision.png", colision, g);
     }
 
     public Space getSpace() {

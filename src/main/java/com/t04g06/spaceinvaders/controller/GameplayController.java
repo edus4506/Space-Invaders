@@ -57,7 +57,7 @@ public class GameplayController {
     }
 
     public void updateBullet(TextGraphics graphics) {
-        bulletController.update(graphics);
+        bulletController.update(graphics, gameplayScreen);
     }
 
     public GameplayScreen getGameplayScreen() {

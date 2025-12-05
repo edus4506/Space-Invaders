@@ -5,11 +5,13 @@ import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Ship;
+import com.t04g06.spaceinvaders.view.GameplayScreen;
 
 public class BulletController {
 
     private final Space space;
     private int score = 0;
+    private Position colision = new Position(0, 0);
 
     public BulletController(Space space) {
         this.space = space;
@@ -19,13 +21,17 @@ public class BulletController {
         return score;
     }
 
+    public Position getColision() {
+        return colision;
+    }
+
     public void shoot(Ship ship) {
         Position p = ship.getPosition();
         Bullet newBullet = new Bullet(p.getX() + 2, p.getY() - 2);
         space.getBullets().add(newBullet);
     }
 
-    public void update(TextGraphics graphics) {
+    public void update(TextGraphics graphics, GameplayScreen gamePlayScreen) {
         for (int i = 0; i < space.getBullets().size(); i++) {
             Bullet b = space.getBullets().get(i);
             b.moveUp();
@@ -48,6 +54,10 @@ public class BulletController {
                     space.getEnemies().remove(j);
                     space.getBullets().remove(i);
                     score++;
+
+                    colision = new Position(e.getPosition().getX(), e.getPosition().getY());
+                    gamePlayScreen.drawColision(colision, graphics);
+
                     i--;
                     break;
                 }
