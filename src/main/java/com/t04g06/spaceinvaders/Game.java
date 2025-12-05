@@ -9,7 +9,7 @@ import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.state.GameplayState;
 import com.t04g06.spaceinvaders.state.MenuState;
-import com.t04g06.spaceinvaders.state.PauseState; // CHANGED
+import com.t04g06.spaceinvaders.state.PauseState;
 import com.t04g06.spaceinvaders.view.GameplayScreen;
 import com.t04g06.spaceinvaders.view.MenuScreen;
 import com.t04g06.spaceinvaders.view.PauseScreen;
@@ -22,8 +22,8 @@ import java.util.Map;
 public class Game implements ScreenSwitcher {
 
     private Screen screen;
-    private Map<StateType, GameState> states = new HashMap<>();
-    private GameState currentState;
+    private final Map<StateType, GameState> states = new HashMap<>();
+    private GameState currentState = null;
 
     private MenuScreen menuScreen;
     private PauseScreen pauseScreen;
@@ -33,7 +33,7 @@ public class Game implements ScreenSwitcher {
     private EnemyGroupController enemyController;
     private MenuController menuController;
     private GameplayController gameplayController;
-    private PauseController pauseController; // CHANGED
+    private PauseController pauseController;
 
     public enum StateType {
         MENU, GAMEPLAY, PAUSE
@@ -50,18 +50,6 @@ public class Game implements ScreenSwitcher {
         menuScreen = new MenuScreen();
         pauseScreen = new PauseScreen();
 
-        createNewGame();
-
-        menuController = new MenuController();
-        pauseController = new PauseController(pauseScreen, gameplayScreen, menuScreen);
-
-        states.put(StateType.MENU, new MenuState(menuController));
-        states.put(StateType.GAMEPLAY, new GameplayState(gameplayController));
-        states.put(StateType.PAUSE, new PauseState(pauseController));
-        currentState = states.get(StateType.MENU);
-    }
-
-    public void createNewGame() {
         int width = screen.getTerminalSize().getColumns();
         int height = screen.getTerminalSize().getRows();
 
@@ -79,10 +67,14 @@ public class Game implements ScreenSwitcher {
                 this
         );
 
-        if (pauseController != null)
-            pauseController.setGameplayScreen(gameplayScreen);
+        pauseController = new PauseController(pauseScreen, gameplayScreen, menuScreen);
+        menuController = new MenuController();
 
+        states.put(StateType.MENU, new MenuState(menuController));
         states.put(StateType.GAMEPLAY, new GameplayState(gameplayController));
+        states.put(StateType.PAUSE, new PauseState(pauseController));
+
+        currentState = states.get(StateType.MENU);
     }
 
     public Screen getScreen() {
@@ -97,14 +89,14 @@ public class Game implements ScreenSwitcher {
         return gameplayScreen;
     }
 
+    public GameplayController getGameplayController(){
+        return gameplayController;
+    }
+
     public void changeState(StateType newState) {
-        if (currentState != null) {
-            currentState.exit(this);
-        }
+        if (currentState != null) currentState.exit(this);
         currentState = states.get(newState);
-        if (currentState != null) {
-            currentState.enter(this);
-        }
+        if (currentState != null) currentState.enter(this);
     }
 
     public void run() {
@@ -112,15 +104,11 @@ public class Game implements ScreenSwitcher {
             while (true) {
                 screen.clear();
                 TextGraphics graphics = screen.newTextGraphics();
-
                 currentState.update(this, graphics);
-
                 screen.refresh();
 
                 KeyStroke key = screen.pollInput();
-                if (key != null) {
-                    currentState.handleInput(this, key);
-                }
+                if (key != null) currentState.handleInput(this, key);
 
                 Thread.sleep(10);
             }
@@ -131,15 +119,11 @@ public class Game implements ScreenSwitcher {
 
     @Override
     public void switchTo(ScreenView screenView) {
-        if (screenView == pauseScreen) {
-            changeState(StateType.PAUSE);
-        } else if (screenView == gameplayScreen) {
-            changeState(StateType.GAMEPLAY);
-        }
+        if (screenView == pauseScreen) changeState(StateType.PAUSE);
+        else if (screenView == gameplayScreen) changeState(StateType.GAMEPLAY);
     }
 
     public PauseScreen getPauseScreen() {
         return pauseScreen;
     }
-
 }

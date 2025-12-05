@@ -4,6 +4,7 @@ import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.Bullet;
+import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
@@ -32,6 +33,19 @@ public class GameplayScreen implements ScreenView {
         for (Bullet b : space.getBullets()) {
             b.draw(g);
         }
+    }
+
+    public void drawScore(TextGraphics g, int score) {
+        String s = String.format("%02d", score);
+
+        new ImageCreator("/default_pack/numbers/" + s.charAt(0) + ".png", new Position(29, 3), g);
+        new ImageCreator("/default_pack/numbers/" + s.charAt(1) + ".png", new Position(33, 3), g);
+    }
+
+    public void drawHeart(TextGraphics g){
+        new ImageCreator("/default_pack/heart.png", new Position(118, 2), g);
+        new ImageCreator("/default_pack/heart.png", new Position(109, 2), g);
+        new ImageCreator("/default_pack/heart.png", new Position(100, 2), g);
     }
 
     public Space getSpace() {

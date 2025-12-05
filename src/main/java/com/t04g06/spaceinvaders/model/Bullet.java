@@ -7,6 +7,7 @@ public class Bullet {
 
     private Position position;
     private boolean active;
+    private int bullet_speed = 3;
 
     public Bullet(int x, int y) {
         this.position = new Position(x, y);
@@ -15,7 +16,7 @@ public class Bullet {
 
     public void moveUp() {
         if (active) {
-            position = new Position(position.getX(), position.getY() - 1);
+            position = new Position(position.getX(), position.getY() - this.bullet_speed);
             if (position.getY() < 0) active = false;
         }
     }

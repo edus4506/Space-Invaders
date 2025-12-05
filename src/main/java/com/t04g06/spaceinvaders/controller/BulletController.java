@@ -6,14 +6,17 @@ import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Ship;
 
-import java.util.Iterator;
-
 public class BulletController {
 
     private final Space space;
+    private int score = 0;
 
     public BulletController(Space space) {
         this.space = space;
+    }
+
+    public int getScore() {
+        return score;
     }
 
     public void shoot(Ship ship) {
@@ -23,15 +26,31 @@ public class BulletController {
     }
 
     public void update(TextGraphics graphics) {
-        Iterator<Bullet> it = space.getBullets().iterator();
-
-        while (it.hasNext()) {
-            Bullet b = it.next();
+        for (int i = 0; i < space.getBullets().size(); i++) {
+            Bullet b = space.getBullets().get(i);
             b.moveUp();
             b.draw(graphics);
 
             if (b.getPosition().getY() < 0) {
-                it.remove();
+                space.getBullets().remove(i);
+                i--;
+                continue;
+            }
+
+            for (int j = 0; j < space.getEnemies().size(); j++) {
+                com.t04g06.spaceinvaders.model.Enemy e = space.getEnemies().get(j);
+
+                if (b.getPosition().getX() >= e.getPosition().getX() &&
+                        b.getPosition().getX() <= e.getPosition().getX() + 6 &&
+                        b.getPosition().getY() >= e.getPosition().getY() &&
+                        b.getPosition().getY() <= e.getPosition().getY() + 3) {
+
+                    space.getEnemies().remove(j);
+                    space.getBullets().remove(i);
+                    score++;
+                    i--;
+                    break;
+                }
             }
         }
     }

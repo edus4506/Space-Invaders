@@ -63,4 +63,8 @@ public class GameplayController {
     public GameplayScreen getGameplayScreen() {
         return gameplayScreen;
     }
+
+    public int getScore() {
+        return bulletController.getScore();
+    }
 }

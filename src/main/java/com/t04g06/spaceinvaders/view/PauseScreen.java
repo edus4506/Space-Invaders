@@ -31,8 +31,8 @@ public class PauseScreen implements ScreenView {
             int ySpace2 = yText + 2;
             int x = (w - options[i].length()) / 2;
             g.putString(x, yText, options[i]);
-            g.putString(x, ySpace1, " ");
-            g.putString(x, ySpace2, " ");
+            g.putString(x, ySpace1, "");
+            g.putString(x, ySpace2, "");
         }
     }
 }

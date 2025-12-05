@@ -24,6 +24,9 @@ public class PauseState implements GameState {
     public void update(Game game, TextGraphics graphics) {
         game.getGameplayScreen().draw(graphics, game.getScreen().getTerminalSize());
 
+        game.getGameplayScreen().drawScore(graphics, game.getGameplayController().getScore());
+        game.getGameplayScreen().drawHeart(graphics);
+
         pauseController.getCurrentScreen().draw(graphics, game.getScreen().getTerminalSize());
     }
 
@@ -33,7 +36,6 @@ public class PauseState implements GameState {
         pauseController.handleInput(key);
 
         if (pauseController.isRestartRequested()) {
-            game.createNewGame();
             game.changeState(Game.StateType.GAMEPLAY);
             pauseController.resetRestartFlag();
         }
