@@ -47,30 +47,12 @@ public class Game implements ScreenSwitcher {
         pauseScreen = new PauseScreen();
         gameOverScreen = new GameOverScreen();
 
-        int width = screen.getTerminalSize().getColumns();
-        int height = screen.getTerminalSize().getRows();
-
-        Space space = new Space(width, height);
-        gameplayScreen = new GameplayScreen(space);
-
-        shipController = new ShipController(space.getShip(), space);
-        enemyController = new EnemyGroupController(space.getEnemies(), space);
-
-        gameplayController = new GameplayController(
-                gameplayScreen,
-                pauseScreen,
-                gameOverScreen,
-                shipController,
-                enemyController,
-                this
-        );
-
-        pauseController = new PauseController(pauseScreen, gameplayScreen, menuScreen);
         menuController = new MenuController();
-        gameOverController = new GameOverController(gameOverScreen, gameplayScreen, menuScreen);
+        pauseController = new PauseController(pauseScreen, null, menuScreen);
+        gameOverController = new GameOverController(gameOverScreen, null, menuScreen);
 
         states.put(StateType.MENU, new MenuState(menuController));
-        states.put(StateType.GAMEPLAY, new GameplayState(gameplayController));
+        states.put(StateType.GAMEPLAY, new GameplayState(null));
         states.put(StateType.PAUSE, new PauseState(pauseController));
         states.put(StateType.GAMEOVER, new GameOverState(gameOverController));
 
@@ -93,7 +75,8 @@ public class Game implements ScreenSwitcher {
                 gameOverScreen,
                 shipController,
                 enemyController,
-                this
+                this,
+                space
         );
 
         states.put(StateType.GAMEPLAY, new GameplayState(gameplayController));

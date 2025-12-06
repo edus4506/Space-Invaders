@@ -7,20 +7,18 @@ import java.util.List;
 
 public class EnemyGroupController {
 
-    private final List<Enemy> enemies;
+    private List<Enemy> enemies;
     private final Space space;
 
-    private boolean movingLeft = true;
-
     private long lastMove = 0;
-    private long moveDelay = 100;
+    private long moveDelay = 1;
 
     public EnemyGroupController(List<Enemy> enemies, Space space) {
         this.enemies = enemies;
         this.space = space;
     }
 
-    public void update() {
+    public void update(boolean movingLeft) {
 
         long now = System.currentTimeMillis();
         if (now - lastMove < moveDelay) return;
@@ -39,7 +37,6 @@ public class EnemyGroupController {
             if (minX > space.getMinX() + 5) {
                 for (Enemy e : enemies) e.moveLeft();
             } else {
-                movingLeft = false;
                 for (Enemy e : enemies) e.moveDown();
             }
         }
@@ -47,7 +44,6 @@ public class EnemyGroupController {
             if (maxX < space.getMaxX() - 5) {
                 for (Enemy e : enemies) e.moveRight();
             } else {
-                movingLeft = true;
                 for (Enemy e : enemies) e.moveDown();
             }
         }

@@ -3,6 +3,7 @@ package com.t04g06.spaceinvaders.controller;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.model.Enemy;
+import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.view.GameOverScreen;
 import com.t04g06.spaceinvaders.view.GameplayScreen;
 import com.t04g06.spaceinvaders.view.PauseScreen;
@@ -10,16 +11,21 @@ import com.googlecode.lanterna.input.KeyStroke;
 
 public class GameplayController {
 
-    private GameplayScreen gameplayScreen;
-    private PauseScreen pauseScreen;
-    private GameOverScreen gameOverScreen;
-    private ShipController shipController;
-    private EnemyGroupController enemyController;
-    private ScreenSwitcher screenSwitcher;
-    private BulletController bulletController;
+    private final GameplayScreen gameplayScreen;
+    private final PauseScreen pauseScreen;
+    private final GameOverScreen gameOverScreen;
+    private final ShipController shipController;
+    private final EnemyGroupController enemyController;
+    private final ScreenSwitcher screenSwitcher;
+    private final BulletController bulletController;
+    private final Space space;
 
     private long lastShotTime = 0;
     private final long SHOT_COOLDOWN = 500;
+
+    private int counter = 0;
+    private int currentY;
+    private boolean b = true;
 
     public GameplayController(
             GameplayScreen gameplayScreen,
@@ -27,8 +33,12 @@ public class GameplayController {
             GameOverScreen gameOverScreen,
             ShipController shipController,
             EnemyGroupController enemyController,
-            ScreenSwitcher screenSwitcher
+            ScreenSwitcher screenSwitcher,
+            Space space
     ) {
+        this.space = space;
+        space.createEnemyLine(0);
+
         this.gameplayScreen = gameplayScreen;
         this.pauseScreen = pauseScreen;
         this.gameOverScreen = gameOverScreen;
@@ -36,6 +46,8 @@ public class GameplayController {
         this.enemyController = enemyController;
         this.screenSwitcher = screenSwitcher;
         this.bulletController = new BulletController(gameplayScreen.getSpace());
+
+        this.currentY = enemyController.getEnemies().getFirst().getPosition().getY();
     }
 
     public void handleInput(KeyStroke key) {
@@ -58,7 +70,18 @@ public class GameplayController {
     }
 
     public void updateEnemyMovement() {
-        enemyController.update();
+        if(counter < space.getEnemyLineCount() && b){
+            space.createEnemyLine(counter); b=false;
+        }
+
+        if(counter%2==0) enemyController.update(true);
+        else enemyController.update(false);
+
+        if (enemyController.getEnemies().getFirst().getPosition().getY() != currentY){
+            currentY = enemyController.getEnemies().getFirst().getPosition().getY();
+            counter++;
+            b=true;
+        }
 
         int shipY = shipController.getShip().getPosition().getY();
 

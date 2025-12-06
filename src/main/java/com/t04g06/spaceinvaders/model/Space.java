@@ -10,24 +10,31 @@ public class Space {
     private final int height;
     private final int width;
     private final Ship ship;
+
     private List<Bullet> bullets = new ArrayList<>();
     private final List<Enemy> enemies = new ArrayList<>();
+
+    private final int enemyLineCount = 3;
     private final int enemyCount = 7;
 
     public Space(int width, int height){
         this.height = height;
         this.width = width;
         this.ship = new Ship(width / 2, height - 5);
+    }
 
-        int startX = width / 2 - (enemyCount * 6);
-        int y = 10;
-
-        for (int i = 0; i < enemyCount; i++) {
-            enemies.add(new Enemy(startX + i * 12, y));
-            enemies.add(new Enemy(startX + i * 12, y+10));
-            enemies.add(new Enemy(startX + i * 12, y+20));
+    public void createEnemyLine(int linesAdded){
+        if(linesAdded%2==0){
+            for (int i = 0; i < enemyCount; i++) {
+                int startX = width - 10 - ((enemyCount - 1) * 12);
+                enemies.add(new Enemy(startX + i * 12, 10));
+            }
+        }
+        else{
+            for (int i = 0; i < enemyCount; i++) enemies.add(new Enemy(5 + i * 12, 10));
         }
     }
+
     public TerminalSize getSize() {
         return new TerminalSize(width, height);
     }
@@ -56,5 +63,11 @@ public class Space {
         return height;
     }
 
-    public List<Bullet> getBullets() { return bullets; }
+    public List<Bullet> getBullets() {
+        return bullets;
+    }
+
+    public int getEnemyLineCount() {
+        return enemyLineCount;
+    }
 }
