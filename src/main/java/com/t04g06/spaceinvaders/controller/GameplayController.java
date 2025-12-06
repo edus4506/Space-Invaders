@@ -25,7 +25,7 @@ public class GameplayController {
 
     private int counter = 0;
     private int currentY;
-    private boolean b = true;
+    private boolean new_line = true;
 
     public GameplayController(
             GameplayScreen gameplayScreen,
@@ -70,8 +70,8 @@ public class GameplayController {
     }
 
     public void updateEnemyMovement() {
-        if(counter < space.getEnemyLineCount() && b){
-            space.createEnemyLine(counter); b=false;
+        if(counter < space.getEnemyLineCount() && new_line){
+            space.createEnemyLine(counter); new_line=false;
         }
 
         if(counter%2==0) enemyController.update(true);
@@ -80,7 +80,7 @@ public class GameplayController {
         if (enemyController.getEnemies().getFirst().getPosition().getY() != currentY){
             currentY = enemyController.getEnemies().getFirst().getPosition().getY();
             counter++;
-            b=true;
+            new_line=true;
         }
 
         int shipY = shipController.getShip().getPosition().getY();
