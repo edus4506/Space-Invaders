@@ -28,6 +28,7 @@ public class MenuState implements GameState {
         menuController.handleInput(key);
 
         if (menuController.shouldStartGame()) {
+            game.createNewGame();
             game.changeState(Game.StateType.GAMEPLAY);
         }
     }

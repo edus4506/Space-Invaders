@@ -36,12 +36,15 @@ public class PauseState implements GameState {
         pauseController.handleInput(key);
 
         if (pauseController.isRestartRequested()) {
+            game.createNewGame();
             game.changeState(Game.StateType.GAMEPLAY);
             pauseController.resetRestartFlag();
+            return;
         }
 
         if (pauseController.getCurrentScreen() == game.getMenuScreen()) {
             game.changeState(Game.StateType.MENU);
+            return;
         }
 
         if (pauseController.getCurrentScreen() == game.getGameplayScreen()) {

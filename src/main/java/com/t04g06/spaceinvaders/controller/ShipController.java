@@ -16,16 +16,15 @@ public class ShipController {
 
     public void handleInput(KeyStroke key) {
         int x = ship.getPosition().getX();
-        int y = ship.getPosition().getY();
 
-        if (key.getKeyType() == KeyType.ArrowLeft) {
-            if (x > 0)
-                moveLeft();
-        }
+        if (key.getKeyType() == KeyType.ArrowLeft && x > 0) moveLeft();
 
-        if (key.getKeyType() == KeyType.ArrowRight) {
-            if (x < space.getWidth() - 7)
-                moveRight();
+        else if (key.getKeyType() == KeyType.ArrowRight && x < space.getWidth() - 7) moveRight();
+
+        else if (key.getKeyType() == KeyType.Character) {
+            char c = key.getCharacter();
+            if ((c == 'a' || c == 'A') && x > 0) moveLeft();
+            if ((c == 'd' || c == 'D') && x < space.getWidth() - 7) moveRight();
         }
     }
 

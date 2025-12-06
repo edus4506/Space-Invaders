@@ -77,26 +77,30 @@ public class Game implements ScreenSwitcher {
         currentState = states.get(StateType.MENU);
     }
 
-    public Screen getScreen() {
-        return screen;
-    }
+    public void createNewGame() {
+        int width = screen.getTerminalSize().getColumns();
+        int height = screen.getTerminalSize().getRows();
 
-    public MenuScreen getMenuScreen() {
-        return menuScreen;
-    }
+        Space space = new Space(width, height);
 
-    public GameplayScreen getGameplayScreen() {
-        return gameplayScreen;
-    }
+        gameplayScreen = new GameplayScreen(space);
 
-    public GameplayController getGameplayController(){
-        return gameplayController;
-    }
+        shipController = new ShipController(space.getShip(), space);
+        enemyController = new EnemyGroupController(space.getEnemies(), space);
 
-    public void changeState(StateType newState) {
-        if (currentState != null) currentState.exit(this);
-        currentState = states.get(newState);
-        if (currentState != null) currentState.enter(this);
+        gameplayController = new GameplayController(
+                gameplayScreen,
+                pauseScreen,
+                shipController,
+                enemyController,
+                this
+        );
+
+        states.put(StateType.GAMEPLAY, new GameplayState(gameplayController));
+
+        if (pauseController != null) {
+            pauseController.setGameplayScreen(gameplayScreen);
+        }
     }
 
     public void run() {
@@ -123,7 +127,29 @@ public class Game implements ScreenSwitcher {
         else if (screenView == gameplayScreen) changeState(StateType.GAMEPLAY);
     }
 
+    public void changeState(StateType newState) {
+        if (currentState != null) currentState.exit(this);
+        currentState = states.get(newState);
+        if (currentState != null) currentState.enter(this);
+    }
+
+    public Screen getScreen() {
+        return screen;
+    }
+
+    public MenuScreen getMenuScreen() {
+        return menuScreen;
+    }
+
     public PauseScreen getPauseScreen() {
         return pauseScreen;
+    }
+
+    public GameplayScreen getGameplayScreen() {
+        return gameplayScreen;
+    }
+
+    public GameplayController getGameplayController(){
+        return gameplayController;
     }
 }
