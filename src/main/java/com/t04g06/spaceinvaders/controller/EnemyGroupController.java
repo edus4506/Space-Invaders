@@ -52,4 +52,8 @@ public class EnemyGroupController {
             }
         }
     }
+
+    public List<Enemy> getEnemies() {
+        return enemies;
+    }
 }
