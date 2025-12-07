@@ -62,7 +62,7 @@ public class ImageCreator {
                 TextColor.RGB c = new TextColor.RGB(r, gr, b);
 
                 TextCharacter pixel = new TextCharacter(' ', c, c);
-                g.setCharacter(position.getX() + x, position.getY() + y, pixel);
+                g.setCharacter(position.x() + x, position.y() + y, pixel);
             }
         }
     }

@@ -7,8 +7,8 @@ import com.t04g06.spaceinvaders.view.ScreenView;
 public class GameOverController {
 
     private ScreenView currentScreen;
-    private ScreenView gameplayScreen;
-    private ScreenView menuScreen;
+    private final ScreenView gameplayScreen;
+    private final ScreenView menuScreen;
 
     private boolean restartRequested = false;
 

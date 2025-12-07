@@ -8,7 +8,7 @@ public class PauseController {
 
     private ScreenView currentScreen;
     private ScreenView gameplayScreen;
-    private ScreenView menuScreen;
+    private final ScreenView menuScreen;
 
     private boolean restartRequested = false;
 
@@ -46,13 +46,15 @@ public class PauseController {
         restartRequested = false;
     }
 
-    public ScreenView getCurrentScreen() {
-        return currentScreen;
+    public void setGameplayScreen(ScreenView newGameplayScreen) {
+        this.gameplayScreen = newGameplayScreen;
     }
-    public void setGameplayScreen(ScreenView newGameplayScreen) { this.gameplayScreen = newGameplayScreen; }
 
     public void setCurrentScreen(ScreenView screen) {
         this.currentScreen = screen;
     }
 
+    public ScreenView getCurrentScreen() {
+        return currentScreen;
+    }
 }

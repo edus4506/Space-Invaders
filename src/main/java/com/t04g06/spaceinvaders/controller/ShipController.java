@@ -2,6 +2,7 @@ package com.t04g06.spaceinvaders.controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
+import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Ship;
 import com.t04g06.spaceinvaders.model.Space;
 
@@ -15,7 +16,7 @@ public class ShipController {
     }
 
     public void handleInput(KeyStroke key) {
-        int x = ship.getPosition().getX();
+        int x = ship.getPosition().x();
 
         if (key.getKeyType() == KeyType.ArrowLeft && x > 0) moveLeft();
 
@@ -28,12 +29,18 @@ public class ShipController {
         }
     }
 
-    public void moveLeft(){
-        ship.moveLeft();
+    public void moveLeft()  {
+        ship.setPosition(new Position(
+                ship.getPosition().x() - 1,
+                ship.getPosition().y()
+        ));
     }
 
-    public void moveRight(){
-        ship.moveRight();
+    public void moveRight() {
+        ship.setPosition(new Position(
+                ship.getPosition().x() + 1,
+                ship.getPosition().y()
+        ));
     }
 
     public Ship getShip() {

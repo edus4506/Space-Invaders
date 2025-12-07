@@ -26,7 +26,7 @@ class EnemyContrTest {
 
     @Test
     void testMoveLeftWhenControlFalseAndXAboveLimit() {
-        when(position.getX()).thenReturn(10);
+        when(position.x()).thenReturn(10);
         when(space.getMinX()).thenReturn(0);
 
         controller.update();
@@ -38,7 +38,7 @@ class EnemyContrTest {
 
     @Test
     void testMoveDownAndControlTrueWhenLeftLimitReached() {
-        when(position.getX()).thenReturn(5);
+        when(position.x()).thenReturn(5);
         when(space.getMinX()).thenReturn(0);
 
         controller.update();
@@ -50,11 +50,11 @@ class EnemyContrTest {
 
     @Test
     void testMoveRightWhenControlTrueAndXBelowMaxLimit() {
-        when(position.getX()).thenReturn(5);
+        when(position.x()).thenReturn(5);
         when(space.getMinX()).thenReturn(0);
         controller.update();
 
-        when(position.getX()).thenReturn(6);
+        when(position.x()).thenReturn(6);
         when(space.getMaxX()).thenReturn(15);
         controller.update();
 
@@ -63,11 +63,11 @@ class EnemyContrTest {
 
     @Test
     void testMoveDownAndControlFalseWhenRightLimitReached() {
-        when(position.getX()).thenReturn(5);
+        when(position.x()).thenReturn(5);
         when(space.getMinX()).thenReturn(0);
         controller.update();
 
-        when(position.getX()).thenReturn(10);
+        when(position.x()).thenReturn(10);
         when(space.getMaxX()).thenReturn(15);
         controller.update();
 

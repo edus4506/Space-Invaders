@@ -1,46 +1,32 @@
 package com.t04g06.spaceinvaders.model;
 
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
-
 public class Enemy {
 
     private Position position;
+    private long lastMove = 0;
+    private final long moveDelay = 100;
 
     public Enemy(int x, int y) {
         this.position = new Position(x, y);
-    }
-
-    public void draw(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.ANSI.WHITE);
-
-        int x = position.getX();
-        int y = position.getY();
-
-        graphics.putString(x+2, y,"███");
-        graphics.putString(x,y+1,"█"); graphics.putString(x+3,y+1,"█"); graphics.putString(x+6,y+1,"█");
-        graphics.putString(x,y+2,"███"); graphics.putString(x+4,y+2,"███");
-        graphics.putString(x+2,y+3,"█"); graphics.putString(x+4,y+3,"█");
     }
 
     public Position getPosition() {
         return position;
     }
 
+    public long getLastMove() {
+        return lastMove;
+    }
+
+    public long getMoveDelay() {
+        return moveDelay;
+    }
+
     public void setPosition(Position p) {
         this.position = p;
     }
 
-    public void moveLeft() {
-        Position newPos = new Position(this.position.getX() - 1, this.position.getY());
-        setPosition(newPos);
-    }
-    public void moveRight() {
-        Position newPos = new Position(this.position.getX() + 1, this.position.getY());
-        setPosition(newPos);
-    }
-    public void moveDown() {
-        Position newPos = new Position(position.getX(), position.getY() + 10);
-        setPosition(newPos);
+    public void setLastMove(long lastMove) {
+        this.lastMove = lastMove;
     }
 }

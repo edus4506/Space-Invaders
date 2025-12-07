@@ -27,7 +27,7 @@ class ShipContrTest {
     void testMoveLeftWithinBounds() {
         Position pos = mock(Position.class);
         when(ship.getPosition()).thenReturn(pos);
-        when(pos.getX()).thenReturn(5);
+        when(pos.x()).thenReturn(5);
 
         KeyStroke key = new KeyStroke(KeyType.ArrowLeft);
         controller.handleInput(key);
@@ -39,7 +39,7 @@ class ShipContrTest {
     void testMoveLeftAtMinX() {
         Position pos = mock(Position.class);
         when(ship.getPosition()).thenReturn(pos);
-        when(pos.getX()).thenReturn(0);
+        when(pos.x()).thenReturn(0);
 
         KeyStroke key = new KeyStroke(KeyType.ArrowLeft);
         controller.handleInput(key);
@@ -51,7 +51,7 @@ class ShipContrTest {
     void testMoveRightWithinBounds() {
         Position pos = mock(Position.class);
         when(ship.getPosition()).thenReturn(pos);
-        when(pos.getX()).thenReturn(5);
+        when(pos.x()).thenReturn(5);
         when(space.getWidth()).thenReturn(20);
 
         KeyStroke key = new KeyStroke(KeyType.ArrowRight);
@@ -64,7 +64,7 @@ class ShipContrTest {
     void testMoveRightAtMaxX() {
         Position pos = mock(Position.class);
         when(ship.getPosition()).thenReturn(pos);
-        when(pos.getX()).thenReturn(13);
+        when(pos.x()).thenReturn(13);
         when(space.getWidth()).thenReturn(20);
 
         KeyStroke key = new KeyStroke(KeyType.ArrowRight);

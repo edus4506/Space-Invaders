@@ -22,9 +22,12 @@ public class GameplayController {
 
     private long lastShotTime = 0;
     private final long SHOT_COOLDOWN = 500;
+    private long pauseStartTime = 0;
+    private double frozenCooldownPercent = 1.0;
 
     private int counter = 0;
     private int currentY;
+    private boolean direction = true;
     private boolean new_line = true;
 
     public GameplayController(
@@ -37,7 +40,6 @@ public class GameplayController {
             Space space
     ) {
         this.space = space;
-        space.createEnemyLine(0);
 
         this.gameplayScreen = gameplayScreen;
         this.pauseScreen = pauseScreen;
@@ -47,7 +49,7 @@ public class GameplayController {
         this.screenSwitcher = screenSwitcher;
         this.bulletController = new BulletController(gameplayScreen.getSpace());
 
-        this.currentY = enemyController.getEnemies().getFirst().getPosition().getY();
+        this.currentY = 10;
     }
 
     public void handleInput(KeyStroke key) {
@@ -70,23 +72,35 @@ public class GameplayController {
     }
 
     public void updateEnemyMovement() {
-        if(counter < space.getEnemyLineCount() && new_line){
-            space.createEnemyLine(counter); new_line=false;
+        if (enemyController.getEnemies().isEmpty()) {
+            if (counter < space.getEnemyLineCount()) {
+                space.createEnemyLine(counter);
+                counter++;
+                new_line = false;
+            } else {
+                screenSwitcher.switchTo(gameOverScreen);
+                return;
+            }
         }
 
-        if(counter%2==0) enemyController.update(true);
-        else enemyController.update(false);
-
-        if (enemyController.getEnemies().getFirst().getPosition().getY() != currentY){
-            currentY = enemyController.getEnemies().getFirst().getPosition().getY();
+        if (counter < space.getEnemyLineCount() && new_line) {
+            space.createEnemyLine(counter);
             counter++;
-            new_line=true;
+            new_line = false;
         }
 
-        int shipY = shipController.getShip().getPosition().getY();
+        enemyController.update(enemyController.getEnemies(), direction);
+
+        if(enemyController.getEnemies().getFirst().getPosition().y() != currentY){
+            direction = !direction;
+            if (!enemyController.getEnemies().isEmpty()) {
+                currentY = enemyController.getEnemies().getFirst().getPosition().y();
+                new_line = true;
+            }
+        }
 
         for (Enemy enemy : enemyController.getEnemies()) {
-            if (enemy.getPosition().getY() + 5 >= shipY) {
+            if (enemy.getPosition().y() + 5 >= shipController.getShip().getPosition().y()) {
                 screenSwitcher.switchTo(gameOverScreen);
                 return;
             }
@@ -97,11 +111,36 @@ public class GameplayController {
         bulletController.update(graphics, gameplayScreen);
     }
 
+    public void startPauseCooldownFreeze() {
+        pauseStartTime = System.currentTimeMillis();
+    }
+
+    public void resumeCooldownAfterPause() {
+        long pausedDuration = System.currentTimeMillis() - pauseStartTime;
+        lastShotTime += pausedDuration;
+    }
+
+    public void freezeCooldownVisual() {
+        frozenCooldownPercent = getCooldownPercent();
+    }
+
+    public double getCooldownPercent() {
+        long now = System.currentTimeMillis();
+        long elapsed = now - lastShotTime;
+        double percent = (double) elapsed / SHOT_COOLDOWN;
+        if (percent > 1) percent = 1;
+        return percent;
+    }
+
     public GameplayScreen getGameplayScreen() {
         return gameplayScreen;
     }
 
     public int getScore() {
         return bulletController.getScore();
+    }
+
+    public double getFrozenCooldownPercent() {
+        return frozenCooldownPercent;
     }
 }

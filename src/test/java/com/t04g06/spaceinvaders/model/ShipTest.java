@@ -16,23 +16,23 @@ public class ShipTest {
     @Test
     public void testConstructor() {
         Position pos = ship.getPosition();
-        assertEquals(5, pos.getX());
-        assertEquals(5, pos.getY());
+        assertEquals(5, pos.x());
+        assertEquals(5, pos.y());
     }
 
     @Test
     public void testMoveLeft() {
         ship.moveLeft();
         Position pos = ship.getPosition();
-        assertEquals(4, pos.getX());
-        assertEquals(5, pos.getY());
+        assertEquals(4, pos.x());
+        assertEquals(5, pos.y());
     }
 
     @Test public void testMoveRight() {
         ship.moveRight();
         Position pos = ship.getPosition();
-        assertEquals(6,pos.getX());
-        assertEquals(5, pos.getY());
+        assertEquals(6,pos.x());
+        assertEquals(5, pos.y());
     }
 
     @Test
@@ -40,7 +40,7 @@ public class ShipTest {
         Position newPos = new Position(6,7);
         ship.setPosition(newPos);
         Position actualPos = ship.getPosition();
-        assertEquals(6, actualPos.getX());
-        assertEquals(7, actualPos.getY());
+        assertEquals(6, actualPos.x());
+        assertEquals(7, actualPos.y());
     }
 }

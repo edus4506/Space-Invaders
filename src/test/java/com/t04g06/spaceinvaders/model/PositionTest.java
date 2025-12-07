@@ -10,7 +10,7 @@ public class PositionTest {
     @Test
     public void testConstructorAndGetter() {
         Position pos = new Position(3, 6);
-        assertEquals(3, pos.getX());
+        assertEquals(3, pos.x());
     }
 
     @Test

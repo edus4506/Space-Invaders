@@ -7,7 +7,7 @@ import com.t04g06.spaceinvaders.controller.GameplayController;
 
 public class GameplayState implements GameState {
 
-    private GameplayController gameplayController;
+    private final GameplayController gameplayController;
 
     public GameplayState(GameplayController gameplayController) {
         this.gameplayController = gameplayController;
@@ -28,6 +28,7 @@ public class GameplayState implements GameState {
 
         gameplayController.getGameplayScreen().drawScore(graphics, gameplayController.getScore());
         gameplayController.getGameplayScreen().drawHeart(graphics);
+        gameplayController.getGameplayScreen().drawCooldown(graphics, gameplayController.getCooldownPercent());
     }
 
     @Override

@@ -24,32 +24,83 @@ public class GameplayScreen implements ScreenView {
 
         new ImageCreator("/default_pack/gameplay_background.png", "centro", g, size);
 
-        space.getShip().draw(g);
+        drawShip(g);
 
         for (Enemy e : space.getEnemies()) {
-            e.draw(g);
-        }
-
-        for (Bullet b : space.getBullets()) {
-            b.draw(g);
+            drawEnemy(e, g);
         }
     }
 
     public void drawScore(TextGraphics g, int score) {
         String s = String.format("%02d", score);
 
-        new ImageCreator("/default_pack/numbers/" + s.charAt(0) + ".png", new Position(29, 3), g);
-        new ImageCreator("/default_pack/numbers/" + s.charAt(1) + ".png", new Position(33, 3), g);
+        new ImageCreator("/default_pack/numbers/" + s.charAt(0) + ".png", new Position(29, 2), g);
+        new ImageCreator("/default_pack/numbers/" + s.charAt(1) + ".png", new Position(33, 2), g);
     }
 
     public void drawHeart(TextGraphics g) {
-        new ImageCreator("/default_pack/heart.png", new Position(118, 2), g);
-        new ImageCreator("/default_pack/heart.png", new Position(109, 2), g);
-        new ImageCreator("/default_pack/heart.png", new Position(100, 2), g);
+        new ImageCreator("/default_pack/heart.png", new Position(118, 1), g);
+        new ImageCreator("/default_pack/heart.png", new Position(109, 1), g);
+        new ImageCreator("/default_pack/heart.png", new Position(100, 1), g);
+    }
+
+    public void drawShip(TextGraphics graphics) {
+        graphics.setForegroundColor(TextColor.ANSI.WHITE);
+        graphics.setBackgroundColor(new TextColor.RGB(12, 10, 10));
+
+        int x = space.getShip().getPosition().x();
+        int y = space.getShip().getPosition().y();
+
+        graphics.putString(x,     y,     " /-\\ ");
+        graphics.putString(x,     y + 1, "/###\\");
+        graphics.putString(x,     y + 2, "|###|");
+        graphics.putString(x,     y + 3, " \\-/ ");
     }
 
     public void drawColision(Position colision, TextGraphics g) {
         new ImageCreator("/default_pack/colision.png", colision, g);
+    }
+
+    public void drawEnemy(Enemy e, TextGraphics graphics) {
+        graphics.setForegroundColor(TextColor.ANSI.WHITE);
+
+        int x = e.getPosition().x();
+        int y = e.getPosition().y();
+
+        graphics.putString(x+2, y,"███");
+        graphics.putString(x,y+1,"█"); graphics.putString(x+3,y+1,"█"); graphics.putString(x+6,y+1,"█");
+        graphics.putString(x,y+2,"███"); graphics.putString(x+4,y+2,"███");
+        graphics.putString(x+2,y+3,"█"); graphics.putString(x+4,y+3,"█");
+    }
+
+    public void drawBullet(TextGraphics graphics, Bullet b) {
+        if (b.isActive()) {
+            graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT);
+
+            int x = b.getPosition().x();
+            int y = b.getPosition().y();
+
+            graphics.putString(x, y, "^");
+            graphics.putString(x - 1, y + 1, "^");
+            graphics.putString(x + 1, y + 1, "^");
+        }
+    }
+
+    public void drawCooldown(TextGraphics g, double percent) {
+        int total = 9;
+        int filled = (int)(total * percent);
+
+        int x = space.getShip().getPosition().x() - 3;
+        int y = space.getShip().getPosition().y() + 5;
+
+        StringBuilder bar = new StringBuilder();
+        for (int i = 0; i < filled; i++) bar.append('O');
+        for (int i = filled; i < total; i++) bar.append('█');
+
+        g.setForegroundColor(TextColor.ANSI.WHITE);
+
+        if(bar.charAt(8) != 'O') g.putString(x, y, "[" + bar + "]");
+
     }
 
     public Space getSpace() {

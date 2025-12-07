@@ -3,11 +3,12 @@ package com.t04g06.spaceinvaders.state;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.controller.GameplayController;
 import com.t04g06.spaceinvaders.controller.PauseController;
 
 public class PauseState implements GameState {
 
-    private PauseController pauseController;
+    private final PauseController pauseController;
 
     public PauseState(PauseController pauseController) {
         this.pauseController = pauseController;
@@ -17,19 +18,29 @@ public class PauseState implements GameState {
     public void enter(Game game) {
         pauseController.resetRestartFlag();
         pauseController.setCurrentScreen(game.getPauseScreen());
-    }
 
+        GameplayController gc = game.getGameplayController();
+        if (gc != null) {
+            gc.startPauseCooldownFreeze();
+            gc.freezeCooldownVisual();
+        }
+    }
 
     @Override
     public void update(Game game, TextGraphics graphics) {
+
         game.getGameplayScreen().draw(graphics, game.getScreen().getTerminalSize());
 
-        game.getGameplayScreen().drawScore(graphics, game.getGameplayController().getScore());
-        game.getGameplayScreen().drawHeart(graphics);
+        GameplayController gc = game.getGameplayController();
+
+        if (gc != null) {
+            game.getGameplayScreen().drawScore(graphics, game.getGameplayController().getScore());
+            game.getGameplayScreen().drawHeart(graphics);
+            game.getGameplayScreen().drawCooldown(graphics, gc.getFrozenCooldownPercent());
+        }
 
         pauseController.getCurrentScreen().draw(graphics, game.getScreen().getTerminalSize());
     }
-
 
     @Override
     public void handleInput(Game game, KeyStroke key) {
@@ -54,5 +65,7 @@ public class PauseState implements GameState {
 
     @Override
     public void exit(Game game) {
+        GameplayController gc = game.getGameplayController();
+        if (gc != null) gc.resumeCooldownAfterPause();
     }
 }

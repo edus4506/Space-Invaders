@@ -34,36 +34,36 @@ class BulletControllerTest {
 
     @Test
     void shoot_addsBulletToSpace() {
-        when(shipPosition.getX()).thenReturn(5);
-        when(shipPosition.getY()).thenReturn(10);
+        when(shipPosition.x()).thenReturn(5);
+        when(shipPosition.y()).thenReturn(10);
 
         bulletController.shoot(ship);
 
         assertEquals(1, space.getBullets().size());
         Bullet b = space.getBullets().get(0);
 
-        assertEquals(7, b.getPosition().getX());
-        assertEquals(8, b.getPosition().getY());
+        assertEquals(7, b.getPosition().x());
+        assertEquals(8, b.getPosition().y());
     }
 
     @Test
     void update_movesBulletsUp() {
-        when(shipPosition.getX()).thenReturn(5);
-        when(shipPosition.getY()).thenReturn(10);
+        when(shipPosition.x()).thenReturn(5);
+        when(shipPosition.y()).thenReturn(10);
 
         bulletController.shoot(ship);
         Bullet b = space.getBullets().get(0);
 
         bulletController.update(graphics);
 
-        assertEquals(7, b.getPosition().getX());
-        assertEquals(7, b.getPosition().getY());
+        assertEquals(7, b.getPosition().x());
+        assertEquals(7, b.getPosition().y());
     }
 
     @Test
     void update_drawsBullets() {
-        when(shipPosition.getX()).thenReturn(5);
-        when(shipPosition.getY()).thenReturn(10);
+        when(shipPosition.x()).thenReturn(5);
+        when(shipPosition.y()).thenReturn(10);
 
         bulletController.shoot(ship);
 
