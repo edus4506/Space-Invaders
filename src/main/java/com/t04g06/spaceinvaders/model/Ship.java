@@ -4,8 +4,11 @@ public class Ship {
 
     private Position position;
     private int score = 0;
+    private int health;
+    private final int shot_cooldown = 500;
 
-    public Ship(int x, int y) {
+    public Ship(int x, int y, int health) {
+        this.health = health;
         this.position = new Position(x, y);
     }
 
@@ -15,6 +18,14 @@ public class Ship {
 
     public int getScore() {
         return score;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public int getShot_cooldown() {
+        return shot_cooldown;
     }
 
     public void setPosition(Position p) {

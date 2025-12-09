@@ -38,10 +38,10 @@ public class GameplayScreen implements ScreenView {
         new ImageCreator("/default_pack/numbers/" + s.charAt(1) + ".png", new Position(33, 2), g);
     }
 
-    public void drawHeart(TextGraphics g) {
-        new ImageCreator("/default_pack/heart.png", new Position(118, 1), g);
-        new ImageCreator("/default_pack/heart.png", new Position(109, 1), g);
-        new ImageCreator("/default_pack/heart.png", new Position(100, 1), g);
+    public void drawHeart(int health, TextGraphics g) {
+        for(int i=0; i<health; i++){
+            new ImageCreator("/default_pack/heart.png", new Position(118 - i * 9, 1), g);
+        }
     }
 
     public void drawShip(TextGraphics graphics) {

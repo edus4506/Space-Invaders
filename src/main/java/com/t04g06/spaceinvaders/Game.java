@@ -57,6 +57,7 @@ public class Game implements ScreenSwitcher {
         states.put(StateType.GAMEOVER, new GameOverState(gameOverController));
 
         currentState = states.get(StateType.MENU);
+        run();
     }
 
     public void createNewGame() {

@@ -20,7 +20,7 @@ public class Space {
     public Space(int width, int height){
         this.height = height;
         this.width = width;
-        this.ship = new Ship(width / 2, height - 7);
+        this.ship = new Ship(width / 2, height - 7, 5);
     }
 
     public void createEnemyLine(int linesAdded){

@@ -26,8 +26,8 @@ public class GameplayState implements GameState {
         gameplayController.updateEnemyMovement();
         gameplayController.updateBullet(graphics);
 
-        gameplayController.getGameplayScreen().drawScore(graphics, gameplayController.getScore());
-        gameplayController.getGameplayScreen().drawHeart(graphics);
+        gameplayController.getGameplayScreen().drawScore(graphics, gameplayController.getSpace().getShip().getScore());
+        gameplayController.getGameplayScreen().drawHeart(game.getGameplayController().getSpace().getShip().getHealth(), graphics);
         gameplayController.getGameplayScreen().drawCooldown(graphics, gameplayController.getCooldownPercent());
     }
 

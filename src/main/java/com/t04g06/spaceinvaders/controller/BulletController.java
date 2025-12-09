@@ -10,7 +10,6 @@ import com.t04g06.spaceinvaders.view.GameplayScreen;
 public class BulletController {
 
     private final Space space;
-    private int score = 0;
 
     public BulletController(Space space) {
         this.space = space;
@@ -63,9 +62,5 @@ public class BulletController {
 
             if (position.y() < 0) bullet.setActive();
         }
-    }
-
-    public int getScore() {
-        return score;
     }
 }

@@ -21,7 +21,6 @@ public class GameplayController {
     private final Space space;
 
     private long lastShotTime = 0;
-    private final long SHOT_COOLDOWN = 500;
     private long pauseStartTime = 0;
     private double frozenCooldownPercent = 1.0;
 
@@ -64,7 +63,7 @@ public class GameplayController {
 
         if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
             long now = System.currentTimeMillis();
-            if (now - lastShotTime >= SHOT_COOLDOWN) {
+            if (now - lastShotTime >= space.getShip().getShot_cooldown()) {
                 bulletController.shoot(shipController.getShip());
                 lastShotTime = now;
             }
@@ -89,7 +88,7 @@ public class GameplayController {
             new_line = false;
         }
 
-        enemyController.update(enemyController.getEnemies(), direction);
+        enemyController.update(space.getEnemies(), direction);
 
         if(enemyController.getEnemies().getFirst().getPosition().y() != currentY){
             direction = !direction;
@@ -127,7 +126,7 @@ public class GameplayController {
     public double getCooldownPercent() {
         long now = System.currentTimeMillis();
         long elapsed = now - lastShotTime;
-        double percent = (double) elapsed / SHOT_COOLDOWN;
+        double percent = (double) elapsed / space.getShip().getShot_cooldown();
         if (percent > 1) percent = 1;
         return percent;
     }
@@ -136,11 +135,11 @@ public class GameplayController {
         return gameplayScreen;
     }
 
-    public int getScore() {
-        return bulletController.getScore();
-    }
-
     public double getFrozenCooldownPercent() {
         return frozenCooldownPercent;
+    }
+
+    public Space getSpace() {
+        return space;
     }
 }

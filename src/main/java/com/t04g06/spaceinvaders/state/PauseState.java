@@ -34,8 +34,8 @@ public class PauseState implements GameState {
         GameplayController gc = game.getGameplayController();
 
         if (gc != null) {
-            game.getGameplayScreen().drawScore(graphics, game.getGameplayController().getScore());
-            game.getGameplayScreen().drawHeart(graphics);
+            game.getGameplayScreen().drawScore(graphics, game.getGameplayController().getSpace().getShip().getScore());
+            game.getGameplayScreen().drawHeart(game.getGameplayController().getSpace().getShip().getHealth(), graphics);
             game.getGameplayScreen().drawCooldown(graphics, gc.getFrozenCooldownPercent());
         }
 
