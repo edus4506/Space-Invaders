@@ -17,7 +17,7 @@ public class GameplayTest {
     private GameOverScreen gameOverScreen;
     private ShipController shipController;
     private GameOverController gameOverController;
-    private EnemyGroupController enemyController;
+    private EnemyLineController enemyController;
     private ScreenSwitcher screenSwitcher;
     private GameplayController controller;
 
@@ -27,7 +27,7 @@ public class GameplayTest {
         pauseScreen = mock(PauseScreen.class);
         shipController = mock(ShipController.class);
         gameOverController = mock(GameOverController.class);
-        enemyController = mock(EnemyGroupController.class);
+        enemyController = mock(EnemyLineController.class);
         screenSwitcher = mock(ScreenSwitcher.class);
 
         controller = new GameplayController(

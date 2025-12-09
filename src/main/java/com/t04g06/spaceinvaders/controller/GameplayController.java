@@ -15,7 +15,7 @@ public class GameplayController {
     private final PauseScreen pauseScreen;
     private final GameOverScreen gameOverScreen;
     private final ShipController shipController;
-    private final EnemyGroupController enemyController;
+    private final EnemyLineController enemyController;
     private final ScreenSwitcher screenSwitcher;
     private final BulletController bulletController;
     private final Space space;
@@ -25,7 +25,7 @@ public class GameplayController {
     private double frozenCooldownPercent = 1.0;
 
     private int counter = 0;
-    private int currentY;
+    private int currentY = 10;
     private boolean direction = true;
     private boolean new_line = true;
 
@@ -34,7 +34,7 @@ public class GameplayController {
             PauseScreen pauseScreen,
             GameOverScreen gameOverScreen,
             ShipController shipController,
-            EnemyGroupController enemyController,
+            EnemyLineController enemyController,
             ScreenSwitcher screenSwitcher,
             Space space
     ) {
@@ -48,7 +48,7 @@ public class GameplayController {
         this.screenSwitcher = screenSwitcher;
         this.bulletController = new BulletController(gameplayScreen.getSpace());
 
-        this.currentY = 10;
+
     }
 
     public void handleInput(KeyStroke key) {

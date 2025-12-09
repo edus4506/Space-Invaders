@@ -57,8 +57,8 @@ public class GameplayScreen implements ScreenView {
         graphics.putString(x,     y + 3, " \\-/ ");
     }
 
-    public void drawColision(Position colision, TextGraphics g) {
-        new ImageCreator("/default_pack/colision.png", colision, g);
+    public void drawCollision(Position colision, TextGraphics g) {
+        new ImageCreator("/default_pack/collision.png", colision, g);
     }
 
     public void drawEnemy(Enemy e, TextGraphics graphics) {

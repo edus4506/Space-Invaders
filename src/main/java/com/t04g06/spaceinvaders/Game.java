@@ -25,11 +25,8 @@ public class Game implements ScreenSwitcher {
     private GameOverScreen gameOverScreen;
 
     private ShipController shipController;
-    private EnemyGroupController enemyController;
-    private MenuController menuController;
+    private EnemyLineController enemyController;
     private GameplayController gameplayController;
-    private PauseController pauseController;
-    private GameOverController gameOverController;
 
     public enum StateType {
         MENU, GAMEPLAY, PAUSE, GAMEOVER
@@ -47,14 +44,10 @@ public class Game implements ScreenSwitcher {
         pauseScreen = new PauseScreen();
         gameOverScreen = new GameOverScreen();
 
-        menuController = new MenuController();
-        pauseController = new PauseController(pauseScreen, null, menuScreen);
-        gameOverController = new GameOverController(gameOverScreen, null, menuScreen);
-
-        states.put(StateType.MENU, new MenuState(menuController));
+        states.put(StateType.MENU, new MenuState());
         states.put(StateType.GAMEPLAY, new GameplayState(null));
-        states.put(StateType.PAUSE, new PauseState(pauseController));
-        states.put(StateType.GAMEOVER, new GameOverState(gameOverController));
+        states.put(StateType.PAUSE, new PauseState());
+        states.put(StateType.GAMEOVER, new GameOverState());
 
         currentState = states.get(StateType.MENU);
         run();
@@ -68,7 +61,7 @@ public class Game implements ScreenSwitcher {
         gameplayScreen = new GameplayScreen(space);
 
         shipController = new ShipController(space.getShip(), space);
-        enemyController = new EnemyGroupController(space.getEnemies(), space);
+        enemyController = new EnemyLineController(space.getEnemies(), space);
 
         gameplayController = new GameplayController(
                 gameplayScreen,
@@ -81,10 +74,6 @@ public class Game implements ScreenSwitcher {
         );
 
         states.put(StateType.GAMEPLAY, new GameplayState(gameplayController));
-
-        if (pauseController != null) {
-            pauseController.setGameplayScreen(gameplayScreen);
-        }
     }
 
     public void run() {

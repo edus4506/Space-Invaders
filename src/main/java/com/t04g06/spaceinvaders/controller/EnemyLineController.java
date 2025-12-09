@@ -5,15 +5,13 @@ import com.t04g06.spaceinvaders.model.Space;
 
 import java.util.List;
 
-public class EnemyGroupController {
+public class EnemyLineController {
 
     private final List<Enemy> enemies;
     private final EnemyController enemyController = new EnemyController();
     private final Space space;
 
-    private final long moveDelay = 100;
-
-    public EnemyGroupController(List<Enemy> enemies, Space space) {
+    public EnemyLineController(List<Enemy> enemies, Space space) {
         this.enemies = enemies;
         this.space = space;
     }

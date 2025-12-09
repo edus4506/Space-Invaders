@@ -2,20 +2,18 @@ package com.t04g06.spaceinvaders.state;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
-import com.t04g06.spaceinvaders.controller.MenuController;
 
 public class MenuState implements GameState {
 
-    private MenuController menuController;
+    private boolean startGame = false;
 
-    public MenuState(MenuController menuController) {
-        this.menuController = menuController;
-    }
+    public MenuState() {}
 
     @Override
     public void enter(Game game) {
-        menuController.reset();
+        startGame = false;
     }
 
     @Override
@@ -25,9 +23,18 @@ public class MenuState implements GameState {
 
     @Override
     public void handleInput(Game game, KeyStroke key) {
-        menuController.handleInput(key);
+        if (key == null) return;
 
-        if (menuController.shouldStartGame()) {
+        if (key.getKeyType() == KeyType.Enter) {
+            startGame = true;
+        }
+
+        if (key.getKeyType() == KeyType.Character) {
+            char c = key.getCharacter();
+            if (c == 'q' || c == 'Q') System.exit(0);
+        }
+
+        if (startGame) {
             game.createNewGame();
             game.changeState(Game.StateType.GAMEPLAY);
         }

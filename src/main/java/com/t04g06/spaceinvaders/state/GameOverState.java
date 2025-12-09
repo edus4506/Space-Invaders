@@ -2,15 +2,19 @@ package com.t04g06.spaceinvaders.state;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
-import com.t04g06.spaceinvaders.controller.GameOverController;
+import com.t04g06.spaceinvaders.view.ScreenView;
 
 public class GameOverState implements GameState {
 
-    private GameOverController gameOverController;
+    private boolean restartRequested = false;
+    private ScreenView currentScreen;
 
-    public GameOverState(GameOverController gameOverController) {
-        this.gameOverController = gameOverController;
+    @Override
+    public void enter(Game game) {
+        restartRequested = false;
+        currentScreen = game.getGameOverScreen();
     }
 
     @Override
@@ -23,26 +27,43 @@ public class GameOverState implements GameState {
 
     @Override
     public void handleInput(Game game, KeyStroke key) {
-        gameOverController.handleInput(key);
+        if (key == null) return;
 
-        if (gameOverController.isRestartRequested()) {
+        if (key.getKeyType() == KeyType.Character) {
+            char c = key.getCharacter();
+
+            if (c == 'r' || c == 'R') {
+                restartRequested = true;
+            }
+
+            if (c == 'm' || c == 'M') {
+                currentScreen = game.getMenuScreen();
+            }
+
+            if (c == ' ') {
+                currentScreen = game.getGameplayScreen();
+            }
+
+            if (c == 'q' || c == 'Q') {
+                System.exit(0);
+            }
+        }
+
+        if (restartRequested) {
             game.createNewGame();
             game.changeState(Game.StateType.GAMEPLAY);
             return;
         }
 
-        if (gameOverController.getCurrentScreen() == game.getMenuScreen()) {
+        if (currentScreen == game.getMenuScreen()) {
             game.changeState(Game.StateType.MENU);
             return;
         }
 
-        if (gameOverController.getCurrentScreen() == game.getGameplayScreen()) {
+        if (currentScreen == game.getGameplayScreen()) {
             game.changeState(Game.StateType.GAMEPLAY);
         }
     }
-
-    @Override
-    public void enter(Game game) {}
 
     @Override
     public void exit(Game game) {}

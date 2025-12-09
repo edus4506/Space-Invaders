@@ -18,29 +18,25 @@ public class ShipController {
     public void handleInput(KeyStroke key) {
         int x = ship.getPosition().x();
 
-        if (key.getKeyType() == KeyType.ArrowLeft && x > 0) moveLeft();
+        if (key.getKeyType() == KeyType.ArrowLeft && x > 0) moveLeft(ship);
 
-        else if (key.getKeyType() == KeyType.ArrowRight && x < space.getWidth() - 7) moveRight();
+        else if (key.getKeyType() == KeyType.ArrowRight && x < space.getWidth() - 7) moveRight(ship);
 
         else if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
-            if ((c == 'a' || c == 'A') && x > 0) moveLeft();
-            if ((c == 'd' || c == 'D') && x < space.getWidth() - 7) moveRight();
+            if ((c == 'a' || c == 'A') && x > 0) moveLeft(ship);
+            if ((c == 'd' || c == 'D') && x < space.getWidth() - 7) moveRight(ship);
         }
     }
 
-    public void moveLeft()  {
-        ship.setPosition(new Position(
-                ship.getPosition().x() - 1,
-                ship.getPosition().y()
-        ));
+    public void moveLeft(Ship ship)  {
+        Position newPos = new Position(ship.getPosition().x() - 1, ship.getPosition().y());
+        ship.setPosition(newPos);
     }
 
-    public void moveRight() {
-        ship.setPosition(new Position(
-                ship.getPosition().x() + 1,
-                ship.getPosition().y()
-        ));
+    public void moveRight(Ship ship) {
+        Position newPos = new Position(ship.getPosition().x() + 1, ship.getPosition().y());
+        ship.setPosition(newPos);
     }
 
     public Ship getShip() {

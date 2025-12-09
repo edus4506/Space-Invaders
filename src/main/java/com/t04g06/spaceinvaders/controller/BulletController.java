@@ -40,7 +40,7 @@ public class BulletController {
                     space.getShip().setScore(1);
 
                     Position collision = new Position(e.getPosition().x(), e.getPosition().y());
-                    gamePlayScreen.drawColision(collision, graphics);
+                    gamePlayScreen.drawCollision(collision, graphics);
 
                     i--;
                     break;
