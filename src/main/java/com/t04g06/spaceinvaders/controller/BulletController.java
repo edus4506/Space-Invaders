@@ -4,7 +4,6 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.model.Position;
-import com.t04g06.spaceinvaders.model.Ship;
 import com.t04g06.spaceinvaders.view.GameplayScreen;
 
 public class BulletController {
@@ -47,12 +46,6 @@ public class BulletController {
                 }
             }
         }
-    }
-
-    public void shoot(Ship ship) {
-        Position p = ship.getPosition();
-        Bullet newBullet = new Bullet(p.x() + 2, p.y() - 2);
-        space.getBullets().add(newBullet);
     }
 
     public void moveUp(Bullet bullet) {

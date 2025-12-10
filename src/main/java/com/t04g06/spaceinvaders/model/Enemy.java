@@ -4,7 +4,7 @@ public class Enemy {
 
     private Position position;
     private long lastMove = 0;
-    private final long moveDelay = 1000;
+    private final long moveDelay = 100;
 
     public Enemy(int x, int y) {
         this.position = new Position(x, y);

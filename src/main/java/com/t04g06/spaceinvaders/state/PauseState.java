@@ -7,20 +7,14 @@ import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Space;
-import com.t04g06.spaceinvaders.view.ScreenView;
 
 public class PauseState implements GameState {
-
-    private ScreenView currentScreen;
-    private boolean restartRequested = false;
 
     private Space space;
     private double frozenCooldownPercent;
 
     @Override
     public void enter(Game game) {
-        restartRequested = false;
-        currentScreen = game.getPauseScreen();
 
         space = game.getGameplayScreen().getSpace();
 
@@ -42,38 +36,30 @@ public class PauseState implements GameState {
             game.getGameplayScreen().drawBullet(g, b);
         }
 
-        currentScreen.draw(g, game.getScreen().getTerminalSize());
+        game.getPauseScreen().draw(g, game.getScreen().getTerminalSize());
     }
 
     @Override
     public void handleInput(Game game, KeyStroke key) {
-        if (key == null) return;
-
         if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
 
-            if (c == ' ') currentScreen = game.getGameplayScreen();
-            if (c == 'r' || c == 'R') restartRequested = true;
-            if (c == 'm' || c == 'M') currentScreen = game.getMenuScreen();
-            if (c == 'q' || c == 'Q') System.exit(0);
-        }
-
-        if (restartRequested) {
-            game.createNewGame();
-            game.changeState(Game.StateType.GAMEPLAY);
-            return;
-        }
-
-        if (currentScreen == game.getMenuScreen()) {
-            game.changeState(Game.StateType.MENU);
-            return;
-        }
-
-        if (currentScreen == game.getGameplayScreen()) {
-            game.changeState(Game.StateType.GAMEPLAY);
+            if (c == ' ') {
+                game.changeState(Game.StateType.GAMEPLAY);
+            }
+            
+            else if (c == 'r' || c == 'R') {
+                game.createNewGame();
+                game.changeState(Game.StateType.GAMEPLAY);
+            }
+            
+            else if (c == 'm' || c == 'M') {
+                game.changeState(Game.StateType.MENU);
+            }
+            
+            else if (c == 'q' || c == 'Q') {
+                System.exit(0);
+            }
         }
     }
-
-    @Override
-    public void exit(Game game) {}
 }

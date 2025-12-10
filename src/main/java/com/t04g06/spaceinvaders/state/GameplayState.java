@@ -10,6 +10,7 @@ import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Enemy;
+import com.t04g06.spaceinvaders.model.Ship;
 import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.view.GameplayScreen;
 
@@ -34,7 +35,7 @@ public class GameplayState implements GameState {
         this.space = space;
         this.gameplayScreen = gameplayScreen;
 
-        this.shipController = new ShipController(space.getShip(), space);
+        this.shipController = new ShipController();
         this.enemyController = new EnemyLineController(space.getEnemies(), space);
         this.bulletController = new BulletController(space);
     }
@@ -98,26 +99,41 @@ public class GameplayState implements GameState {
 
     @Override
     public void handleInput(Game game, KeyStroke key) {
-        if (key == null) return;
-
         if (key.getKeyType() == KeyType.Escape) {
             game.changeState(Game.StateType.PAUSE);
             return;
         }
 
-        shipController.handleInput(key);
+        int x = space.getShip().getPosition().x();
+        Ship ship = space.getShip();
 
-        if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
-            long now = System.currentTimeMillis();
-            if (now - lastShotTime >= space.getShip().getShot_cooldown()) {
-                bulletController.shoot(space.getShip());
-                lastShotTime = now;
+        if (key.getKeyType() == KeyType.ArrowLeft && x > 0) {
+            shipController.moveLeft(ship);
+        }
+
+        else if (key.getKeyType() == KeyType.ArrowRight && x < space.getWidth() - 7) {
+            shipController.moveRight(ship);
+        }
+
+        else if (key.getKeyType() == KeyType.Character) {
+            char c = key.getCharacter();
+            if ((c == 'a' || c == 'A') && x > 0) {
+                shipController.moveLeft(ship);
+            }
+
+            if ((c == 'd' || c == 'D') && x < space.getWidth() - 7) {
+                shipController.moveRight(ship);
+            }
+
+            if (key.getCharacter() == ' ') {
+                long now = System.currentTimeMillis();
+                if (now - lastShotTime >= space.getShip().getShot_cooldown()) {
+                    shipController.shoot(space);
+                    lastShotTime = now;
+                }
             }
         }
     }
-
-    @Override
-    public void exit(Game game) {}
 
     public double getCooldownPercent() {
         return cooldownPercent;

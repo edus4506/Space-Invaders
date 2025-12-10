@@ -76,9 +76,9 @@ public class Game {
     }
 
     public void changeState(StateType newState) {
-        if (currentState != null) currentState.exit(this);
         currentState = states.get(newState);
-        if (currentState != null) currentState.enter(this);
+        if (currentState != null) {
+            currentState.enter(this);}
     }
 
     public Screen getScreen() {

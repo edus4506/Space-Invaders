@@ -8,14 +8,8 @@ import com.t04g06.spaceinvaders.view.ScreenView;
 
 public class GameOverState implements GameState {
 
-    private boolean restartRequested = false;
-    private ScreenView currentScreen;
-
     @Override
-    public void enter(Game game) {
-        restartRequested = false;
-        currentScreen = game.getGameOverScreen();
-    }
+    public void enter(Game game) {}
 
     @Override
     public void update(Game game, TextGraphics graphics) {
@@ -27,44 +21,21 @@ public class GameOverState implements GameState {
 
     @Override
     public void handleInput(Game game, KeyStroke key) {
-        if (key == null) return;
-
         if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
 
             if (c == 'r' || c == 'R') {
-                restartRequested = true;
+                game.createNewGame();
+                game.changeState(Game.StateType.GAMEPLAY);
             }
 
-            if (c == 'm' || c == 'M') {
-                currentScreen = game.getMenuScreen();
+            else if (c == 'm' || c == 'M') {
+                game.changeState(Game.StateType.MENU);
             }
 
-            if (c == ' ') {
-                currentScreen = game.getGameplayScreen();
-            }
-
-            if (c == 'q' || c == 'Q') {
+            else if (c == 'q' || c == 'Q') {
                 System.exit(0);
             }
         }
-
-        if (restartRequested) {
-            game.createNewGame();
-            game.changeState(Game.StateType.GAMEPLAY);
-            return;
-        }
-
-        if (currentScreen == game.getMenuScreen()) {
-            game.changeState(Game.StateType.MENU);
-            return;
-        }
-
-        if (currentScreen == game.getGameplayScreen()) {
-            game.changeState(Game.StateType.GAMEPLAY);
-        }
     }
-
-    @Override
-    public void exit(Game game) {}
 }
