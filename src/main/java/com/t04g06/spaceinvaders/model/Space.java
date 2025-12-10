@@ -9,10 +9,11 @@ public class Space {
 
     private final int height;
     private final int width;
-    private final Ship ship;
 
-    private List<Bullet> bullets = new ArrayList<>();
-    private final List<Enemy> enemies = new ArrayList<>();
+    private final Ship ship;
+    private final List<Bullet> bullets;
+    private final List<Enemy> enemies;
+    private Position collisions;
 
     private final int enemyLineCount = 3;
     private final int enemyCount = 7;
@@ -21,6 +22,9 @@ public class Space {
         this.height = height;
         this.width = width;
         this.ship = new Ship(width / 2, height - 7, 5);
+        this.bullets = new ArrayList<>();
+        this.enemies = new ArrayList<>();
+        this.collisions = new Position(0,0);
     }
 
     public void createEnemyLine(int linesAdded){
@@ -31,7 +35,9 @@ public class Space {
             }
         }
         else{
-            for (int i = 0; i < enemyCount; i++) enemies.add(new Enemy(5 + i * 12, 10));
+            for (int i = 0; i < enemyCount; i++) {
+                enemies.add(new Enemy(5 + i * 12, 10));
+            }
         }
     }
 
@@ -69,5 +75,13 @@ public class Space {
 
     public int getEnemyLineCount() {
         return enemyLineCount;
+    }
+
+    public Position getCollisions() {
+        return collisions;
+    }
+
+    public void setCollision(Position collision) {
+        collisions = collision;
     }
 }

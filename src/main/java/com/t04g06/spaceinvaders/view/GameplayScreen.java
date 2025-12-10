@@ -29,6 +29,10 @@ public class GameplayScreen implements ScreenView {
         for (Enemy e : space.getEnemies()) {
             drawEnemy(e, g);
         }
+        if(space.getCollisions().y() != 0){
+            drawCollision(space.getCollisions(), g);
+            space.setCollision(new Position(0,0));
+        }
     }
 
     public void drawScore(TextGraphics g, int score) {

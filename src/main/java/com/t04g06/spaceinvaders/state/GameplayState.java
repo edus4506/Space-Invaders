@@ -63,6 +63,9 @@ public class GameplayState implements GameState {
     private void updateEnemies(Game game) {
         if (enemyController.getEnemies().isEmpty()) {
             if (wave < space.getEnemyLineCount()) {
+                if (wave!=0) direction = !direction;
+                System.out.println(wave);
+                System.out.println(direction);
                 space.createEnemyLine(wave);
                 wave++;
                 newLine = false;
