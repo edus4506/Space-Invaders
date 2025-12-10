@@ -2,6 +2,7 @@ package com.t04g06.spaceinvaders.controller;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyType;
+import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.view.GameOverScreen;
@@ -16,7 +17,7 @@ public class GameplayController {
     private final GameOverScreen gameOverScreen;
     private final ShipController shipController;
     private final EnemyLineController enemyController;
-    private final ScreenSwitcher screenSwitcher;
+    private final Game game;
     private final BulletController bulletController;
     private final Space space;
 
@@ -35,17 +36,16 @@ public class GameplayController {
             GameOverScreen gameOverScreen,
             ShipController shipController,
             EnemyLineController enemyController,
-            ScreenSwitcher screenSwitcher,
+            Game game,
             Space space
     ) {
         this.space = space;
-
+        this.game = game;
         this.gameplayScreen = gameplayScreen;
         this.pauseScreen = pauseScreen;
         this.gameOverScreen = gameOverScreen;
         this.shipController = shipController;
         this.enemyController = enemyController;
-        this.screenSwitcher = screenSwitcher;
         this.bulletController = new BulletController(gameplayScreen.getSpace());
 
 
@@ -55,7 +55,7 @@ public class GameplayController {
         if (key == null) return;
 
         if (key.getKeyType() == KeyType.Escape) {
-            screenSwitcher.switchTo(pauseScreen);
+            game.changeState(Game.StateType.PAUSE);
             return;
         }
 
@@ -77,7 +77,7 @@ public class GameplayController {
                 counter++;
                 new_line = false;
             } else {
-                screenSwitcher.switchTo(gameOverScreen);
+                game.changeState(Game.StateType.GAMEOVER);
                 return;
             }
         }
@@ -100,7 +100,7 @@ public class GameplayController {
 
         for (Enemy enemy : enemyController.getEnemies()) {
             if (enemy.getPosition().y() + 5 >= shipController.getShip().getPosition().y()) {
-                screenSwitcher.switchTo(gameOverScreen);
+                game.changeState(Game.StateType.GAMEOVER);
                 return;
             }
         }

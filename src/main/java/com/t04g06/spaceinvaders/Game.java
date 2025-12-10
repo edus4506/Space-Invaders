@@ -4,7 +4,6 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
 
-import com.t04g06.spaceinvaders.controller.*;
 import com.t04g06.spaceinvaders.model.Space;
 import com.t04g06.spaceinvaders.state.*;
 import com.t04g06.spaceinvaders.view.*;
@@ -13,20 +12,16 @@ import com.t04g06.spaceinvaders.utils.TerminalCreator;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Game implements ScreenSwitcher {
+public class Game {
 
     private Screen screen;
-    private final Map<StateType, GameState> states = new HashMap<>();
+    public final Map<StateType, GameState> states = new HashMap<>();
     private GameState currentState = null;
 
     private MenuScreen menuScreen;
     private PauseScreen pauseScreen;
     private GameplayScreen gameplayScreen;
     private GameOverScreen gameOverScreen;
-
-    private ShipController shipController;
-    private EnemyLineController enemyController;
-    private GameplayController gameplayController;
 
     public enum StateType {
         MENU, GAMEPLAY, PAUSE, GAMEOVER
@@ -45,7 +40,6 @@ public class Game implements ScreenSwitcher {
         gameOverScreen = new GameOverScreen();
 
         states.put(StateType.MENU, new MenuState());
-        states.put(StateType.GAMEPLAY, new GameplayState(null));
         states.put(StateType.PAUSE, new PauseState());
         states.put(StateType.GAMEOVER, new GameOverState());
 
@@ -60,20 +54,7 @@ public class Game implements ScreenSwitcher {
         Space space = new Space(width, height);
         gameplayScreen = new GameplayScreen(space);
 
-        shipController = new ShipController(space.getShip(), space);
-        enemyController = new EnemyLineController(space.getEnemies(), space);
-
-        gameplayController = new GameplayController(
-                gameplayScreen,
-                pauseScreen,
-                gameOverScreen,
-                shipController,
-                enemyController,
-                this,
-                space
-        );
-
-        states.put(StateType.GAMEPLAY, new GameplayState(gameplayController));
+        states.put(StateType.GAMEPLAY, new GameplayState(space, gameplayScreen));
     }
 
     public void run() {
@@ -92,13 +73,6 @@ public class Game implements ScreenSwitcher {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    @Override
-    public void switchTo(ScreenView screenView) {
-        if (screenView == pauseScreen) changeState(StateType.PAUSE);
-        else if (screenView == gameplayScreen) changeState(StateType.GAMEPLAY);
-        else if (screenView == gameOverScreen) changeState(StateType.GAMEOVER);
     }
 
     public void changeState(StateType newState) {
@@ -125,9 +99,5 @@ public class Game implements ScreenSwitcher {
 
     public GameOverScreen getGameOverScreen() {
         return gameOverScreen;
-    }
-
-    public GameplayController getGameplayController() {
-        return gameplayController;
     }
 }

@@ -20,8 +20,8 @@ public class GameOverState implements GameState {
     @Override
     public void update(Game game, TextGraphics graphics) {
         game.getGameplayScreen().draw(graphics, game.getScreen().getTerminalSize());
-        game.getGameplayScreen().drawScore(graphics, game.getGameplayController().getSpace().getShip().getScore());
-        game.getGameplayScreen().drawHeart(game.getGameplayController().getSpace().getShip().getHealth(), graphics);
+        game.getGameplayScreen().drawScore(graphics, game.getGameplayScreen().getSpace().getShip().getScore());
+        game.getGameplayScreen().drawHeart(game.getGameplayScreen().getSpace().getShip().getHealth(), graphics);
         game.getGameOverScreen().draw(graphics, game.getScreen().getTerminalSize());
     }
 

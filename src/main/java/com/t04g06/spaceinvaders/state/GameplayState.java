@@ -2,41 +2,128 @@ package com.t04g06.spaceinvaders.state;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
+
 import com.t04g06.spaceinvaders.Game;
-import com.t04g06.spaceinvaders.controller.GameplayController;
+import com.t04g06.spaceinvaders.controller.BulletController;
+import com.t04g06.spaceinvaders.controller.EnemyLineController;
+import com.t04g06.spaceinvaders.controller.ShipController;
+import com.t04g06.spaceinvaders.model.Bullet;
+import com.t04g06.spaceinvaders.model.Enemy;
+import com.t04g06.spaceinvaders.model.Space;
+import com.t04g06.spaceinvaders.view.GameplayScreen;
 
 public class GameplayState implements GameState {
 
-    private final GameplayController gameplayController;
+    private final Space space;
+    private final GameplayScreen gameplayScreen;
 
-    public GameplayState(GameplayController gameplayController) {
-        this.gameplayController = gameplayController;
+    private final ShipController shipController;
+    private final EnemyLineController enemyController;
+    private final BulletController bulletController;
+
+    private long lastShotTime = 0;
+    private double cooldownPercent = 1.0;
+
+    private int wave = 0;
+    private boolean direction = true;
+    private int currentY = 10;
+    private boolean newLine = true;
+
+    public GameplayState(Space space, GameplayScreen gameplayScreen) {
+        this.space = space;
+        this.gameplayScreen = gameplayScreen;
+
+        this.shipController = new ShipController(space.getShip(), space);
+        this.enemyController = new EnemyLineController(space.getEnemies(), space);
+        this.bulletController = new BulletController(space);
     }
 
     @Override
     public void enter(Game game) {}
 
     @Override
-    public void update(Game game, TextGraphics graphics) {
-        gameplayController.getGameplayScreen().draw(
-                graphics,
-                game.getScreen().getTerminalSize()
-        );
+    public void update(Game game, TextGraphics g) {
+        long now = System.currentTimeMillis();
+        long elapsed = now - lastShotTime;
+        cooldownPercent = Math.min(1.0, (double) elapsed / space.getShip().getShot_cooldown());
 
-        gameplayController.updateEnemyMovement();
-        gameplayController.updateBullet(graphics);
+        updateEnemies(game);
+        bulletController.update(g, gameplayScreen);
+        gameplayScreen.draw(g, game.getScreen().getTerminalSize());
+        for (Bullet b : space.getBullets()) {
+            gameplayScreen.drawBullet(g, b);
+        }
+        gameplayScreen.drawScore(g, space.getShip().getScore());
+        gameplayScreen.drawHeart(3,g);
+        gameplayScreen.drawCooldown(g, cooldownPercent);
+    }
 
-        gameplayController.getGameplayScreen().drawScore(graphics, gameplayController.getSpace().getShip().getScore());
-        gameplayController.getGameplayScreen().drawHeart(game.getGameplayController().getSpace().getShip().getHealth(), graphics);
-        gameplayController.getGameplayScreen().drawCooldown(graphics, gameplayController.getCooldownPercent());
+    private void updateEnemies(Game game) {
+        if (enemyController.getEnemies().isEmpty()) {
+            if (wave < space.getEnemyLineCount()) {
+                space.createEnemyLine(wave);
+                wave++;
+                newLine = false;
+            } else {
+                game.changeState(Game.StateType.GAMEOVER);
+                return;
+            }
+        }
+
+        if (wave < space.getEnemyLineCount() && newLine) {
+            space.createEnemyLine(wave);
+            wave++;
+            newLine = false;
+        }
+
+        enemyController.update(space.getEnemies(), direction);
+
+        if (!enemyController.getEnemies().isEmpty()) {
+            int y = enemyController.getEnemies().getFirst().getPosition().y();
+            if (y != currentY) {
+                direction = !direction;
+                currentY = y;
+                newLine = true;
+            }
+
+            for (Enemy e : enemyController.getEnemies()) {
+                if (e.getPosition().y() + 5 >= space.getShip().getPosition().y()) {
+                    game.changeState(Game.StateType.GAMEOVER);
+                    return;
+                }
+            }
+        }
     }
 
     @Override
     public void handleInput(Game game, KeyStroke key) {
-        gameplayController.handleInput(key);
+        if (key == null) return;
+
+        if (key.getKeyType() == KeyType.Escape) {
+            game.changeState(Game.StateType.PAUSE);
+            return;
+        }
+
+        shipController.handleInput(key);
+
+        if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
+            long now = System.currentTimeMillis();
+            if (now - lastShotTime >= space.getShip().getShot_cooldown()) {
+                bulletController.shoot(space.getShip());
+                lastShotTime = now;
+            }
+        }
     }
 
     @Override
     public void exit(Game game) {}
 
+    public double getCooldownPercent() {
+        return cooldownPercent;
+    }
+
+    public Space getSpace() {
+        return space;
+    }
 }
