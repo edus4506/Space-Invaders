@@ -8,8 +8,8 @@ import com.t04g06.spaceinvaders.utils.ImageCreator;
 public class PauseScreen implements ScreenView {
 
     @Override
-    public void draw(TextGraphics g, TerminalSize size) {
-        new ImageCreator("/default_pack/pause_background.png", "centro", g, size);
+    public void draw(TextGraphics graphics, TerminalSize size) {
+        new ImageCreator("/default_pack/pause_background.png", "centro", graphics, size);
 
         String[] options = {
                 "Press SPACE to continue",
@@ -21,8 +21,8 @@ public class PauseScreen implements ScreenView {
         int w = size.getColumns();
         int h = size.getRows();
 
-        g.setForegroundColor(new TextColor.RGB(200, 200, 255));
-        g.setBackgroundColor(new TextColor.RGB(12, 10, 10));
+        graphics.setForegroundColor(new TextColor.RGB(200, 200, 255));
+        graphics.setBackgroundColor(new TextColor.RGB(12, 10, 10));
         int baseY = h / 2 +6;
 
         for (int i = 0; i < options.length; i++) {
@@ -30,9 +30,9 @@ public class PauseScreen implements ScreenView {
             int ySpace1 = yText + 1;
             int ySpace2 = yText + 2;
             int x = (w - options[i].length()) / 2;
-            g.putString(x, yText, options[i]);
-            g.putString(x, ySpace1, "");
-            g.putString(x, ySpace2, "");
+            graphics.putString(x, yText, options[i]);
+            graphics.putString(x, ySpace1, "");
+            graphics.putString(x, ySpace2, "");
         }
     }
 }

@@ -14,15 +14,15 @@ public class ImageCreator {
 
     private final BufferedImage image;
     private final Position position;
-    private final TextGraphics g;
+    private final TextGraphics graphics;
 
-    public ImageCreator(String path, Position position, TextGraphics g) {
+    public ImageCreator(String path, Position position, TextGraphics graphics) {
         try {
             InputStream is = getClass().getResourceAsStream(path);
 
             this.image = ImageIO.read(is);
             this.position = position;
-            this.g = g;
+            this.graphics = graphics;
 
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -62,7 +62,7 @@ public class ImageCreator {
                 TextColor.RGB c = new TextColor.RGB(r, gr, b);
 
                 TextCharacter pixel = new TextCharacter(' ', c, c);
-                g.setCharacter(position.x() + x, position.y() + y, pixel);
+                graphics.setCharacter(position.x() + x, position.y() + y, pixel);
             }
         }
     }

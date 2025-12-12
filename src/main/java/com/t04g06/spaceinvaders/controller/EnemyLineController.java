@@ -7,16 +7,12 @@ import java.util.List;
 
 public class EnemyLineController {
 
-    private final List<Enemy> enemies;
     private final EnemyController enemyController = new EnemyController();
-    private final Space space;
 
-    public EnemyLineController(List<Enemy> enemies, Space space) {
-        this.enemies = enemies;
-        this.space = space;
-    }
+    public void update(Space space, boolean movingLeft) {
 
-    public void update(List<Enemy> enemies, boolean movingLeft) {
+        List<Enemy> enemies = space.getEnemies();
+
         long now = System.currentTimeMillis();
         if (now - enemies.getFirst().getLastMove() < enemies.getFirst().getMoveDelay()) return;
         enemies.getFirst().setLastMove(now);
@@ -43,9 +39,5 @@ public class EnemyLineController {
                 for (Enemy e : enemies) enemyController.moveDown(e);
             }
         }
-    }
-
-    public List<Enemy> getEnemies() {
-        return enemies;
     }
 }

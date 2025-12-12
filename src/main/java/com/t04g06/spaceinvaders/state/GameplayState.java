@@ -36,36 +36,34 @@ public class GameplayState implements GameState {
         this.gameplayScreen = gameplayScreen;
 
         this.shipController = new ShipController();
-        this.enemyController = new EnemyLineController(space.getEnemies(), space);
-        this.bulletController = new BulletController(space);
+        this.enemyController = new EnemyLineController();
+        this.bulletController = new BulletController();
     }
 
     @Override
     public void enter(Game game) {}
 
     @Override
-    public void update(Game game, TextGraphics g) {
+    public void update(Game game, TextGraphics graphics) {
         long now = System.currentTimeMillis();
         long elapsed = now - lastShotTime;
         cooldownPercent = Math.min(1.0, (double) elapsed / space.getShip().getShot_cooldown());
 
         updateEnemies(game);
-        bulletController.update(g, gameplayScreen);
-        gameplayScreen.draw(g, game.getScreen().getTerminalSize());
+        bulletController.update(space);
+        gameplayScreen.draw(graphics, game.getScreen().getTerminalSize());
         for (Bullet b : space.getBullets()) {
-            gameplayScreen.drawBullet(g, b);
+            gameplayScreen.drawBullet(graphics, b);
         }
-        gameplayScreen.drawScore(g, space.getShip().getScore());
-        gameplayScreen.drawHeart(3,g);
-        gameplayScreen.drawCooldown(g, cooldownPercent);
+        gameplayScreen.drawScore(graphics, space.getShip().getScore());
+        gameplayScreen.drawHeart(space.getShip().getHealth(), graphics);
+        gameplayScreen.drawCooldown(graphics, cooldownPercent);
     }
 
     private void updateEnemies(Game game) {
-        if (enemyController.getEnemies().isEmpty()) {
+        if (space.getEnemies().isEmpty()) {
             if (wave < space.getEnemyLineCount()) {
                 if (wave!=0) direction = !direction;
-                System.out.println(wave);
-                System.out.println(direction);
                 space.createEnemyLine(wave);
                 wave++;
                 newLine = false;
@@ -81,17 +79,17 @@ public class GameplayState implements GameState {
             newLine = false;
         }
 
-        enemyController.update(space.getEnemies(), direction);
+        enemyController.update(space, direction);
 
-        if (!enemyController.getEnemies().isEmpty()) {
-            int y = enemyController.getEnemies().getFirst().getPosition().y();
+        if (!space.getEnemies().isEmpty()) {
+            int y = space.getEnemies().getFirst().getPosition().y();
             if (y != currentY) {
                 direction = !direction;
                 currentY = y;
                 newLine = true;
             }
 
-            for (Enemy e : enemyController.getEnemies()) {
+            for (Enemy e : space.getEnemies()) {
                 if (e.getPosition().y() + 5 >= space.getShip().getPosition().y()) {
                     game.changeState(Game.StateType.GAMEOVER);
                     return;

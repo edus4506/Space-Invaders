@@ -18,19 +18,19 @@ public class GameplayScreen implements ScreenView {
     }
 
     @Override
-    public void draw(TextGraphics g, TerminalSize size) {
-        g.setBackgroundColor(TextColor.ANSI.BLACK);
-        g.fill(' ');
+    public void draw(TextGraphics graphics, TerminalSize size) {
+        graphics.setBackgroundColor(TextColor.ANSI.BLACK);
+        graphics.fill(' ');
 
-        new ImageCreator("/default_pack/gameplay_background.png", "centro", g, size);
+        new ImageCreator("/default_pack/gameplay_background.png", "centro", graphics, size);
 
-        drawShip(g);
+        drawShip(graphics);
 
         for (Enemy e : space.getEnemies()) {
-            drawEnemy(e, g);
+            drawEnemy(e, graphics);
         }
         if(space.getCollisions().y() != 0){
-            drawCollision(space.getCollisions(), g);
+            drawCollision(space.getCollisions(), graphics);
             space.setCollision(new Position(0,0));
         }
     }
@@ -42,9 +42,9 @@ public class GameplayScreen implements ScreenView {
         new ImageCreator("/default_pack/numbers/" + s.charAt(1) + ".png", new Position(33, 2), g);
     }
 
-    public void drawHeart(int health, TextGraphics g) {
+    public void drawHeart(int health, TextGraphics graphics) {
         for(int i=0; i<health; i++){
-            new ImageCreator("/default_pack/heart.png", new Position(118 - i * 9, 1), g);
+            new ImageCreator("/default_pack/heart.png", new Position(118 - i * 9, 1), graphics);
         }
     }
 
@@ -61,8 +61,8 @@ public class GameplayScreen implements ScreenView {
         graphics.putString(x,     y + 3, " \\-/ ");
     }
 
-    public void drawCollision(Position colision, TextGraphics g) {
-        new ImageCreator("/default_pack/collision.png", colision, g);
+    public void drawCollision(Position colision, TextGraphics graphics) {
+        new ImageCreator("/default_pack/collision.png", colision, graphics);
     }
 
     public void drawEnemy(Enemy e, TextGraphics graphics) {
@@ -90,7 +90,7 @@ public class GameplayScreen implements ScreenView {
         }
     }
 
-    public void drawCooldown(TextGraphics g, double percent) {
+    public void drawCooldown(TextGraphics graphics, double percent) {
         int total = 9;
         int filled = (int)(total * percent);
 
@@ -101,9 +101,9 @@ public class GameplayScreen implements ScreenView {
         for (int i = 0; i < filled; i++) bar.append('O');
         for (int i = filled; i < total; i++) bar.append('█');
 
-        g.setForegroundColor(TextColor.ANSI.WHITE);
+        graphics.setForegroundColor(TextColor.ANSI.WHITE);
 
-        if(bar.charAt(8) != 'O') g.putString(x, y, "[" + bar + "]");
+        if(bar.charAt(8) != 'O') graphics.putString(x, y, "[" + bar + "]");
 
     }
 

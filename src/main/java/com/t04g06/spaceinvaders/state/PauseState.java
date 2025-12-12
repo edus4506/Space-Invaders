@@ -23,20 +23,20 @@ public class PauseState implements GameState {
     }
 
     @Override
-    public void update(Game game, TextGraphics g) {
-        game.getGameplayScreen().draw(g, game.getScreen().getTerminalSize());
+    public void update(Game game, TextGraphics graphics) {
+        game.getGameplayScreen().draw(graphics, game.getScreen().getTerminalSize());
         for (Bullet b : game.getGameplayScreen().getSpace().getBullets()) {
-            game.getGameplayScreen().drawBullet(g, b);
+            game.getGameplayScreen().drawBullet(graphics, b);
         }
-        game.getGameplayScreen().drawScore(g, space.getShip().getScore());
-        game.getGameplayScreen().drawHeart(3,g);
-        game.getGameplayScreen().drawCooldown(g, frozenCooldownPercent);
+        game.getGameplayScreen().drawScore(graphics, space.getShip().getScore());
+        game.getGameplayScreen().drawHeart(space.getShip().getHealth(),graphics);
+        game.getGameplayScreen().drawCooldown(graphics, frozenCooldownPercent);
 
         for (Bullet b : space.getBullets()) {
-            game.getGameplayScreen().drawBullet(g, b);
+            game.getGameplayScreen().drawBullet(graphics, b);
         }
 
-        game.getPauseScreen().draw(g, game.getScreen().getTerminalSize());
+        game.getPauseScreen().draw(graphics, game.getScreen().getTerminalSize());
     }
 
     @Override
