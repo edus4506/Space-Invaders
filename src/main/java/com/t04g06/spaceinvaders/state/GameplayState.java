@@ -62,6 +62,7 @@ public class GameplayState implements GameState {
 
     private void updateEnemies(Game game) {
         if (space.getEnemies().isEmpty()) {
+            System.out.println(666);
             if (wave < space.getEnemyLineCount()) {
                 if (wave!=0) direction = !direction;
                 space.createEnemyLine(wave);
@@ -73,7 +74,7 @@ public class GameplayState implements GameState {
             }
         }
 
-        if (wave < space.getEnemyLineCount() && newLine) {
+        else if (wave < space.getEnemyLineCount() && newLine) {
             space.createEnemyLine(wave);
             wave++;
             newLine = false;
@@ -83,10 +84,13 @@ public class GameplayState implements GameState {
 
         if (!space.getEnemies().isEmpty()) {
             int y = space.getEnemies().getFirst().getPosition().y();
-            if (y != currentY) {
+            if (y > currentY) {
                 direction = !direction;
                 currentY = y;
                 newLine = true;
+            }
+            else if(y < currentY){
+                currentY--;
             }
 
             for (Enemy e : space.getEnemies()) {
