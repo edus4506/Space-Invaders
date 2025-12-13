@@ -1,4 +1,4 @@
-package com.t04g06.spaceinvaders.state;
+package com.t04g06.spaceinvaders.state.overlay;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -6,14 +6,21 @@ import com.googlecode.lanterna.input.KeyType;
 
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.model.Bullet;
-import com.t04g06.spaceinvaders.model.Space;
+import com.t04g06.spaceinvaders.model.LevelOneSpace;
+import com.t04g06.spaceinvaders.state.GameState;
+import com.t04g06.spaceinvaders.state.level.GameplayState;
+import com.t04g06.spaceinvaders.view.overlay.PauseScreen;
 
 public class PauseState implements GameState {
 
-    private Space space;
+    private PauseScreen pauseScreen;
+    private LevelOneSpace space;
     private double frozenCooldownPercent;
 
-    @Override
+    public PauseState(PauseScreen pauseScreen){
+        this.pauseScreen = pauseScreen;
+    }
+
     public void enter(Game game) {
 
         space = game.getGameplayScreen().getSpace();
@@ -24,7 +31,7 @@ public class PauseState implements GameState {
 
     @Override
     public void update(Game game, TextGraphics graphics) {
-        game.getGameplayScreen().draw(graphics, game.getScreen().getTerminalSize());
+        game.getGameplayScreen().draw(graphics, game.getWidth(), game.getHeight());
         for (Bullet b : game.getGameplayScreen().getSpace().getBullets()) {
             game.getGameplayScreen().drawBullet(graphics, b);
         }
@@ -36,7 +43,7 @@ public class PauseState implements GameState {
             game.getGameplayScreen().drawBullet(graphics, b);
         }
 
-        game.getPauseScreen().draw(graphics, game.getScreen().getTerminalSize());
+        pauseScreen.draw(graphics, game.getWidth(), game.getHeight());
     }
 
     @Override

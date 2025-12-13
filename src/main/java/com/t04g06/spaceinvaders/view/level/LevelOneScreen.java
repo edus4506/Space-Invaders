@@ -1,37 +1,37 @@
-package com.t04g06.spaceinvaders.view;
+package com.t04g06.spaceinvaders.view.level;
 
-import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Position;
-import com.t04g06.spaceinvaders.model.Space;
+import com.t04g06.spaceinvaders.model.LevelOneSpace;
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
+import com.t04g06.spaceinvaders.view.ScreenView;
 
-public class GameplayScreen implements ScreenView {
+public class LevelOneScreen implements ScreenView {
 
-    private final Space space;
+    private final LevelOneSpace levelOneSpace;
 
-    public GameplayScreen(Space space) {
-        this.space = space;
+    public LevelOneScreen(LevelOneSpace levelOneSpace) {
+        this.levelOneSpace = levelOneSpace;
     }
 
     @Override
-    public void draw(TextGraphics graphics, TerminalSize size) {
+    public void draw(TextGraphics graphics, int width, int height) {
         graphics.setBackgroundColor(TextColor.ANSI.BLACK);
         graphics.fill(' ');
 
-        new ImageCreator("/default_pack/gameplay_background.png", "centro", graphics, size);
+        new ImageCreator("/default_pack/gameplay_background.png", "centro", graphics, width, height);
 
         drawShip(graphics);
 
-        for (Enemy e : space.getEnemies()) {
+        for (Enemy e : levelOneSpace.getEnemies()) {
             drawEnemy(e, graphics);
         }
-        if(space.getCollisions().y() != 0){
-            drawCollision(space.getCollisions(), graphics);
-            space.setCollision(new Position(0,0));
+        if(levelOneSpace.getCollisions().y() != 0){
+            drawCollision(levelOneSpace.getCollisions(), graphics);
+            levelOneSpace.setCollision(new Position(0,0));
         }
     }
 
@@ -52,8 +52,8 @@ public class GameplayScreen implements ScreenView {
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
         graphics.setBackgroundColor(new TextColor.RGB(12, 10, 10));
 
-        int x = space.getShip().getPosition().x();
-        int y = space.getShip().getPosition().y();
+        int x = levelOneSpace.getShip().getPosition().x();
+        int y = levelOneSpace.getShip().getPosition().y();
 
         graphics.putString(x,     y,     " /-\\ ");
         graphics.putString(x,     y + 1, "/###\\");
@@ -94,8 +94,8 @@ public class GameplayScreen implements ScreenView {
         int total = 9;
         int filled = (int)(total * percent);
 
-        int x = space.getShip().getPosition().x() - 3;
-        int y = space.getShip().getPosition().y() + 5;
+        int x = levelOneSpace.getShip().getPosition().x() - 3;
+        int y = levelOneSpace.getShip().getPosition().y() + 5;
 
         StringBuilder bar = new StringBuilder();
         for (int i = 0; i < filled; i++) bar.append('O');
@@ -107,7 +107,7 @@ public class GameplayScreen implements ScreenView {
 
     }
 
-    public Space getSpace() {
-        return space;
+    public LevelOneSpace getSpace() {
+        return levelOneSpace;
     }
 }

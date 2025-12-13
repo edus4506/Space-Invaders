@@ -16,11 +16,11 @@ class BulletControllerTest {
     private Ship ship;
     private Position shipPosition;
     private TextGraphics graphics;
-    private Space space;
+    private LevelOneSpace space;
 
     @BeforeEach
     void setUp() {
-        space = mock(Space.class);
+        space = mock(LevelOneSpace.class);
         when(space.getBullets()).thenReturn(new ArrayList<>());
 
         bulletController = new BulletController(space);

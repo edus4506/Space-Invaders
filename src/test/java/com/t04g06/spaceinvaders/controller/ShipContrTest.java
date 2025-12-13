@@ -4,7 +4,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Ship;
-import com.t04g06.spaceinvaders.model.Space;
+import com.t04g06.spaceinvaders.model.LevelOneSpace;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,13 +13,13 @@ import static org.mockito.Mockito.*;
 class ShipContrTest {
 
     private Ship ship;
-    private Space space;
+    private LevelOneSpace space;
     private ShipController controller;
 
     @BeforeEach
     void setUp() {
         ship = mock(Ship.class);
-        space = mock(Space.class);
+        space = mock(LevelOneSpace.class);
         controller = new ShipController(ship, space);
     }
 

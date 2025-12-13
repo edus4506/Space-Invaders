@@ -1,22 +1,27 @@
-package com.t04g06.spaceinvaders.state;
+package com.t04g06.spaceinvaders.state.overlay;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
-import com.t04g06.spaceinvaders.view.ScreenView;
+import com.t04g06.spaceinvaders.state.GameState;
+import com.t04g06.spaceinvaders.view.overlay.GameOverScreen;
 
 public class GameOverState implements GameState {
 
-    @Override
-    public void enter(Game game) {}
+    private final GameOverScreen gameOverScreen;
+
+    public GameOverState(GameOverScreen gameOverScreen) {
+        this.gameOverScreen = gameOverScreen;
+    }
 
     @Override
     public void update(Game game, TextGraphics graphics) {
-        game.getGameplayScreen().draw(graphics, game.getScreen().getTerminalSize());
+        game.getGameplayScreen().draw(graphics, game.getWidth(), game.getHeight());
         game.getGameplayScreen().drawScore(graphics, game.getGameplayScreen().getSpace().getShip().getScore());
         game.getGameplayScreen().drawHeart(game.getGameplayScreen().getSpace().getShip().getHealth(), graphics);
-        game.getGameOverScreen().draw(graphics, game.getScreen().getTerminalSize());
+
+        gameOverScreen.draw(graphics, game.getWidth(), game.getHeight());
     }
 
     @Override

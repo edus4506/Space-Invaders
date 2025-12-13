@@ -30,16 +30,16 @@ public class ImageCreator {
         draw();
     }
 
-    public ImageCreator(String path, String s, TextGraphics g, TerminalSize size) {
-        this(path, "centro".equals(s) ? centeredPosition(path, size) : new Position(0, 0), g);
+    public ImageCreator(String path, String s, TextGraphics g, int width, int height) {
+        this(path, "centro".equals(s) ? centeredPosition(path, width, height) : new Position(0, 0), g);
     }
 
-    private static Position centeredPosition(String path, TerminalSize size) {
+    private static Position centeredPosition(String path, int width, int height) {
         try (InputStream is = ImageCreator.class.getResourceAsStream(path)) {
             BufferedImage img = ImageIO.read(is);
 
-            int px = (size.getColumns() - img.getWidth()) / 2;
-            int py = (size.getRows() - img.getHeight()) / 2;
+            int px = (width - img.getWidth()) / 2;
+            int py = (height - img.getHeight()) / 2;
 
             return new Position(px, py);
         } catch (Exception e) {

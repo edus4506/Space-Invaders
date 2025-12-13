@@ -2,9 +2,9 @@ package com.t04g06.spaceinvaders.controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import com.t04g06.spaceinvaders.view.GameOverScreen;
-import com.t04g06.spaceinvaders.view.GameplayScreen;
-import com.t04g06.spaceinvaders.view.PauseScreen;
+import com.t04g06.spaceinvaders.view.overlay.GameOverScreen;
+import com.t04g06.spaceinvaders.view.level.LevelOneScreen;
+import com.t04g06.spaceinvaders.view.overlay.PauseScreen;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,7 +12,7 @@ import static org.mockito.Mockito.*;
 
 public class GameplayTest {
 
-    private GameplayScreen gameplayScreen;
+    private LevelOneScreen gameplayScreen;
     private PauseScreen pauseScreen;
     private GameOverScreen gameOverScreen;
     private ShipController shipController;
@@ -23,7 +23,7 @@ public class GameplayTest {
 
     @BeforeEach
     public void setUp() {
-        gameplayScreen = mock(GameplayScreen.class);
+        gameplayScreen = mock(LevelOneScreen.class);
         pauseScreen = mock(PauseScreen.class);
         shipController = mock(ShipController.class);
         gameOverController = mock(GameOverController.class);

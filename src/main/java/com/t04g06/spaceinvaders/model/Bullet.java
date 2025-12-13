@@ -4,7 +4,7 @@ public class Bullet {
 
     private Position position;
     private boolean active;
-    private final int bullet_speed = 3;
+    private final int bullet_speed = 2;
 
     public Bullet(int x, int y) {
         this.position = new Position(x, y);

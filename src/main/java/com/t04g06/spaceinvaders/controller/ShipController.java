@@ -3,7 +3,7 @@ package com.t04g06.spaceinvaders.controller;
 import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Ship;
-import com.t04g06.spaceinvaders.model.Space;
+import com.t04g06.spaceinvaders.model.LevelOneSpace;
 
 public class ShipController {
 
@@ -17,7 +17,7 @@ public class ShipController {
         ship.setPosition(newPos);
     }
 
-    public void shoot(Space space) {
+    public void shoot(LevelOneSpace space) {
         Position p = space.getShip().getPosition();
         Bullet newBullet = new Bullet(p.x() + 2, p.y() - 2);
         space.getBullets().add(newBullet);

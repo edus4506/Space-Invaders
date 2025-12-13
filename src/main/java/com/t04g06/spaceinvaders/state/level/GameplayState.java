@@ -1,4 +1,4 @@
-package com.t04g06.spaceinvaders.state;
+package com.t04g06.spaceinvaders.state.level;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -8,16 +8,14 @@ import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.ShipController;
-import com.t04g06.spaceinvaders.model.Bullet;
-import com.t04g06.spaceinvaders.model.Enemy;
-import com.t04g06.spaceinvaders.model.Ship;
-import com.t04g06.spaceinvaders.model.Space;
-import com.t04g06.spaceinvaders.view.GameplayScreen;
+import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.state.GameState;
+import com.t04g06.spaceinvaders.view.level.LevelOneScreen;
 
 public class GameplayState implements GameState {
 
-    private final Space space;
-    private final GameplayScreen gameplayScreen;
+    private final LevelOneSpace levelOneSpace;
+    private final LevelOneScreen gameplayScreen;
 
     private final ShipController shipController;
     private final EnemyLineController enemyController;
@@ -31,8 +29,8 @@ public class GameplayState implements GameState {
     private int currentY = 10;
     private boolean newLine = true;
 
-    public GameplayState(Space space, GameplayScreen gameplayScreen) {
-        this.space = space;
+    public GameplayState(LevelOneSpace levelOneSpace, LevelOneScreen gameplayScreen) {
+        this.levelOneSpace = levelOneSpace;
         this.gameplayScreen = gameplayScreen;
 
         this.shipController = new ShipController();
@@ -41,49 +39,45 @@ public class GameplayState implements GameState {
     }
 
     @Override
-    public void enter(Game game) {}
-
-    @Override
     public void update(Game game, TextGraphics graphics) {
         long now = System.currentTimeMillis();
         long elapsed = now - lastShotTime;
-        cooldownPercent = Math.min(1.0, (double) elapsed / space.getShip().getShot_cooldown());
+        cooldownPercent = Math.min(1.0, (double) elapsed / levelOneSpace.getShip().getShot_cooldown());
 
         updateEnemies(game);
-        bulletController.update(space);
-        gameplayScreen.draw(graphics, game.getScreen().getTerminalSize());
-        for (Bullet b : space.getBullets()) {
+        bulletController.update(levelOneSpace);
+        gameplayScreen.draw(graphics, game.getWidth(), game.getHeight());
+        for (Bullet b : levelOneSpace.getBullets()) {
             gameplayScreen.drawBullet(graphics, b);
         }
-        gameplayScreen.drawScore(graphics, space.getShip().getScore());
-        gameplayScreen.drawHeart(space.getShip().getHealth(), graphics);
+        gameplayScreen.drawScore(graphics, levelOneSpace.getShip().getScore());
+        gameplayScreen.drawHeart(levelOneSpace.getShip().getHealth(), graphics);
         gameplayScreen.drawCooldown(graphics, cooldownPercent);
     }
 
     private void updateEnemies(Game game) {
-        if (space.getEnemies().isEmpty()) {
-            System.out.println(666);
-            if (wave < space.getEnemyLineCount()) {
+        if (levelOneSpace.getEnemies().isEmpty()) {
+            if (wave < levelOneSpace.getEnemyLineCount()) {
                 if (wave!=0) direction = !direction;
-                space.createEnemyLine(wave);
+                levelOneSpace.createEnemyLine(wave);
                 wave++;
                 newLine = false;
             } else {
-                game.changeState(Game.StateType.GAMEOVER);
+                game.changeState(Game.StateType.GAMEWIN);
                 return;
             }
         }
 
-        else if (wave < space.getEnemyLineCount() && newLine) {
-            space.createEnemyLine(wave);
+        else if (wave < levelOneSpace.getEnemyLineCount() && newLine) {
+            levelOneSpace.createEnemyLine(wave);
             wave++;
             newLine = false;
         }
 
-        enemyController.update(space, direction);
+        enemyController.update(levelOneSpace, direction);
 
-        if (!space.getEnemies().isEmpty()) {
-            int y = space.getEnemies().getFirst().getPosition().y();
+        if (!levelOneSpace.getEnemies().isEmpty()) {
+            int y = levelOneSpace.getEnemies().getFirst().getPosition().y();
             if (y > currentY) {
                 direction = !direction;
                 currentY = y;
@@ -93,8 +87,8 @@ public class GameplayState implements GameState {
                 currentY--;
             }
 
-            for (Enemy e : space.getEnemies()) {
-                if (e.getPosition().y() + 5 >= space.getShip().getPosition().y()) {
+            for (Enemy e : levelOneSpace.getEnemies()) {
+                if (e.getPosition().y() + 5 >= levelOneSpace.getShip().getPosition().y()) {
                     game.changeState(Game.StateType.GAMEOVER);
                     return;
                 }
@@ -109,14 +103,14 @@ public class GameplayState implements GameState {
             return;
         }
 
-        int x = space.getShip().getPosition().x();
-        Ship ship = space.getShip();
+        int x = levelOneSpace.getShip().getPosition().x();
+        Ship ship = levelOneSpace.getShip();
 
         if (key.getKeyType() == KeyType.ArrowLeft && x > 0) {
             shipController.moveLeft(ship);
         }
 
-        else if (key.getKeyType() == KeyType.ArrowRight && x < space.getWidth() - 7) {
+        else if (key.getKeyType() == KeyType.ArrowRight && x < levelOneSpace.getWidth() - 7) {
             shipController.moveRight(ship);
         }
 
@@ -126,14 +120,14 @@ public class GameplayState implements GameState {
                 shipController.moveLeft(ship);
             }
 
-            if ((c == 'd' || c == 'D') && x < space.getWidth() - 7) {
+            if ((c == 'd' || c == 'D') && x < levelOneSpace.getWidth() - 7) {
                 shipController.moveRight(ship);
             }
 
             if (key.getCharacter() == ' ') {
                 long now = System.currentTimeMillis();
-                if (now - lastShotTime >= space.getShip().getShot_cooldown()) {
-                    shipController.shoot(space);
+                if (now - lastShotTime >= levelOneSpace.getShip().getShot_cooldown()) {
+                    shipController.shoot(levelOneSpace);
                     lastShotTime = now;
                 }
             }
@@ -142,9 +136,5 @@ public class GameplayState implements GameState {
 
     public double getCooldownPercent() {
         return cooldownPercent;
-    }
-
-    public Space getSpace() {
-        return space;
     }
 }

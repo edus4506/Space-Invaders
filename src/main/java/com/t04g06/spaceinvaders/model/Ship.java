@@ -8,8 +8,8 @@ public class Ship {
     private final int shot_cooldown = 500;
 
     public Ship(int x, int y, int health) {
-        this.health = health;
         this.position = new Position(x, y);
+        this.health = health;
     }
 
     public Position getPosition() {

@@ -4,63 +4,74 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
 
-import com.t04g06.spaceinvaders.model.Space;
+import com.t04g06.spaceinvaders.model.LevelOneSpace;
 import com.t04g06.spaceinvaders.state.*;
-import com.t04g06.spaceinvaders.view.*;
+import com.t04g06.spaceinvaders.state.level.GameplayState;
+import com.t04g06.spaceinvaders.state.overlay.GameOverState;
+import com.t04g06.spaceinvaders.state.overlay.GameWinState;
+import com.t04g06.spaceinvaders.state.overlay.PauseState;
+import com.t04g06.spaceinvaders.state.shell.MenuState;
+import com.t04g06.spaceinvaders.state.shell.SettingsState;
 import com.t04g06.spaceinvaders.utils.TerminalCreator;
+import com.t04g06.spaceinvaders.view.level.LevelOneScreen;
+import com.t04g06.spaceinvaders.view.overlay.GameOverScreen;
+import com.t04g06.spaceinvaders.view.overlay.GameWinScreen;
+import com.t04g06.spaceinvaders.view.overlay.PauseScreen;
+import com.t04g06.spaceinvaders.view.shell.SettingsScreen;
+import com.t04g06.spaceinvaders.view.shell.MenuScreen;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class Game {
 
-    private Screen screen;
-    public final Map<StateType, GameState> states = new HashMap<>();
-    private GameState currentState = null;
+    int terminalWidth = 128;
+    int terminalHeight = 96;
 
-    private MenuScreen menuScreen;
-    private PauseScreen pauseScreen;
-    private GameplayScreen gameplayScreen;
-    private GameOverScreen gameOverScreen;
+    private final Screen screen;
+    public final Map<StateType, GameState> states;
+    private GameState currentState;
+
+    private LevelOneScreen gameplayScreen;
 
     public enum StateType {
-        MENU, GAMEPLAY, PAUSE, GAMEOVER
+        MENU, SETTINGS ,GAMEPLAY, PAUSE, GAMEWIN, GAMEOVER
     }
 
     public Game() {
+
+        states = new HashMap<>();
+
+        states.put(StateType.MENU, new MenuState(new MenuScreen()));
+        states.put(StateType.SETTINGS, new SettingsState(new SettingsScreen()));
+        states.put(StateType.PAUSE, new PauseState(new PauseScreen()));
+        states.put(StateType.GAMEWIN, new GameWinState(new GameWinScreen()));
+        states.put(StateType.GAMEOVER, new GameOverState(new GameOverScreen()));
+
+        currentState = states.get(StateType.MENU);
+
         try {
-            TerminalCreator creator = new TerminalCreator(128, 96);
+            TerminalCreator creator = new TerminalCreator(terminalWidth, terminalHeight);
             screen = creator.getScreen();
+
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
 
-        menuScreen = new MenuScreen();
-        pauseScreen = new PauseScreen();
-        gameOverScreen = new GameOverScreen();
-
-        states.put(StateType.MENU, new MenuState());
-        states.put(StateType.PAUSE, new PauseState());
-        states.put(StateType.GAMEOVER, new GameOverState());
-
-        currentState = states.get(StateType.MENU);
         run();
     }
 
     public void createNewGame() {
-        int width = screen.getTerminalSize().getColumns();
-        int height = screen.getTerminalSize().getRows();
 
-        Space space = new Space(width, height);
-        gameplayScreen = new GameplayScreen(space);
+        LevelOneSpace levelOneSpace = new LevelOneSpace(terminalWidth, terminalHeight);
+        gameplayScreen = new LevelOneScreen(levelOneSpace);
 
-        states.put(StateType.GAMEPLAY, new GameplayState(space, gameplayScreen));
+        states.put(StateType.GAMEPLAY, new GameplayState(levelOneSpace, gameplayScreen));
     }
 
     public void run() {
         try {
             while (true) {
-                screen.clear();
                 TextGraphics graphics = screen.newTextGraphics();
                 currentState.update(this, graphics);
                 screen.refresh();
@@ -68,8 +79,8 @@ public class Game {
                 KeyStroke key = screen.pollInput();
                 if (key != null) currentState.handleInput(this, key);
 
-                Thread.sleep(10);
             }
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -77,27 +88,22 @@ public class Game {
 
     public void changeState(StateType newState) {
         currentState = states.get(newState);
-        if (currentState != null) {
-            currentState.enter(this);}
+
+        if (currentState instanceof PauseState pauseState) {
+            pauseState.enter(this);
+        }
     }
 
-    public Screen getScreen() {
-        return screen;
-    }
 
-    public MenuScreen getMenuScreen() {
-        return menuScreen;
-    }
-
-    public PauseScreen getPauseScreen() {
-        return pauseScreen;
-    }
-
-    public GameplayScreen getGameplayScreen() {
+    public LevelOneScreen getGameplayScreen() {
         return gameplayScreen;
     }
 
-    public GameOverScreen getGameOverScreen() {
-        return gameOverScreen;
+    public int getWidth() {
+        return terminalWidth;
+    }
+
+    public int getHeight() {
+        return terminalHeight;
     }
 }

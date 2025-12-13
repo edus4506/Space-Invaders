@@ -1,36 +1,39 @@
 package com.t04g06.spaceinvaders.controller;
 
 import com.t04g06.spaceinvaders.model.Bullet;
-import com.t04g06.spaceinvaders.model.Space;
+import com.t04g06.spaceinvaders.model.Enemy;
+import com.t04g06.spaceinvaders.model.LevelOneSpace;
 import com.t04g06.spaceinvaders.model.Position;
 
 public class BulletController {
 
-    public void update(Space space) {
-        for (int i = 0; i < space.getBullets().size(); i++) {
-            Bullet b = space.getBullets().get(i);
-            moveUp(b);
+    public void update(LevelOneSpace levelOneSpace) {
+        for (int i = 0; i < levelOneSpace.getBullets().size(); i++) {
 
-            if (b.getPosition().y() < 0) {
-                space.getBullets().remove(i);
+            Bullet currentBullet = levelOneSpace.getBullets().get(i);
+
+            moveUp(currentBullet);
+
+            if (currentBullet.getPosition().y() < 0) {
+                levelOneSpace.getBullets().remove(i);
                 i--;
                 continue;
             }
 
-            for (int j = 0; j < space.getEnemies().size(); j++) {
-                com.t04g06.spaceinvaders.model.Enemy e = space.getEnemies().get(j);
+            for (int j = 0; j < levelOneSpace.getEnemies().size(); j++) {
+                Enemy e = levelOneSpace.getEnemies().get(j);
 
-                if (b.getPosition().x() >= e.getPosition().x() &&
-                        b.getPosition().x() <= e.getPosition().x() + 6 &&
-                        b.getPosition().y() >= e.getPosition().y() &&
-                        b.getPosition().y() <= e.getPosition().y() + 3) {
+                if (currentBullet.getPosition().x() >= e.getPosition().x() &&
+                        currentBullet.getPosition().x() <= e.getPosition().x() + 6 &&
+                        currentBullet.getPosition().y() >= e.getPosition().y() &&
+                        currentBullet.getPosition().y() <= e.getPosition().y() + 3) {
 
-                    space.getEnemies().remove(j);
-                    space.getBullets().remove(i);
-                    space.getShip().setScore(1);
+                    levelOneSpace.getEnemies().remove(j);
+                    levelOneSpace.getBullets().remove(i);
+                    levelOneSpace.getShip().setScore(1);
 
                     Position collision = new Position(e.getPosition().x(), e.getPosition().y());
-                    space.setCollision(collision);
+                    levelOneSpace.setCollision(collision);
 
                     i--;
                     break;

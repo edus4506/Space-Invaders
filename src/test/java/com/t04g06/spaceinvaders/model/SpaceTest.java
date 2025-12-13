@@ -8,7 +8,7 @@ public class SpaceTest {
 
     @Test
     public void testConstructor() {
-        Space space = new Space(150, 50);
+        LevelOneSpace space = new LevelOneSpace(150, 50);
 
         assertNotNull(space.getShip());
         assertNotNull(space.getEnemies());
@@ -17,7 +17,7 @@ public class SpaceTest {
 
     @Test
     public void testSpaceBounds() {
-        Space space = new Space(150, 50);
+        LevelOneSpace space = new LevelOneSpace(150, 50);
 
         assertEquals(0, space.getMinX());
         assertEquals(145, space.getMaxX());

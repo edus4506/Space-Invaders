@@ -1,7 +1,7 @@
 package com.t04g06.spaceinvaders.controller;
 
 import com.t04g06.spaceinvaders.model.Enemy;
-import com.t04g06.spaceinvaders.model.Space;
+import com.t04g06.spaceinvaders.model.LevelOneSpace;
 
 import java.util.List;
 
@@ -9,7 +9,7 @@ public class EnemyLineController {
 
     private final EnemyController enemyController = new EnemyController();
 
-    public void update(Space space, boolean movingLeft) {
+    public void update(LevelOneSpace space, boolean movingLeft) {
 
         List<Enemy> enemies = space.getEnemies();
 

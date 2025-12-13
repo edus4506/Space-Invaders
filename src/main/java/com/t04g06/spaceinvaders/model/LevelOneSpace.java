@@ -5,26 +5,24 @@ import com.googlecode.lanterna.TerminalSize;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Space {
+public class LevelOneSpace {
 
     private final int height;
     private final int width;
 
     private final Ship ship;
-    private final List<Bullet> bullets;
-    private final List<Enemy> enemies;
-    private Position collisions;
+    private final List<Bullet> bullets= new ArrayList<>();
+    private final List<Enemy> enemies = new ArrayList<>();
+    private Position collision = new Position(0,0);
 
     private final int enemyLineCount = 3;
     private final int enemyCount = 7;
 
-    public Space(int width, int height){
+    public LevelOneSpace(int width, int height){
         this.height = height;
         this.width = width;
-        this.ship = new Ship(width / 2, height - 7, 5);
-        this.bullets = new ArrayList<>();
-        this.enemies = new ArrayList<>();
-        this.collisions = new Position(0,0);
+
+        this.ship = new Ship(width / 2, height - 7, 1);
     }
 
     public void createEnemyLine(int linesAdded){
@@ -78,10 +76,10 @@ public class Space {
     }
 
     public Position getCollisions() {
-        return collisions;
+        return collision;
     }
 
     public void setCollision(Position collision) {
-        collisions = collision;
+        this.collision = collision;
     }
 }
