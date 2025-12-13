@@ -35,7 +35,7 @@ public class Game {
     private LevelOneScreen gameplayScreen;
 
     public enum StateType {
-        MENU, SETTINGS ,GAMEPLAY, PAUSE, GAMEWIN, GAMEOVER
+        MENU, SETTINGS, LEVELONE, PAUSE, GAMEWIN, GAMEOVER
     }
 
     public Game() {
@@ -66,7 +66,7 @@ public class Game {
         LevelOneSpace levelOneSpace = new LevelOneSpace(terminalWidth, terminalHeight);
         gameplayScreen = new LevelOneScreen(levelOneSpace);
 
-        states.put(StateType.GAMEPLAY, new GameplayState(levelOneSpace, gameplayScreen));
+        states.put(StateType.LEVELONE, new GameplayState(levelOneSpace, gameplayScreen));
     }
 
     public void run() {

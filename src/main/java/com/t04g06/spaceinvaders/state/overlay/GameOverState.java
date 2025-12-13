@@ -31,7 +31,7 @@ public class GameOverState implements GameState {
 
             if (c == 'r' || c == 'R') {
                 game.createNewGame();
-                game.changeState(Game.StateType.GAMEPLAY);
+                game.changeState(Game.StateType.LEVELONE);
             }
 
             else if (c == 'm' || c == 'M') {

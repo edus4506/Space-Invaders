@@ -25,7 +25,7 @@ public class PauseState implements GameState {
 
         space = game.getGameplayScreen().getSpace();
 
-        GameplayState gs = (GameplayState) game.states.get(Game.StateType.GAMEPLAY);
+        GameplayState gs = (GameplayState) game.states.get(Game.StateType.LEVELONE);
         frozenCooldownPercent = gs.getCooldownPercent();
     }
 
@@ -52,12 +52,12 @@ public class PauseState implements GameState {
             char c = key.getCharacter();
 
             if (c == ' ') {
-                game.changeState(Game.StateType.GAMEPLAY);
+                game.changeState(Game.StateType.LEVELONE);
             }
             
             else if (c == 'r' || c == 'R') {
                 game.createNewGame();
-                game.changeState(Game.StateType.GAMEPLAY);
+                game.changeState(Game.StateType.LEVELONE);
             }
             
             else if (c == 'm' || c == 'M') {

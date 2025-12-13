@@ -24,7 +24,7 @@ public class MenuState implements GameState {
     public void handleInput(Game game, KeyStroke key) {
         if (key.getKeyType() == KeyType.Enter) {
             game.createNewGame();
-            game.changeState(Game.StateType.GAMEPLAY);
+            game.changeState(Game.StateType.LEVELONE);
         }
 
         else if (key.getKeyType() == KeyType.Escape) {
