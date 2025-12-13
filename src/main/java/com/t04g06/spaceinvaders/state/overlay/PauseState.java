@@ -5,49 +5,27 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
 import com.t04g06.spaceinvaders.Game;
-import com.t04g06.spaceinvaders.model.Bullet;
-import com.t04g06.spaceinvaders.model.LevelOneSpace;
 import com.t04g06.spaceinvaders.state.GameState;
-import com.t04g06.spaceinvaders.state.level.GameplayState;
 import com.t04g06.spaceinvaders.view.overlay.PauseScreen;
 
 public class PauseState implements GameState {
 
+    private final Game game;
     private PauseScreen pauseScreen;
-    private LevelOneSpace space;
-    private double frozenCooldownPercent;
 
-    public PauseState(PauseScreen pauseScreen){
+    public PauseState(Game game, PauseScreen pauseScreen){
+        this.game = game;
         this.pauseScreen = pauseScreen;
     }
 
-    public void enter(Game game) {
+    @Override
+    public void update(TextGraphics graphics) {
 
-        space = game.getGameplayScreen().getSpace();
-
-        GameplayState gs = (GameplayState) game.states.get(Game.StateType.LEVELONE);
-        frozenCooldownPercent = gs.getCooldownPercent();
+        pauseScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight());
     }
 
     @Override
-    public void update(Game game, TextGraphics graphics) {
-        game.getGameplayScreen().draw(graphics, game.getWidth(), game.getHeight());
-        for (Bullet b : game.getGameplayScreen().getSpace().getBullets()) {
-            game.getGameplayScreen().drawBullet(graphics, b);
-        }
-        game.getGameplayScreen().drawScore(graphics, space.getShip().getScore());
-        game.getGameplayScreen().drawHeart(space.getShip().getHealth(),graphics);
-        game.getGameplayScreen().drawCooldown(graphics, frozenCooldownPercent);
-
-        for (Bullet b : space.getBullets()) {
-            game.getGameplayScreen().drawBullet(graphics, b);
-        }
-
-        pauseScreen.draw(graphics, game.getWidth(), game.getHeight());
-    }
-
-    @Override
-    public void handleInput(Game game, KeyStroke key) {
+    public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
 

@@ -9,19 +9,21 @@ import com.t04g06.spaceinvaders.view.shell.SettingsScreen;
 
 public class SettingsState implements GameState {
 
+    private final Game game;
     private final SettingsScreen settingsScreen;
 
-    public SettingsState(SettingsScreen settingsScreen) {
+    public SettingsState(Game game, SettingsScreen settingsScreen) {
+        this.game = game;
         this.settingsScreen = settingsScreen;
     }
 
     @Override
-    public void update(Game game, TextGraphics graphics) {
-        settingsScreen.draw(graphics, game.getWidth(), game.getHeight());
+    public void update(TextGraphics graphics) {
+        settingsScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight());
     }
 
     @Override
-    public void handleInput(Game game, KeyStroke key) {
+    public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
             if (c == 'm' || c == 'M') game.changeState(Game.StateType.MENU);

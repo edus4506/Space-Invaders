@@ -9,19 +9,21 @@ import com.t04g06.spaceinvaders.view.shell.MenuScreen;
 
 public class MenuState implements GameState {
 
+    private final Game game;
     private final MenuScreen menuScreen;
 
-    public MenuState(MenuScreen menuScreen){
+    public MenuState(Game game, MenuScreen menuScreen){
+        this.game = game;
         this.menuScreen = menuScreen;
     }
 
     @Override
-    public void update(Game game, TextGraphics graphics) {
-        menuScreen.draw(graphics, game.getWidth(), game.getHeight());
+    public void update(TextGraphics graphics) {
+        menuScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight());
     }
 
     @Override
-    public void handleInput(Game game, KeyStroke key) {
+    public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Enter) {
             game.createNewGame();
             game.changeState(Game.StateType.LEVELONE);

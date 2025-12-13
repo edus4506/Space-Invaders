@@ -9,23 +9,21 @@ import com.t04g06.spaceinvaders.view.overlay.GameOverScreen;
 
 public class GameOverState implements GameState {
 
+    private final Game game;
     private final GameOverScreen gameOverScreen;
 
-    public GameOverState(GameOverScreen gameOverScreen) {
+    public GameOverState(Game game, GameOverScreen gameOverScreen) {
+        this.game = game;
         this.gameOverScreen = gameOverScreen;
     }
 
     @Override
-    public void update(Game game, TextGraphics graphics) {
-        game.getGameplayScreen().draw(graphics, game.getWidth(), game.getHeight());
-        game.getGameplayScreen().drawScore(graphics, game.getGameplayScreen().getSpace().getShip().getScore());
-        game.getGameplayScreen().drawHeart(game.getGameplayScreen().getSpace().getShip().getHealth(), graphics);
-
-        gameOverScreen.draw(graphics, game.getWidth(), game.getHeight());
+    public void update(TextGraphics graphics) {
+        gameOverScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight());
     }
 
     @Override
-    public void handleInput(Game game, KeyStroke key) {
+    public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
 

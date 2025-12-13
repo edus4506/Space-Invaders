@@ -1,26 +1,27 @@
 package com.t04g06.spaceinvaders.model;
 
-import com.googlecode.lanterna.TerminalSize;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class LevelOneSpace {
 
-    private final int height;
     private final int width;
+    private final int height;
 
     private final Ship ship;
-    private final List<Bullet> bullets= new ArrayList<>();
+    private final List<Bullet> bullets = new ArrayList<>();
     private final List<Enemy> enemies = new ArrayList<>();
     private Position collision = new Position(0,0);
+
+    private long lastShotTime = 0;
+    private double cooldownPercent = 1.0;
 
     private final int enemyLineCount = 3;
     private final int enemyCount = 7;
 
-    public LevelOneSpace(int width, int height){
-        this.height = height;
-        this.width = width;
+    public LevelOneSpace(int terminalWidth, int terminalHeight){
+        this.width = terminalWidth;
+        this.height = terminalHeight;
 
         this.ship = new Ship(width / 2, height - 7, 1);
     }
@@ -39,10 +40,6 @@ public class LevelOneSpace {
         }
     }
 
-    public TerminalSize getSize() {
-        return new TerminalSize(width, height);
-    }
-
     public Ship getShip(){
         return ship;
     }
@@ -59,14 +56,6 @@ public class LevelOneSpace {
         return width - 5;
     }
 
-    public int getWidth(){
-        return width;
-    }
-
-    public int getHeight(){
-        return height;
-    }
-
     public List<Bullet> getBullets() {
         return bullets;
     }
@@ -81,5 +70,21 @@ public class LevelOneSpace {
 
     public void setCollision(Position collision) {
         this.collision = collision;
+    }
+
+    public long getLastShotTime() {
+        return lastShotTime;
+    }
+
+    public void setLastShotTime(long lastShotTime) {
+        this.lastShotTime = lastShotTime;
+    }
+
+    public double getCooldownPercent() {
+        return cooldownPercent;
+    }
+
+    public void setCooldownPercent(double cooldownPercent) {
+        this.cooldownPercent = cooldownPercent;
     }
 }
