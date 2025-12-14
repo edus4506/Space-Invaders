@@ -21,7 +21,7 @@ public class Game {
     private final Screen screen;
     public final Map<StateType, GameState> states;
     private GameState currentState;
-    private GameState anteriorState = null;
+    private LevelState anteriorLevelState = null;
 
     public Game() {
 
@@ -59,17 +59,19 @@ public class Game {
     }
 
     public void changeState(StateType newState, boolean restart) {
-        if (newState == StateType.LEVELONE) {
-            anteriorState = states.get(newState);
-        } else if (newState == StateType.LEVELTWO) {
-            anteriorState = states.get(newState);
+        GameState state;
+        if (restart) {
+            state = GameStateFactory.create(newState, this);
+            states.put(newState, state);
+        } else {
+            state = states.get(newState);
         }
 
-        if (!(currentState instanceof LevelOneState || currentState instanceof LevelTwoState)) screen.clear();
+        if (state instanceof LevelState levelState) {
+            anteriorLevelState = levelState;
+        }
 
-        if (restart) states.put(StateType.LEVELONE, GameStateFactory.create(StateType.LEVELONE, this));
-
-        currentState = states.get(newState);
+        currentState = state;
     }
 
     public int getTerminalWidth() {
@@ -80,7 +82,7 @@ public class Game {
         return terminalHeight;
     }
 
-    public GameState getAnteriorState() {
-        return anteriorState;
+    public LevelState getAnteriorLevelState() {
+        return anteriorLevelState;
     }
 }

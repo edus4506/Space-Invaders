@@ -11,11 +11,12 @@ import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.state.GameState;
+import com.t04g06.spaceinvaders.state.LevelState;
 import com.t04g06.spaceinvaders.state.StateType;
 import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 import com.t04g06.spaceinvaders.command.*;
 
-public class LevelOneState implements GameState {
+public class LevelOneState implements GameState, LevelState {
 
     private final Game game;
 
@@ -53,6 +54,25 @@ public class LevelOneState implements GameState {
         input.bind('D', CommandFactory.moveRight(levelOneSpace));
         input.bind(' ', CommandFactory.shoot(levelOneSpace));
         input.bind(KeyType.Escape, CommandFactory.pausegame(game));
+    }
+
+    @Override
+    public void restartLevel() {
+
+        levelOneSpace.getShip().reset();
+        levelOneSpace.getBullets().clear();
+        levelOneSpace.getEnemies().clear();
+        wave = 0;
+        direction = true;
+        currentY = 10;
+        newLine = true;
+        levelOneSpace.setLastShotTime(0);
+        levelOneSpace.setCooldownPercent(0.0);
+    }
+
+    @Override
+    public StateType getStateType() {
+        return StateType.LEVELONE;
     }
 
     @Override
