@@ -1,12 +1,15 @@
 package com.t04g06.spaceinvaders.model;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.t04g06.spaceinvaders.controller.strategy.shooting.EnemyShootingStrategy;
+import com.t04g06.spaceinvaders.controller.strategy.shooting.NoShooting;
 
 public abstract class Enemy {
 
     private Position position;
     private long lastMove = 0;
     private final long moveDelay = 100;
+    private EnemyShootingStrategy shootingStrategy = new NoShooting();
 
     public Enemy(int x, int y) {
         this.position = new Position(x, y);
@@ -31,6 +34,10 @@ public abstract class Enemy {
     public void setLastMove(long lastMove) {
         this.lastMove = lastMove;
     }
+
+    public EnemyShootingStrategy getShootingStrategy() {return shootingStrategy;}
+
+    public void setShootingStrategy(EnemyShootingStrategy shootingStrategy) {this.shootingStrategy = shootingStrategy;}
 
     public abstract void draw(TextGraphics graphics);
 }

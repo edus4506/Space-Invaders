@@ -1,4 +1,4 @@
-package com.t04g06.spaceinvaders.controller.strategy;
+package com.t04g06.spaceinvaders.controller.strategy.movement;
 
 import com.t04g06.spaceinvaders.controller.EnemyController;
 import com.t04g06.spaceinvaders.model.Enemy;

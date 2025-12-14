@@ -8,7 +8,7 @@ import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.ShipController;
-import com.t04g06.spaceinvaders.controller.strategy.ClassicLineMovement;
+import com.t04g06.spaceinvaders.controller.strategy.movement.ClassicLineMovement;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.state.GameState;

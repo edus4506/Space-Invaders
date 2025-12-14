@@ -1,6 +1,7 @@
 package com.t04g06.spaceinvaders.controller;
 
-import com.t04g06.spaceinvaders.controller.strategy.EnemyMovementStrategy;
+import com.t04g06.spaceinvaders.controller.strategy.movement.EnemyMovementStrategy;
+import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 
 public class EnemyLineController {
@@ -12,11 +13,11 @@ public class EnemyLineController {
         this.movementStrategy = movementStrategy;
     }
 
-    public void setMovementStrategy(EnemyMovementStrategy movementStrategy) {
-        this.movementStrategy = movementStrategy;
-    }
-
     public void update(EnemyLevelSpace space, boolean movingLeft) {
+        long now =  System.currentTimeMillis();
         movementStrategy.move(space, enemyController);
+        for(Enemy e : space.getEnemies()){
+            e.getShootingStrategy().tryShoot(e, space, now);
+        }
     }
 }
