@@ -5,15 +5,15 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.state.GameState;
-import com.t04g06.spaceinvaders.view.shell.SettingsScreen;
+import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.state.StateType;
 
 public class SettingsState implements GameState {
 
     private final Game game;
-    private final SettingsScreen settingsScreen;
+    private final ScreenView settingsScreen;
 
-    public SettingsState(Game game, SettingsScreen settingsScreen) {
+    public SettingsState(Game game, ScreenView settingsScreen) {
         this.game = game;
         this.settingsScreen = settingsScreen;
     }

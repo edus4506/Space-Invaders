@@ -6,15 +6,15 @@ import com.googlecode.lanterna.input.KeyType;
 
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.state.GameState;
-import com.t04g06.spaceinvaders.view.overlay.PauseScreen;
+import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.state.StateType;
 
 public class PauseState implements GameState {
 
     private final Game game;
-    private PauseScreen pauseScreen;
+    private ScreenView pauseScreen;
 
-    public PauseState(Game game, PauseScreen pauseScreen){
+    public PauseState(Game game, ScreenView pauseScreen){
         this.game = game;
         this.pauseScreen = pauseScreen;
     }

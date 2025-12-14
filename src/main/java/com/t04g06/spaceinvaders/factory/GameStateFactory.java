@@ -4,10 +4,9 @@ import com.t04g06.spaceinvaders.state.*;
 import com.t04g06.spaceinvaders.state.level.*;
 import com.t04g06.spaceinvaders.state.overlay.*;
 import com.t04g06.spaceinvaders.state.shell.*;
-import com.t04g06.spaceinvaders.view.level.*;
-import com.t04g06.spaceinvaders.view.overlay.*;
-import com.t04g06.spaceinvaders.view.shell.*;
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.view.ScreenViewWithModel;
 
 public final class GameStateFactory {
 
@@ -17,23 +16,15 @@ public final class GameStateFactory {
 
         return switch (type) {
 
-            case MENU ->
-                    new MenuState(game, new MenuScreen());
-
-            case SETTINGS ->
-                    new SettingsState(game, new SettingsScreen());
-
-            case LEVELONE ->
-                    new LevelOneState(game, new LevelOneScreen());
-
-            case PAUSE ->
-                    new PauseState(game, new PauseScreen());
-
-            case GAMEWIN ->
-                    new GameWinState(game, new GameWinScreen());
-
-            case GAMEOVER ->
-                    new GameOverState(game, new GameOverScreen());
+            case MENU -> new MenuState(game, ScreenFactory.create(StateType.MENU, game));
+            case SETTINGS -> new SettingsState(game, ScreenFactory.create(StateType.SETTINGS, game));
+            case LEVELONE -> {
+                ScreenViewWithModel<LevelOneSpace> levelOneScreen = ScreenFactory.createLevelOneScreen(game);
+                yield new LevelOneState(game, levelOneScreen);
+            }
+            case PAUSE -> new PauseState(game, ScreenFactory.create(StateType.PAUSE, game));
+            case GAMEWIN -> new GameWinState(game, ScreenFactory.create(StateType.GAMEWIN, game));
+            case GAMEOVER -> new GameOverState(game, ScreenFactory.create(StateType.GAMEOVER, game));
         };
     }
 }
