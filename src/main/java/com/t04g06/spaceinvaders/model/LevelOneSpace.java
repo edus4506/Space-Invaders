@@ -20,6 +20,8 @@ public class LevelOneSpace implements EnemyLevelSpace {
     private final int enemyLineCount = 3;
     private final int enemyCount = 7;
 
+    private boolean shipHit = false;
+
     public LevelOneSpace(int terminalWidth, int terminalHeight){
         this.width = terminalWidth;
         this.height = terminalHeight;
@@ -57,6 +59,10 @@ public class LevelOneSpace implements EnemyLevelSpace {
         return width - 5;
     }
 
+    public int getMinY() {return 0;}
+
+    public int getMaxY() {return height - 1;}
+
     public List<Bullet> getBullets() {
         return bullets;
     }
@@ -87,5 +93,11 @@ public class LevelOneSpace implements EnemyLevelSpace {
 
     public void setCooldownPercent(double cooldownPercent) {
         this.cooldownPercent = cooldownPercent;
+    }
+
+    public boolean isShipHit(){return shipHit;}
+
+    public void setShipHit(boolean shipHit) {
+        this.shipHit = shipHit;
     }
 }

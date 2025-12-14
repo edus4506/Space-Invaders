@@ -20,10 +20,11 @@ public class LevelTwoSpace implements EnemyLevelSpace {
     private final int enemyLineCount = 3;
     private final int enemyCount = 7;
 
+    private boolean shipHit = false;
+
     public LevelTwoSpace(int terminalWidth, int terminalHeight){
         this.width = terminalWidth;
         this.height = terminalHeight;
-
         this.ship = new Ship(width / 2, height - 7, 1);
     }
 
@@ -33,8 +34,7 @@ public class LevelTwoSpace implements EnemyLevelSpace {
             for (int i = 0; i < enemyCount; i++) {
                 enemies.add(EnemyFactory.createBasicEnemy(startX + i * 12, 10));
             }
-        }
-        else{
+        } else {
             for (int i = 0; i < enemyCount; i++) {
                 enemies.add(EnemyFactory.createBasicEnemy(5 + i * 12, 10));
             }
@@ -49,6 +49,10 @@ public class LevelTwoSpace implements EnemyLevelSpace {
         return enemies;
     }
 
+    public List<Bullet> getBullets() {
+        return bullets;
+    }
+
     public int getMinX(){
         return 0;
     }
@@ -57,8 +61,12 @@ public class LevelTwoSpace implements EnemyLevelSpace {
         return width - 5;
     }
 
-    public List<Bullet> getBullets() {
-        return bullets;
+    public int getMinY() {
+        return 0;
+    }
+
+    public int getMaxY() {
+        return height - 1;
     }
 
     public int getEnemyLineCount() {
@@ -87,5 +95,13 @@ public class LevelTwoSpace implements EnemyLevelSpace {
 
     public void setCooldownPercent(double cooldownPercent) {
         this.cooldownPercent = cooldownPercent;
+    }
+
+    public boolean isShipHit() {
+        return shipHit;
+    }
+
+    public void setShipHit(boolean shipHit) {
+        this.shipHit = shipHit;
     }
 }
