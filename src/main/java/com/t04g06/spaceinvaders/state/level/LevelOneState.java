@@ -8,10 +8,12 @@ import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.ShipController;
+import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.state.StateType;
 import com.t04g06.spaceinvaders.view.ScreenViewWithModel;
+import com.t04g06.spaceinvaders.command.*;
 
 public class LevelOneState implements GameState {
 
@@ -23,6 +25,8 @@ public class LevelOneState implements GameState {
     private final ShipController shipController;
     private final EnemyLineController enemyController;
     private final BulletController bulletController;
+
+    private final InputHandler input;
 
     private int wave = 0;
     private boolean direction = true;
@@ -39,6 +43,15 @@ public class LevelOneState implements GameState {
         this.shipController = new ShipController();
         this.enemyController = new EnemyLineController();
         this.bulletController = new BulletController();
+
+        this.input = new InputHandler();
+        input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelOneSpace));
+        input.bind(KeyType.ArrowRight, CommandFactory.moveRight(levelOneSpace));
+        input.bind('a', CommandFactory.moveLeft(levelOneSpace));
+        input.bind('d', CommandFactory.moveRight(levelOneSpace));
+        input.bind('A', CommandFactory.moveLeft(levelOneSpace));
+        input.bind('D', CommandFactory.moveRight(levelOneSpace));
+        input.bind(' ', CommandFactory.shoot(levelOneSpace));
     }
 
     @Override
@@ -60,34 +73,9 @@ public class LevelOneState implements GameState {
             return;
         }
 
-        int x = levelOneSpace.getShip().getPosition().x();
-        Ship ship = levelOneSpace.getShip();
-
-        if (key.getKeyType() == KeyType.ArrowLeft && x > 0) {
-            shipController.moveLeft(ship);
-        }
-
-        else if (key.getKeyType() == KeyType.ArrowRight && x < game.getTerminalWidth() - 7) {
-            shipController.moveRight(ship);
-        }
-
-        else if (key.getKeyType() == KeyType.Character) {
-            char c = key.getCharacter();
-            if ((c == 'a' || c == 'A') && x > 0) {
-                shipController.moveLeft(ship);
-            }
-
-            if ((c == 'd' || c == 'D') && x < game.getTerminalWidth() - 7) {
-                shipController.moveRight(ship);
-            }
-
-            if (key.getCharacter() == ' ') {
-                long now = System.currentTimeMillis();
-                if (now - levelOneSpace.getLastShotTime() >= levelOneSpace.getShip().getShot_cooldown()) {
-                    shipController.shoot(levelOneSpace);
-                    levelOneSpace.setLastShotTime(now);
-                }
-            }
+        Command command = input.handle(key);
+        if (command != null) {
+            command.execute();
         }
     }
 
