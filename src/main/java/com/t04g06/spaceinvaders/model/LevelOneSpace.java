@@ -17,8 +17,8 @@ public class LevelOneSpace implements EnemyLevelSpace {
     private long lastShotTime = 0;
     private double cooldownPercent = 1.0;
 
-    private final int enemyLineCount = 3;
-    private final int enemyCount = 7;
+    private final int enemyLineCount = 1;
+    private final int enemyCount = 1;
 
     public LevelOneSpace(int terminalWidth, int terminalHeight){
         this.width = terminalWidth;

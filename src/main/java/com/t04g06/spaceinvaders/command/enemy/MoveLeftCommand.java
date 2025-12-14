@@ -1,5 +1,6 @@
-package com.t04g06.spaceinvaders.command;
+package com.t04g06.spaceinvaders.command.enemy;
 
+import com.t04g06.spaceinvaders.command.Command;
 import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.model.LevelSpace;
 

@@ -6,6 +6,7 @@ import com.googlecode.lanterna.screen.Screen;
 
 import com.t04g06.spaceinvaders.state.*;
 import com.t04g06.spaceinvaders.state.level.LevelOneState;
+import com.t04g06.spaceinvaders.state.level.LevelTwoState;
 import com.t04g06.spaceinvaders.utils.TerminalCreator;
 import com.t04g06.spaceinvaders.factory.GameStateFactory;
 
@@ -20,7 +21,7 @@ public class Game {
     private final Screen screen;
     public final Map<StateType, GameState> states;
     private GameState currentState;
-
+    private GameState anteriorState = null;
 
     public Game() {
 
@@ -58,7 +59,13 @@ public class Game {
     }
 
     public void changeState(StateType newState, boolean restart) {
-        if (!(currentState instanceof LevelOneState)) screen.clear();
+        if (newState == StateType.LEVELONE) {
+            anteriorState = states.get(newState);
+        } else if (newState == StateType.LEVELTWO) {
+            anteriorState = states.get(newState);
+        }
+
+        if (!(currentState instanceof LevelOneState || currentState instanceof LevelTwoState)) screen.clear();
 
         if (restart) states.put(StateType.LEVELONE, GameStateFactory.create(StateType.LEVELONE, this));
 
@@ -71,5 +78,9 @@ public class Game {
 
     public int getTerminalHeight() {
         return terminalHeight;
+    }
+
+    public GameState getAnteriorState() {
+        return anteriorState;
     }
 }

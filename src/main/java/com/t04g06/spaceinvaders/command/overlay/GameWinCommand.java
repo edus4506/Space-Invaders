@@ -1,6 +1,7 @@
-package com.t04g06.spaceinvaders.command;
+package com.t04g06.spaceinvaders.command.overlay;
 
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.command.Command;
 import com.t04g06.spaceinvaders.state.StateType;
 
 public class GameWinCommand implements Command {

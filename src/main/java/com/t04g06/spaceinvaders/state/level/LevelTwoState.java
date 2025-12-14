@@ -89,6 +89,7 @@ public class LevelTwoState implements GameState {
             }
         }
 
+
         else if (wave < levelTwoSpace.getEnemyLineCount() && newLine) {
             levelTwoSpace.createEnemyLine(wave);
             wave++;

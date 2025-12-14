@@ -1,6 +1,18 @@
 package com.t04g06.spaceinvaders.factory;
 
 import com.t04g06.spaceinvaders.command.*;
+import com.t04g06.spaceinvaders.command.enemy.MoveLeftCommand;
+import com.t04g06.spaceinvaders.command.enemy.MoveRightCommand;
+import com.t04g06.spaceinvaders.command.enemy.ShootCommand;
+import com.t04g06.spaceinvaders.command.gameflow.ContinueCommand;
+import com.t04g06.spaceinvaders.command.gameflow.QuitCommand;
+import com.t04g06.spaceinvaders.command.gameflow.RestartCommand;
+import com.t04g06.spaceinvaders.command.level.LevelTwoCommand;
+import com.t04g06.spaceinvaders.command.overlay.GameOverCommand;
+import com.t04g06.spaceinvaders.command.overlay.GameWinCommand;
+import com.t04g06.spaceinvaders.command.overlay.PauseCommand;
+import com.t04g06.spaceinvaders.command.shell.MenuCommand;
+import com.t04g06.spaceinvaders.command.shell.SettingsCommand;
 import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.model.LevelSpace;
 import com.t04g06.spaceinvaders.Game;
