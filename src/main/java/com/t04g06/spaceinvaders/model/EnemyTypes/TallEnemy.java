@@ -19,3 +19,4 @@ public class TallEnemy extends Enemy {
         graphics.putString(x + 2, y + 3, "███");
     }
 }
+    
