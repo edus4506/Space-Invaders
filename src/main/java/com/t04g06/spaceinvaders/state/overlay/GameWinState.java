@@ -4,18 +4,25 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.command.Command;
+import com.t04g06.spaceinvaders.command.InputHandler;
+import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.state.StateType;
 
 public class GameWinState implements GameState {
 
-    private  final Game game;
+    private final Game game;
     private final ScreenView gameWinScreen;
+    private final InputHandler input;
 
     public GameWinState(Game game, ScreenView gameWinScreen) {
         this.game = game;
         this.gameWinScreen = gameWinScreen;
+        this.input = new InputHandler();
+        input.bind('m', CommandFactory.menu(game));
+        input.bind('M', CommandFactory.menu(game));
     }
 
     @Override
@@ -25,9 +32,10 @@ public class GameWinState implements GameState {
 
     @Override
     public void handleInput(KeyStroke key) {
-        if (key.getKeyType() == KeyType.Character) {
-            char c = key.getCharacter();
-            if (c == 'm' || c == 'M') game.changeState(StateType.MENU);
+
+        Command command = input.handle(key);
+        if (command != null) {
+            command.execute();
         }
     }
 }

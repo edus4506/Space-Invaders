@@ -4,6 +4,9 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.command.Command;
+import com.t04g06.spaceinvaders.command.InputHandler;
+import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.state.StateType;
@@ -12,10 +15,19 @@ public class GameOverState implements GameState {
 
     private final Game game;
     private final ScreenView gameOverScreen;
+    private final InputHandler input;
 
     public GameOverState(Game game, ScreenView gameOverScreen) {
         this.game = game;
         this.gameOverScreen = gameOverScreen;
+
+        this.input = new InputHandler();
+        input.bind('m', CommandFactory.menu(game));
+        input.bind('M', CommandFactory.menu(game));
+        input.bind('r', CommandFactory.restartgame(game));
+        input.bind('R', CommandFactory.restartgame(game));
+        input.bind('q', CommandFactory.quitgame());
+        input.bind('Q', CommandFactory.quitgame());
     }
 
     @Override
@@ -25,21 +37,10 @@ public class GameOverState implements GameState {
 
     @Override
     public void handleInput(KeyStroke key) {
-        if (key.getKeyType() == KeyType.Character) {
-            char c = key.getCharacter();
 
-            if (c == 'r' || c == 'R') {
-                game.createNewGame();
-                game.changeState(StateType.LEVELONE);
-            }
-
-            else if (c == 'm' || c == 'M') {
-                game.changeState(StateType.MENU);
-            }
-
-            else if (c == 'q' || c == 'Q') {
-                System.exit(0);
-            }
+        Command command = input.handle(key);
+        if (command != null) {
+            command.execute();
         }
     }
 }
