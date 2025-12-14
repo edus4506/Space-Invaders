@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import com.t04g06.spaceinvaders.factory.EnemyFactory;
 
-public class LevelOneSpace {
+public class LevelOneSpace implements EnemyLevelSpace {
 
     private final int width;
     private final int height;

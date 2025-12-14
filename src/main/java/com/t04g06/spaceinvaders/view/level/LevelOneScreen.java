@@ -1,103 +1,46 @@
 package com.t04g06.spaceinvaders.view.level;
 
-import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
-import com.t04g06.spaceinvaders.model.EnemyTypes.*;
-import com.t04g06.spaceinvaders.view.ScreenViewWithModel;
+import com.t04g06.spaceinvaders.view.ScreenViewAbstractLevel;
 
 import java.util.List;
 
-public class LevelOneScreen implements ScreenViewWithModel<LevelOneSpace> {
+public class LevelOneScreen extends ScreenViewAbstractLevel<LevelOneSpace> {
 
-    public void draw(TextGraphics graphics, int width, int height, LevelOneSpace levelOneSpace) {
-
+    @Override
+    protected void drawBackground(TextGraphics graphics, int width, int height) {
         new ImageCreator("/default_pack/gameplay_background.png", "centro", graphics, width, height);
-
-        drawShip(levelOneSpace.getShip(), graphics);
-
-        drawEnemies(levelOneSpace.getEnemies(), graphics);
-
-        drawBullets(levelOneSpace.getBullets(), graphics);
-
-        drawCooldown(levelOneSpace.getShip(), levelOneSpace.getCooldownPercent(), graphics);
-
-        if(levelOneSpace.getCollisions().y() != 0){
-            drawCollision(levelOneSpace.getCollisions(), graphics);
-            levelOneSpace.setCollision(new Position(0,0));
-        }
     }
 
-    public void drawShip(Ship ship, TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.ANSI.WHITE);
-        graphics.setBackgroundColor(new TextColor.RGB(12, 10, 10));
-
-        int x = ship.getPosition().x();
-        int y = ship.getPosition().y();
-
-        graphics.putString(x,     y,     " /-\\ ");
-        graphics.putString(x,     y + 1, "/###\\");
-        graphics.putString(x,     y + 2, "|###|");
-        graphics.putString(x,     y + 3, " \\-/ ");
-
-        drawScore(ship.getScore(), graphics);
-        drawHeart(ship.getHealth(), graphics);
+    @Override
+    protected Ship getShip(LevelOneSpace model) {
+        return model.getShip();
     }
 
-    public void drawScore(int score, TextGraphics graphics) {
-        String s = String.format("%02d", score);
-
-        new ImageCreator("/default_pack/numbers/" + s.charAt(0) + ".png", new Position(29, 2), graphics);
-        new ImageCreator("/default_pack/numbers/" + s.charAt(1) + ".png", new Position(33, 2), graphics);
+    @Override
+    protected List<Bullet> getBullets(LevelOneSpace model) {
+        return model.getBullets();
     }
 
-    public void drawHeart(int health, TextGraphics graphics) {
-        for(int i=0; i<health; i++){
-            new ImageCreator("/default_pack/heart.png", new Position(118 - i * 9, 1), graphics);
-        }
+    @Override
+    protected List<Enemy> getEnemies(LevelOneSpace model) {
+        return model.getEnemies();
     }
 
-    public void drawEnemies(List<Enemy> enemies, TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.ANSI.WHITE);
-        for (Enemy enemy : enemies) {
-            enemy.draw(graphics);
-        }
+    @Override
+    protected double getCooldown(LevelOneSpace model) {
+        return model.getCooldownPercent();
     }
 
-    public void drawCollision(Position colision, TextGraphics graphics) {
-        new ImageCreator("/default_pack/collision.png", colision, graphics);
+    @Override
+    protected Position getCollision(LevelOneSpace model) {
+        return model.getCollisions();
     }
 
-    public void drawBullets(List<Bullet> bullets, TextGraphics graphics) {
-        for (Bullet bullet : bullets){
-            if (bullet.isActive()) {
-                graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT);
-
-                int x = bullet.getPosition().x();
-                int y = bullet.getPosition().y();
-
-                graphics.putString(x, y, "^");
-                graphics.putString(x - 1, y + 1, "^");
-                graphics.putString(x + 1, y + 1, "^");
-            }
-        }
-    }
-
-    public void drawCooldown(Ship ship, double percent, TextGraphics graphics) {
-        int total = 9;
-        int filled = (int)(total * percent);
-
-        int x = ship.getPosition().x() - 3;
-        int y = ship.getPosition().y() + 5;
-
-        StringBuilder bar = new StringBuilder();
-        for (int i = 0; i < filled; i++) bar.append('O');
-        for (int i = filled; i < total; i++) bar.append('█');
-
-        graphics.setForegroundColor(TextColor.ANSI.WHITE);
-
-        if(bar.charAt(8) != 'O') graphics.putString(x, y, "[" + bar + "]");
-
+    @Override
+    protected void clearCollision(LevelOneSpace model) {
+        model.setCollision(new Position(0, 0));
     }
 }

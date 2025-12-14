@@ -1,14 +1,14 @@
 package com.t04g06.spaceinvaders.command;
 
 import com.t04g06.spaceinvaders.controller.ShipController;
-import com.t04g06.spaceinvaders.model.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.LevelSpace;
 
 public class ShootCommand implements Command {
 
     private final ShipController controller;
-    private final LevelOneSpace space;
+    private final LevelSpace space;
 
-    public ShootCommand(ShipController controller, LevelOneSpace space) {
+    public ShootCommand(ShipController controller, LevelSpace space) {
         this.controller = controller;
         this.space = space;
     }

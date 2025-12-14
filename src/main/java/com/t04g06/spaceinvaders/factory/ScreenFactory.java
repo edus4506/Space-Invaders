@@ -7,7 +7,7 @@ import com.t04g06.spaceinvaders.view.shell.*;
 import com.t04g06.spaceinvaders.view.overlay.*;
 import com.t04g06.spaceinvaders.state.*;
 import com.t04g06.spaceinvaders.view.level.*;
-import com.t04g06.spaceinvaders.view.ScreenViewWithModel;
+import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 
 public class ScreenFactory {
 
@@ -22,7 +22,11 @@ public class ScreenFactory {
         };
     }
 
-    public static ScreenViewWithModel<LevelOneSpace> createLevelOneScreen(Game game) {
+    public static ScreenViewLevel<LevelOneSpace> createLevelOneScreen(Game game) {
         return new LevelOneScreen();
+    }
+
+    public static ScreenViewLevel<LevelTwoSpace> createLevelTwoScreen(Game game) {
+        return new LevelTwoScreen();
     }
 }

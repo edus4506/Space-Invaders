@@ -4,6 +4,7 @@ public enum StateType {
     MENU,
     SETTINGS,
     LEVELONE,
+    LEVELTWO,
     PAUSE,
     GAMEWIN,
     GAMEOVER

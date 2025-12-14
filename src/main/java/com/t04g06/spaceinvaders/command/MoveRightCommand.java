@@ -1,14 +1,14 @@
 package com.t04g06.spaceinvaders.command;
 
 import com.t04g06.spaceinvaders.controller.ShipController;
-import com.t04g06.spaceinvaders.model.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.LevelSpace;
 
 public class MoveRightCommand implements Command {
 
     private final ShipController controller;
-    private final LevelOneSpace space;
+    private final LevelSpace space;
 
-    public MoveRightCommand(ShipController controller, LevelOneSpace space) {
+    public MoveRightCommand(ShipController controller, LevelSpace space) {
         this.controller = controller;
         this.space = space;
     }

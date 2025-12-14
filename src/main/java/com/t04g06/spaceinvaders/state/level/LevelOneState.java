@@ -12,7 +12,7 @@ import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.state.StateType;
-import com.t04g06.spaceinvaders.view.ScreenViewWithModel;
+import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 import com.t04g06.spaceinvaders.command.*;
 
 public class LevelOneState implements GameState {
@@ -20,7 +20,7 @@ public class LevelOneState implements GameState {
     private final Game game;
 
     private final LevelOneSpace levelOneSpace;
-    private final ScreenViewWithModel<LevelOneSpace> gameplayScreen;
+    private final ScreenViewLevel<LevelOneSpace> gameplayScreen;
 
     private final ShipController shipController;
     private final EnemyLineController enemyController;
@@ -33,7 +33,7 @@ public class LevelOneState implements GameState {
     private int currentY = 10;
     private boolean newLine = true;
 
-    public LevelOneState(Game game, ScreenViewWithModel<LevelOneSpace> gameplayScreen) {
+    public LevelOneState(Game game, ScreenViewLevel<LevelOneSpace> gameplayScreen) {
         this.game = game;
 
         this.levelOneSpace = new LevelOneSpace(game.getTerminalWidth(), game.getTerminalHeight());

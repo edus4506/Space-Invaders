@@ -1,29 +1,21 @@
 package com.t04g06.spaceinvaders.controller;
 
-import com.t04g06.spaceinvaders.model.Bullet;
-import com.t04g06.spaceinvaders.model.Position;
-import com.t04g06.spaceinvaders.model.Ship;
-import com.t04g06.spaceinvaders.model.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.*;
 
 public class ShipController {
 
-    public void moveLeft(Ship ship, int minX)  {
-        if (ship.getPosition().x() > minX) {
-            Position newPos = new Position(ship.getPosition().x() - 1, ship.getPosition().y());
-            ship.setPosition(newPos);
-        }
+    public void moveLeft(Ship ship, int minX) {
+        if (ship.getPosition().x() > minX)
+            ship.setPosition(new Position(ship.getPosition().x() - 1, ship.getPosition().y()));
     }
 
     public void moveRight(Ship ship, int maxX) {
-        if (ship.getPosition().x() < maxX) {
-            Position newPos = new Position(ship.getPosition().x() + 1, ship.getPosition().y());
-            ship.setPosition(newPos);
-        }
+        if (ship.getPosition().x() < maxX)
+            ship.setPosition(new Position(ship.getPosition().x() + 1, ship.getPosition().y()));
     }
 
-    public void shoot(LevelOneSpace space) {
+    public void shoot(LevelSpace space) {
         Position p = space.getShip().getPosition();
-        Bullet newBullet = new Bullet(p.x() + 2, p.y() - 2);
-        space.getBullets().add(newBullet);
+        space.getBullets().add(new Bullet(p.x() + 2, p.y() - 2));
     }
 }

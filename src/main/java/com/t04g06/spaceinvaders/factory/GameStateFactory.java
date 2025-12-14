@@ -6,7 +6,7 @@ import com.t04g06.spaceinvaders.state.overlay.*;
 import com.t04g06.spaceinvaders.state.shell.*;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.model.*;
-import com.t04g06.spaceinvaders.view.ScreenViewWithModel;
+import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 
 public final class GameStateFactory {
 
@@ -19,8 +19,12 @@ public final class GameStateFactory {
             case MENU -> new MenuState(game, ScreenFactory.create(StateType.MENU, game));
             case SETTINGS -> new SettingsState(game, ScreenFactory.create(StateType.SETTINGS, game));
             case LEVELONE -> {
-                ScreenViewWithModel<LevelOneSpace> levelOneScreen = ScreenFactory.createLevelOneScreen(game);
+                ScreenViewLevel<LevelOneSpace> levelOneScreen = ScreenFactory.createLevelOneScreen(game);
                 yield new LevelOneState(game, levelOneScreen);
+            }
+            case LEVELTWO -> {
+                ScreenViewLevel<LevelTwoSpace> levelTwoScreen = ScreenFactory.createLevelTwoScreen(game);
+                yield new LevelTwoState(game, levelTwoScreen);
             }
             case PAUSE -> new PauseState(game, ScreenFactory.create(StateType.PAUSE, game));
             case GAMEWIN -> new GameWinState(game, ScreenFactory.create(StateType.GAMEWIN, game));

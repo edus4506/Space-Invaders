@@ -1,0 +1,122 @@
+package com.t04g06.spaceinvaders.state.level;
+
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
+
+import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.controller.BulletController;
+import com.t04g06.spaceinvaders.controller.EnemyLineController;
+import com.t04g06.spaceinvaders.controller.ShipController;
+import com.t04g06.spaceinvaders.factory.CommandFactory;
+import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.state.GameState;
+import com.t04g06.spaceinvaders.state.StateType;
+import com.t04g06.spaceinvaders.view.ScreenViewLevel;
+import com.t04g06.spaceinvaders.command.*;
+
+public class LevelTwoState implements GameState {
+
+    private final Game game;
+
+    private final LevelTwoSpace levelTwoSpace;
+    private final ScreenViewLevel<LevelTwoSpace> gameplayScreen;
+
+    private final ShipController shipController;
+    private final EnemyLineController enemyController;
+    private final BulletController bulletController;
+
+    private final InputHandler input;
+
+    private int wave = 0;
+    private boolean direction = true;
+    private int currentY = 10;
+    private boolean newLine = true;
+
+    public LevelTwoState(Game game, ScreenViewLevel<LevelTwoSpace> gameplayScreen) {
+        this.game = game;
+
+        this.levelTwoSpace = new LevelTwoSpace(game.getTerminalWidth(), game.getTerminalHeight());
+
+        this.gameplayScreen = gameplayScreen;
+
+        this.shipController = new ShipController();
+        this.enemyController = new EnemyLineController();
+        this.bulletController = new BulletController();
+
+        this.input = new InputHandler();
+        input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelTwoSpace));
+        input.bind(KeyType.ArrowRight, CommandFactory.moveRight(levelTwoSpace));
+        input.bind('a', CommandFactory.moveLeft(levelTwoSpace));
+        input.bind('d', CommandFactory.moveRight(levelTwoSpace));
+        input.bind('A', CommandFactory.moveLeft(levelTwoSpace));
+        input.bind('D', CommandFactory.moveRight(levelTwoSpace));
+        input.bind(' ', CommandFactory.shoot(levelTwoSpace));
+    }
+
+    @Override
+    public void update(TextGraphics graphics) {
+        long now = System.currentTimeMillis();
+        long elapsed = now - levelTwoSpace.getLastShotTime();
+        levelTwoSpace.setCooldownPercent(Math.min(1.0, (double) elapsed / levelTwoSpace.getShip().getShot_cooldown()));
+
+        updateEnemies(game);
+        bulletController.update(levelTwoSpace);
+
+        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), levelTwoSpace);
+    }
+
+    @Override
+    public void handleInput(KeyStroke key) {
+        if (key.getKeyType() == KeyType.Escape) {
+            game.changeState(StateType.PAUSE, false);
+            return;
+        }
+
+        Command command = input.handle(key);
+        if (command != null) {
+            command.execute();
+        }
+    }
+
+    private void updateEnemies(Game game) {
+        if (levelTwoSpace.getEnemies().isEmpty()) {
+            if (wave < levelTwoSpace.getEnemyLineCount()) {
+                if (wave!=0) direction = !direction;
+                levelTwoSpace.createEnemyLine(wave);
+                wave++;
+                newLine = false;
+            } else {
+                game.changeState(StateType.GAMEWIN, false);
+                return;
+            }
+        }
+
+        else if (wave < levelTwoSpace.getEnemyLineCount() && newLine) {
+            levelTwoSpace.createEnemyLine(wave);
+            wave++;
+            newLine = false;
+        }
+
+        enemyController.update(levelTwoSpace, direction);
+
+        if (!levelTwoSpace.getEnemies().isEmpty()) {
+            int y = levelTwoSpace.getEnemies().getFirst().getPosition().y();
+            if (y > currentY) {
+                direction = !direction;
+                currentY = y;
+                newLine = true;
+            }
+            else if(y < currentY){
+                currentY--;
+            }
+
+            for (Enemy e : levelTwoSpace.getEnemies()) {
+                if (e.getPosition().y() + 5 >= levelTwoSpace.getShip().getPosition().y()) {
+                    game.changeState(StateType.GAMEOVER, false);
+                    return;
+                }
+            }
+        }
+    }
+}

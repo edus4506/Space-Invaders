@@ -2,20 +2,20 @@ package com.t04g06.spaceinvaders.factory;
 
 import com.t04g06.spaceinvaders.command.*;
 import com.t04g06.spaceinvaders.controller.ShipController;
-import com.t04g06.spaceinvaders.model.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.LevelSpace;
 import com.t04g06.spaceinvaders.Game;
 
 public final class CommandFactory {
 
-    public static Command moveLeft(LevelOneSpace space) {
+    public static Command moveLeft(LevelSpace space) {
         return new MoveLeftCommand(new ShipController(), space);
     }
 
-    public static Command moveRight(LevelOneSpace space) {
+    public static Command moveRight(LevelSpace space) {
         return new MoveRightCommand(new ShipController(), space);
     }
 
-    public static Command shoot(LevelOneSpace space) {
+    public static Command shoot(LevelSpace space) {
         return new ShootCommand(new ShipController(), space);
     }
 

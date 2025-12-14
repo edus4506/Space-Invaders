@@ -1,0 +1,91 @@
+package com.t04g06.spaceinvaders.model;
+
+import java.util.ArrayList;
+import java.util.List;
+import com.t04g06.spaceinvaders.factory.EnemyFactory;
+
+public class LevelTwoSpace implements EnemyLevelSpace {
+
+    private final int width;
+    private final int height;
+
+    private final Ship ship;
+    private final List<Bullet> bullets = new ArrayList<>();
+    private final List<Enemy> enemies = new ArrayList<>();
+    private Position collision = new Position(0,0);
+
+    private long lastShotTime = 0;
+    private double cooldownPercent = 1.0;
+
+    private final int enemyLineCount = 3;
+    private final int enemyCount = 7;
+
+    public LevelTwoSpace(int terminalWidth, int terminalHeight){
+        this.width = terminalWidth;
+        this.height = terminalHeight;
+
+        this.ship = new Ship(width / 2, height - 7, 1);
+    }
+
+    public void createEnemyLine(int linesAdded){
+        if(linesAdded%2==0){
+            int startX = width - 10 - ((enemyCount - 1) * 12);
+            for (int i = 0; i < enemyCount; i++) {
+                enemies.add(EnemyFactory.createBasicEnemy(startX + i * 12, 10));
+            }
+        }
+        else{
+            for (int i = 0; i < enemyCount; i++) {
+                enemies.add(EnemyFactory.createBasicEnemy(5 + i * 12, 10));
+            }
+        }
+    }
+
+    public Ship getShip(){
+        return ship;
+    }
+
+    public List<Enemy> getEnemies(){
+        return enemies;
+    }
+
+    public int getMinX(){
+        return 0;
+    }
+
+    public int getMaxX(){
+        return width - 5;
+    }
+
+    public List<Bullet> getBullets() {
+        return bullets;
+    }
+
+    public int getEnemyLineCount() {
+        return enemyLineCount;
+    }
+
+    public Position getCollisions() {
+        return collision;
+    }
+
+    public void setCollision(Position collision) {
+        this.collision = collision;
+    }
+
+    public long getLastShotTime() {
+        return lastShotTime;
+    }
+
+    public void setLastShotTime(long lastShotTime) {
+        this.lastShotTime = lastShotTime;
+    }
+
+    public double getCooldownPercent() {
+        return cooldownPercent;
+    }
+
+    public void setCooldownPercent(double cooldownPercent) {
+        this.cooldownPercent = cooldownPercent;
+    }
+}

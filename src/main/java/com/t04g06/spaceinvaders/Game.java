@@ -28,6 +28,10 @@ public class Game {
 
         states.put(StateType.MENU, GameStateFactory.create(StateType.MENU, this));
         states.put(StateType.SETTINGS, GameStateFactory.create(StateType.SETTINGS, this));
+
+        states.put(StateType.LEVELONE, GameStateFactory.create(StateType.LEVELONE, this));
+        states.put(StateType.LEVELTWO, GameStateFactory.create(StateType.LEVELTWO, this));
+
         states.put(StateType.PAUSE, GameStateFactory.create(StateType.PAUSE, this));
         states.put(StateType.GAMEWIN, GameStateFactory.create(StateType.GAMEWIN, this));
         states.put(StateType.GAMEOVER, GameStateFactory.create(StateType.GAMEOVER, this));
