@@ -3,6 +3,9 @@ package com.t04g06.spaceinvaders.model;
 import java.util.ArrayList;
 import java.util.List;
 import com.t04g06.spaceinvaders.factory.EnemyFactory;
+import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
+
+import static com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType.BASIC;
 
 public class LevelTwoSpace implements EnemyLevelSpace {
 
@@ -19,6 +22,12 @@ public class LevelTwoSpace implements EnemyLevelSpace {
 
     private final int enemyLineCount = 3;
     private final int enemyCount = 7;
+    private final EnemyType[] lineTypes = {
+            EnemyType.TANK,
+            EnemyType.BASIC,
+            EnemyType.BASIC
+    };
+
 
     private boolean shipHit = false;
 
@@ -29,17 +38,17 @@ public class LevelTwoSpace implements EnemyLevelSpace {
     }
 
     public void createEnemyLine(int linesAdded){
-        if(linesAdded%2==0){
-            int startX = width - 10 - ((enemyCount - 1) * 12);
-            for (int i = 0; i < enemyCount; i++) {
-                enemies.add(EnemyFactory.createBasicEnemy(startX + i * 12, 10));
-            }
-        } else {
-            for (int i = 0; i < enemyCount; i++) {
-                enemies.add(EnemyFactory.createBasicEnemy(5 + i * 12, 10));
-            }
+        int startX = (linesAdded % 2 == 0)
+                ? width - 10 - ((enemyCount - 1) * 12)
+                : 5;
+
+        EnemyType type = lineTypes[linesAdded];
+
+        for (int i = 0; i < enemyCount; i++) {
+            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10));
         }
     }
+
 
     public Ship getShip(){
         return ship;
