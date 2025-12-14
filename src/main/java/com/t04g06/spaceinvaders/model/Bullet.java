@@ -6,9 +6,17 @@ public class Bullet {
     private boolean active;
     private final int bullet_speed = 2;
 
+    private final boolean fromEnemy;
+
     public Bullet(int x, int y) {
         this.position = new Position(x, y);
         this.active = true;
+        this.fromEnemy = false;
+    }
+    public Bullet(int x, int y, boolean fromEnemy) {
+        this.position = new Position(x, y);
+        this.active = true;
+        this.fromEnemy = fromEnemy;
     }
 
     public Position getPosition() {
@@ -29,5 +37,9 @@ public class Bullet {
 
     public void setActive() {
         active = false;
+    }
+
+    public boolean isFromEnemy() {
+        return fromEnemy;
     }
 }

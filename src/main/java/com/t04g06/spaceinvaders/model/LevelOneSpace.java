@@ -3,6 +3,9 @@ package com.t04g06.spaceinvaders.model;
 import java.util.ArrayList;
 import java.util.List;
 import com.t04g06.spaceinvaders.factory.EnemyFactory;
+import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
+
+import static com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType.BASIC;
 
 public class LevelOneSpace implements EnemyLevelSpace {
 
@@ -17,8 +20,15 @@ public class LevelOneSpace implements EnemyLevelSpace {
     private long lastShotTime = 0;
     private double cooldownPercent = 1.0;
 
-    private final int enemyLineCount = 1;
-    private final int enemyCount = 1;
+    private final EnemyType[] lineTypes = {
+            EnemyType.BASIC,
+            EnemyType.BASIC,
+            EnemyType.BASIC
+    };
+    private final int enemyCount = 7;
+    private final int enemyLineCount = lineTypes.length;
+
+    private boolean shipHit = false;
 
     public LevelOneSpace(int terminalWidth, int terminalHeight){
         this.width = terminalWidth;
@@ -28,18 +38,17 @@ public class LevelOneSpace implements EnemyLevelSpace {
     }
 
     public void createEnemyLine(int linesAdded){
-        if(linesAdded%2==0){
-            int startX = width - 10 - ((enemyCount - 1) * 12);
-            for (int i = 0; i < enemyCount; i++) {
-                enemies.add(EnemyFactory.createBasicEnemy(startX + i * 12, 10));
-            }
-        }
-        else{
-            for (int i = 0; i < enemyCount; i++) {
-                enemies.add(EnemyFactory.createBasicEnemy(5 + i * 12, 10));
-            }
+        int startX = (linesAdded % 2 == 0)
+                ? width - 10 - ((enemyCount - 1) * 12)
+                : 5;
+
+        EnemyType type = lineTypes[linesAdded];
+
+        for (int i = 0; i < enemyCount; i++) {
+            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10));
         }
     }
+
 
     public Ship getShip(){
         return ship;
@@ -56,6 +65,10 @@ public class LevelOneSpace implements EnemyLevelSpace {
     public int getMaxX(){
         return width - 5;
     }
+
+    public int getMinY() {return 0;}
+
+    public int getMaxY() {return height - 1;}
 
     public List<Bullet> getBullets() {
         return bullets;
@@ -87,5 +100,11 @@ public class LevelOneSpace implements EnemyLevelSpace {
 
     public void setCooldownPercent(double cooldownPercent) {
         this.cooldownPercent = cooldownPercent;
+    }
+
+    public boolean isShipHit(){return shipHit;}
+
+    public void setShipHit(boolean shipHit) {
+        this.shipHit = shipHit;
     }
 }

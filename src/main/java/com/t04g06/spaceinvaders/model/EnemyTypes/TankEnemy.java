@@ -3,8 +3,8 @@ package com.t04g06.spaceinvaders.model.EnemyTypes;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.Enemy;
 
-public class TallEnemy extends Enemy {
-    public TallEnemy(int x, int y) {
+public class TankEnemy extends Enemy {
+    public TankEnemy(int x, int y) {
         super(x, y);
     }
 

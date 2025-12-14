@@ -1,42 +1,23 @@
 package com.t04g06.spaceinvaders.controller;
 
-import com.t04g06.spaceinvaders.model.*;
-
-import java.util.List;
+import com.t04g06.spaceinvaders.controller.strategy.movement.EnemyMovementStrategy;
+import com.t04g06.spaceinvaders.model.Enemy;
+import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 
 public class EnemyLineController {
 
     private final EnemyController enemyController = new EnemyController();
+    private EnemyMovementStrategy movementStrategy;
+
+    public EnemyLineController(EnemyMovementStrategy movementStrategy) {
+        this.movementStrategy = movementStrategy;
+    }
 
     public void update(EnemyLevelSpace space, boolean movingLeft) {
-
-        List<Enemy> enemies = space.getEnemies();
-
-        long now = System.currentTimeMillis();
-        if (now - enemies.getFirst().getLastMove() < enemies.getFirst().getMoveDelay()) return;
-        enemies.getFirst().setLastMove(now);
-
-        int minX = Integer.MAX_VALUE;
-        int maxX = Integer.MIN_VALUE;
-
-        for (Enemy e : enemies) {
-            int x = e.getPosition().x();
-            minX = Math.min(minX, x);
-            maxX = Math.max(maxX, x);
-        }
-
-        if (movingLeft) {
-            if (minX > space.getMinX() + 5) {
-                for (Enemy e : enemies) enemyController.moveLeft(e);
-            } else {
-                for (Enemy e : enemies) enemyController.moveDown(e);
-            }
-        } else {
-            if (maxX < space.getMaxX() - 5) {
-                for (Enemy e : enemies) enemyController.moveRight(e);
-            } else {
-                for (Enemy e : enemies) enemyController.moveDown(e);
-            }
+        long now =  System.currentTimeMillis();
+        movementStrategy.move(space, enemyController);
+        for(Enemy e : space.getEnemies()){
+            e.getShootingStrategy().tryShoot(e, space, now);
         }
     }
 }
