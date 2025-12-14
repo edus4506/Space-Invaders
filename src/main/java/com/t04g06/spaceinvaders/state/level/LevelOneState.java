@@ -69,7 +69,7 @@ public class LevelOneState implements GameState {
     @Override
     public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Escape) {
-            game.changeState(StateType.PAUSE);
+            game.changeState(StateType.PAUSE, false);
             return;
         }
 
@@ -87,7 +87,7 @@ public class LevelOneState implements GameState {
                 wave++;
                 newLine = false;
             } else {
-                game.changeState(StateType.GAMEWIN);
+                game.changeState(StateType.GAMEWIN, false);
                 return;
             }
         }
@@ -113,7 +113,7 @@ public class LevelOneState implements GameState {
 
             for (Enemy e : levelOneSpace.getEnemies()) {
                 if (e.getPosition().y() + 5 >= levelOneSpace.getShip().getPosition().y()) {
-                    game.changeState(StateType.GAMEOVER);
+                    game.changeState(StateType.GAMEOVER, false);
                     return;
                 }
             }

@@ -21,7 +21,6 @@ public class PauseState implements GameState {
 
     @Override
     public void update(TextGraphics graphics) {
-
         pauseScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight());
     }
 
@@ -31,16 +30,15 @@ public class PauseState implements GameState {
             char c = key.getCharacter();
 
             if (c == ' ') {
-                game.changeState(StateType.LEVELONE);
+                game.changeState(StateType.LEVELONE, false);
             }
             
             else if (c == 'r' || c == 'R') {
-                game.createNewGame();
-                game.changeState(StateType.LEVELONE);
+                game.changeState(StateType.LEVELONE, true);
             }
             
             else if (c == 'm' || c == 'M') {
-                game.changeState(StateType.MENU);
+                game.changeState(StateType.MENU, true);
             }
             
             else if (c == 'q' || c == 'Q') {

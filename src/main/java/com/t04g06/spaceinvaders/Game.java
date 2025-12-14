@@ -5,6 +5,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
 
 import com.t04g06.spaceinvaders.state.*;
+import com.t04g06.spaceinvaders.state.level.LevelOneState;
 import com.t04g06.spaceinvaders.utils.TerminalCreator;
 import com.t04g06.spaceinvaders.factory.GameStateFactory;
 
@@ -13,8 +14,8 @@ import java.util.Map;
 
 public class Game {
 
-    int terminalWidth = 128;
-    int terminalHeight = 96;
+    final int terminalWidth = 128;
+    final int terminalHeight = 96;
 
     private final Screen screen;
     public final Map<StateType, GameState> states;
@@ -37,19 +38,6 @@ public class Game {
             TerminalCreator creator = new TerminalCreator(terminalWidth, terminalHeight);
             screen = creator.getScreen();
 
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-
-        run();
-    }
-
-    public void createNewGame() {
-        states.put(StateType.LEVELONE, GameStateFactory.create(StateType.LEVELONE, this));
-    }
-
-    public void run() {
-        try {
             while (true) {
                 TextGraphics graphics = screen.newTextGraphics();
                 currentState.update(graphics);
@@ -61,11 +49,15 @@ public class Game {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
-    public void changeState(StateType newState) {
+    public void changeState(StateType newState, boolean restart) {
+        if (!(currentState instanceof LevelOneState)) screen.clear();
+
+        if (restart) states.put(StateType.LEVELONE, GameStateFactory.create(StateType.LEVELONE, this));
+
         currentState = states.get(newState);
     }
 

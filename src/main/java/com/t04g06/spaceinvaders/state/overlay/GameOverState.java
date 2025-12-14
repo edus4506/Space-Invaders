@@ -29,12 +29,11 @@ public class GameOverState implements GameState {
             char c = key.getCharacter();
 
             if (c == 'r' || c == 'R') {
-                game.createNewGame();
-                game.changeState(StateType.LEVELONE);
+                game.changeState(StateType.LEVELONE, true);
             }
 
             else if (c == 'm' || c == 'M') {
-                game.changeState(StateType.MENU);
+                game.changeState(StateType.MENU, true);
             }
 
             else if (c == 'q' || c == 'Q') {

@@ -26,12 +26,11 @@ public class MenuState implements GameState {
     @Override
     public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Enter) {
-            game.createNewGame();
-            game.changeState(StateType.LEVELONE);
+            game.changeState(StateType.LEVELONE, true);
         }
 
         else if (key.getKeyType() == KeyType.Escape) {
-            game.changeState(StateType.SETTINGS);
+            game.changeState(StateType.SETTINGS, false);
         }
 
         else if (key.getKeyType() == KeyType.Character) {

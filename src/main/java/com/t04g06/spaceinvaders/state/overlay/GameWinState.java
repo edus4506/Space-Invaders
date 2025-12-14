@@ -27,7 +27,7 @@ public class GameWinState implements GameState {
     public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
-            if (c == 'm' || c == 'M') game.changeState(StateType.MENU);
+            if (c == 'm' || c == 'M') game.changeState(StateType.MENU, true);
         }
     }
 }

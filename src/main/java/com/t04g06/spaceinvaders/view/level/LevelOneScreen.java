@@ -7,14 +7,11 @@ import com.t04g06.spaceinvaders.utils.ImageCreator;
 import com.t04g06.spaceinvaders.model.EnemyTypes.*;
 import com.t04g06.spaceinvaders.view.ScreenViewWithModel;
 
-import java.util.Base64;
 import java.util.List;
 
 public class LevelOneScreen implements ScreenViewWithModel<LevelOneSpace> {
 
     public void draw(TextGraphics graphics, int width, int height, LevelOneSpace levelOneSpace) {
-        graphics.setBackgroundColor(TextColor.ANSI.BLACK);
-        graphics.fill(' ');
 
         new ImageCreator("/default_pack/gameplay_background.png", "centro", graphics, width, height);
 
