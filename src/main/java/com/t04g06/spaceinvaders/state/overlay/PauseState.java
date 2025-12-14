@@ -23,7 +23,6 @@ public class PauseState implements GameState {
         this.pauseScreen = pauseScreen;
         this.input = new InputHandler();
 
-        input.bind(KeyType.Escape, CommandFactory.pausegame(game));
         input.bind('q', CommandFactory.quitgame());
         input.bind('Q', CommandFactory.quitgame());
         input.bind('m', CommandFactory.menu(game));

@@ -23,6 +23,7 @@ public class GameWinState implements GameState {
         this.input = new InputHandler();
         input.bind('m', CommandFactory.menu(game));
         input.bind('M', CommandFactory.menu(game));
+        input.bind(KeyType.Enter, CommandFactory.leveltwo(game));
     }
 
     @Override

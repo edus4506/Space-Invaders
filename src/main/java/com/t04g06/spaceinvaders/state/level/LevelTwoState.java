@@ -52,6 +52,7 @@ public class LevelTwoState implements GameState {
         input.bind('A', CommandFactory.moveLeft(levelTwoSpace));
         input.bind('D', CommandFactory.moveRight(levelTwoSpace));
         input.bind(' ', CommandFactory.shoot(levelTwoSpace));
+        input.bind(KeyType.Escape, CommandFactory.pausegame(game));
     }
 
     @Override
@@ -68,10 +69,6 @@ public class LevelTwoState implements GameState {
 
     @Override
     public void handleInput(KeyStroke key) {
-        if (key.getKeyType() == KeyType.Escape) {
-            game.changeState(StateType.PAUSE, false);
-            return;
-        }
 
         Command command = input.handle(key);
         if (command != null) {
@@ -87,7 +84,7 @@ public class LevelTwoState implements GameState {
                 wave++;
                 newLine = false;
             } else {
-                game.changeState(StateType.GAMEWIN, false);
+                CommandFactory.gamewin(game).execute();
                 return;
             }
         }
@@ -113,7 +110,7 @@ public class LevelTwoState implements GameState {
 
             for (Enemy e : levelTwoSpace.getEnemies()) {
                 if (e.getPosition().y() + 5 >= levelTwoSpace.getShip().getPosition().y()) {
-                    game.changeState(StateType.GAMEOVER, false);
+                    CommandFactory.gameover(game).execute();
                     return;
                 }
             }

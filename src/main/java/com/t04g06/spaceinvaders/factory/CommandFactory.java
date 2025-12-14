@@ -42,4 +42,16 @@ public final class CommandFactory {
     public static Command settigs(Game game) {
         return new SettingsCommand(game);
     }
+
+    public static Command gameover(Game game) {
+        return new GameOverCommand(game);
+    }
+
+    public static Command gamewin(Game game) {
+        return new GameWinCommand(game);
+    }
+
+    public static Command leveltwo(Game game) {
+        return new LevelTwoCommand(game);
+    }
 }

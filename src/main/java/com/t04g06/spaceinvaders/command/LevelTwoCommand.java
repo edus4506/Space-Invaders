@@ -1,0 +1,18 @@
+package com.t04g06.spaceinvaders.command;
+
+import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.state.StateType;
+
+public class LevelTwoCommand implements Command {
+
+    private final Game game;
+
+    public LevelTwoCommand(Game game) {
+        this.game = game;
+    }
+
+    @Override
+    public void execute() {
+        game.changeState(StateType.LEVELTWO, true);
+    }
+}
