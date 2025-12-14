@@ -4,6 +4,9 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.command.Command;
+import com.t04g06.spaceinvaders.command.InputHandler;
+import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.state.StateType;
@@ -12,10 +15,16 @@ public class MenuState implements GameState {
 
     private final Game game;
     private final ScreenView menuScreen;
+    private final InputHandler input;
 
     public MenuState(Game game, ScreenView menuScreen){
         this.game = game;
         this.menuScreen = menuScreen;
+        this.input = new InputHandler();
+        input.bind(KeyType.Enter, CommandFactory.restartgame(game));
+        input.bind('q', CommandFactory.quitgame());
+        input.bind('Q', CommandFactory.quitgame());
+        input.bind(KeyType.Escape, CommandFactory.settigs(game));
     }
 
     @Override
@@ -25,17 +34,9 @@ public class MenuState implements GameState {
 
     @Override
     public void handleInput(KeyStroke key) {
-        if (key.getKeyType() == KeyType.Enter) {
-            game.changeState(StateType.LEVELONE, true);
-        }
-
-        else if (key.getKeyType() == KeyType.Escape) {
-            game.changeState(StateType.SETTINGS, false);
-        }
-
-        else if (key.getKeyType() == KeyType.Character) {
-            char c = key.getCharacter();
-            if (c == 'q' || c == 'Q') System.exit(0);
+        Command command = input.handle(key);
+        if (command != null) {
+            command.execute();
         }
     }
 }
