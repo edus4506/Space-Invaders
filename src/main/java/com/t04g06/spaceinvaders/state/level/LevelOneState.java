@@ -11,6 +11,7 @@ import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.level.LevelOneScreen;
+import com.t04g06.spaceinvaders.state.StateType;
 
 public class LevelOneState implements GameState {
 
@@ -55,7 +56,7 @@ public class LevelOneState implements GameState {
     @Override
     public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Escape) {
-            game.changeState(Game.StateType.PAUSE);
+            game.changeState(StateType.PAUSE);
             return;
         }
 
@@ -98,7 +99,7 @@ public class LevelOneState implements GameState {
                 wave++;
                 newLine = false;
             } else {
-                game.changeState(Game.StateType.GAMEWIN);
+                game.changeState(StateType.GAMEWIN);
                 return;
             }
         }
@@ -124,7 +125,7 @@ public class LevelOneState implements GameState {
 
             for (Enemy e : levelOneSpace.getEnemies()) {
                 if (e.getPosition().y() + 5 >= levelOneSpace.getShip().getPosition().y()) {
-                    game.changeState(Game.StateType.GAMEOVER);
+                    game.changeState(StateType.GAMEOVER);
                     return;
                 }
             }

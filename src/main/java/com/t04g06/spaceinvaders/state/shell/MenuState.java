@@ -6,6 +6,7 @@ import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.shell.MenuScreen;
+import com.t04g06.spaceinvaders.state.StateType;
 
 public class MenuState implements GameState {
 
@@ -26,11 +27,11 @@ public class MenuState implements GameState {
     public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Enter) {
             game.createNewGame();
-            game.changeState(Game.StateType.LEVELONE);
+            game.changeState(StateType.LEVELONE);
         }
 
         else if (key.getKeyType() == KeyType.Escape) {
-            game.changeState(Game.StateType.SETTINGS);
+            game.changeState(StateType.SETTINGS);
         }
 
         else if (key.getKeyType() == KeyType.Character) {

@@ -6,6 +6,7 @@ import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.overlay.GameOverScreen;
+import com.t04g06.spaceinvaders.state.StateType;
 
 public class GameOverState implements GameState {
 
@@ -29,11 +30,11 @@ public class GameOverState implements GameState {
 
             if (c == 'r' || c == 'R') {
                 game.createNewGame();
-                game.changeState(Game.StateType.LEVELONE);
+                game.changeState(StateType.LEVELONE);
             }
 
             else if (c == 'm' || c == 'M') {
-                game.changeState(Game.StateType.MENU);
+                game.changeState(StateType.MENU);
             }
 
             else if (c == 'q' || c == 'Q') {

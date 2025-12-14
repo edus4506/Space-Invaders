@@ -1,6 +1,8 @@
 package com.t04g06.spaceinvaders.model;
 
-public class Enemy {
+import com.googlecode.lanterna.graphics.TextGraphics;
+
+public abstract class Enemy {
 
     private Position position;
     private long lastMove = 0;
@@ -29,4 +31,6 @@ public class Enemy {
     public void setLastMove(long lastMove) {
         this.lastMove = lastMove;
     }
+
+    public abstract void draw(TextGraphics graphics);
 }

@@ -6,6 +6,7 @@ import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.shell.SettingsScreen;
+import com.t04g06.spaceinvaders.state.StateType;
 
 public class SettingsState implements GameState {
 
@@ -26,7 +27,7 @@ public class SettingsState implements GameState {
     public void handleInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
-            if (c == 'm' || c == 'M') game.changeState(Game.StateType.MENU);
+            if (c == 'm' || c == 'M') game.changeState(StateType.MENU);
         }
     }
 }

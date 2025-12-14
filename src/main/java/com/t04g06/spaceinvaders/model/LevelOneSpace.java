@@ -2,6 +2,7 @@ package com.t04g06.spaceinvaders.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.t04g06.spaceinvaders.factory.EnemyFactory;
 
 public class LevelOneSpace {
 
@@ -28,14 +29,14 @@ public class LevelOneSpace {
 
     public void createEnemyLine(int linesAdded){
         if(linesAdded%2==0){
+            int startX = width - 10 - ((enemyCount - 1) * 12);
             for (int i = 0; i < enemyCount; i++) {
-                int startX = width - 10 - ((enemyCount - 1) * 12);
-                enemies.add(new Enemy(startX + i * 12, 10));
+                enemies.add(EnemyFactory.createBasicEnemy(startX + i * 12, 10));
             }
         }
         else{
             for (int i = 0; i < enemyCount; i++) {
-                enemies.add(new Enemy(5 + i * 12, 10));
+                enemies.add(EnemyFactory.createBasicEnemy(5 + i * 12, 10));
             }
         }
     }
