@@ -7,10 +7,9 @@ import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 import java.util.List;
 
 public class ClassicLineMovement implements EnemyMovementStrategy {
-    private boolean movingLeft = true;
 
     @Override
-    public void move(EnemyLevelSpace space, EnemyController enemyController) {
+    public void move(EnemyLevelSpace space, EnemyController enemyController, boolean movingLeft) {
         List<Enemy> enemies = space.getEnemies();
         if (enemies.isEmpty()) return;
 

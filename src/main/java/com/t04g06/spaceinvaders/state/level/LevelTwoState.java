@@ -31,7 +31,7 @@ public class LevelTwoState implements GameState, LevelState {
     private final InputHandler input;
 
     private int wave = 0;
-    private boolean direction = true;
+    private boolean movingLeft = true;
     private int currentY = 10;
     private boolean newLine = true;
 
@@ -68,7 +68,7 @@ public class LevelTwoState implements GameState, LevelState {
         levelTwoSpace.getBullets().clear();
         levelTwoSpace.getEnemies().clear();
         wave = 0;
-        direction = true;
+        movingLeft = true;
         currentY = 10;
         newLine = true;
         levelTwoSpace.setLastShotTime(0);
@@ -99,7 +99,7 @@ public class LevelTwoState implements GameState, LevelState {
     private void updateEnemies(Game game) {
         if (levelTwoSpace.getEnemies().isEmpty()) {
             if (wave < levelTwoSpace.getEnemyLineCount()) {
-                if (wave!=0) direction = !direction;
+                if (wave!=0) movingLeft = !movingLeft;
                 levelTwoSpace.createEnemyLine(wave);
                 wave++;
                 newLine = false;
@@ -116,12 +116,12 @@ public class LevelTwoState implements GameState, LevelState {
             newLine = false;
         }
 
-        enemyController.update(levelTwoSpace, direction);
+        enemyController.update(levelTwoSpace, movingLeft);
 
         if (!levelTwoSpace.getEnemies().isEmpty()) {
             int y = levelTwoSpace.getEnemies().getFirst().getPosition().y();
             if (y > currentY) {
-                direction = !direction;
+                movingLeft = !movingLeft;
                 currentY = y;
                 newLine = true;
             }

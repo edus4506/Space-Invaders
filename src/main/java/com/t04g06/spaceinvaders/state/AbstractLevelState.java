@@ -18,7 +18,6 @@ public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements G
     protected final Game game;
     protected final T levelSpace;
     protected final ShipController shipController = new ShipController();
-    protected final EnemyLineController enemyController = new EnemyLineController();
     protected final BulletController bulletController = new BulletController();
     protected final InputHandler input = new InputHandler();
 

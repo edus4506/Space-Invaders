@@ -7,7 +7,6 @@ import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.controller.EnemyLineController;
-import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.controller.strategy.movement.ClassicLineMovement;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
@@ -24,14 +23,13 @@ public class LevelOneState implements GameState, LevelState {
     private final LevelOneSpace levelOneSpace;
     private final ScreenViewLevel<LevelOneSpace> gameplayScreen;
 
-    private final ShipController shipController;
     private final EnemyLineController enemyController;
     private final BulletController bulletController;
 
     private final InputHandler input;
 
     private int wave = 0;
-    private boolean direction = true;
+    private boolean movingLeft = true;
     private int currentY = 10;
     private boolean newLine = true;
 
@@ -42,7 +40,6 @@ public class LevelOneState implements GameState, LevelState {
 
         this.gameplayScreen = gameplayScreen;
 
-        this.shipController = new ShipController();
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
         this.bulletController = new BulletController();
 
@@ -64,7 +61,7 @@ public class LevelOneState implements GameState, LevelState {
         levelOneSpace.getBullets().clear();
         levelOneSpace.getEnemies().clear();
         wave = 0;
-        direction = true;
+        movingLeft = true;
         currentY = 10;
         newLine = true;
         levelOneSpace.setLastShotTime(0);
@@ -104,7 +101,7 @@ public class LevelOneState implements GameState, LevelState {
     private void updateEnemies(Game game) {
         if (levelOneSpace.getEnemies().isEmpty()) {
             if (wave < levelOneSpace.getEnemyLineCount()) {
-                if (wave!=0) direction = !direction;
+                if (wave!=0) movingLeft = !movingLeft;
                 levelOneSpace.createEnemyLine(wave);
                 wave++;
                 newLine = false;
@@ -120,12 +117,12 @@ public class LevelOneState implements GameState, LevelState {
             newLine = false;
         }
 
-        enemyController.update(levelOneSpace, direction);
+        enemyController.update(levelOneSpace, movingLeft);
 
         if (!levelOneSpace.getEnemies().isEmpty()) {
             int y = levelOneSpace.getEnemies().getFirst().getPosition().y();
             if (y > currentY) {
-                direction = !direction;
+                movingLeft = !movingLeft;
                 currentY = y;
                 newLine = true;
             }

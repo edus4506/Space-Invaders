@@ -20,14 +20,14 @@ public class LevelTwoSpace implements EnemyLevelSpace {
     private long lastShotTime = 0;
     private double cooldownPercent = 1.0;
 
-    private final int enemyLineCount = 3;
-    private final int enemyCount = 7;
     private final EnemyType[] lineTypes = {
             EnemyType.TANK,
             EnemyType.BASIC,
             EnemyType.BASIC
     };
 
+    private final int enemyLineCount = lineTypes.length;
+    private final int enemyCount = 7;
 
     private boolean shipHit = false;
 

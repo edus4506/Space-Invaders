@@ -15,7 +15,7 @@ public class EnemyLineController {
 
     public void update(EnemyLevelSpace space, boolean movingLeft) {
         long now =  System.currentTimeMillis();
-        movementStrategy.move(space, enemyController);
+        movementStrategy.move(space, enemyController, movingLeft);
         for(Enemy e : space.getEnemies()){
             e.getShootingStrategy().tryShoot(e, space, now);
         }
