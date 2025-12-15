@@ -10,6 +10,7 @@ import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.strategy.movement.ClassicLineMovement;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.state.LevelState;
 import com.t04g06.spaceinvaders.state.StateType;
@@ -25,6 +26,7 @@ public class LevelOneState implements GameState, LevelState {
 
     private final EnemyLineController enemyController;
     private final BulletController bulletController;
+    private final PowerUpManager powerUpManager;
 
     private final InputHandler input;
 
@@ -33,13 +35,13 @@ public class LevelOneState implements GameState, LevelState {
     private int currentY = 10;
     private boolean newLine = true;
 
-    public LevelOneState(Game game, ScreenViewLevel<LevelOneSpace> gameplayScreen) {
+    public LevelOneState(Game game, ScreenViewLevel<LevelOneSpace> gameplayScreen, PowerUpManager powerUpManager) {
         this.game = game;
 
         this.levelOneSpace = new LevelOneSpace(game.getTerminalWidth(), game.getTerminalHeight());
 
         this.gameplayScreen = gameplayScreen;
-
+        this.powerUpManager = powerUpManager;
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
         this.bulletController = new BulletController();
 
@@ -77,7 +79,7 @@ public class LevelOneState implements GameState, LevelState {
     public void update(TextGraphics graphics) {
         long now = System.currentTimeMillis();
         long elapsed = now - levelOneSpace.getLastShotTime();
-        levelOneSpace.setCooldownPercent(Math.min(1.0, (double) elapsed / levelOneSpace.getShip().getShot_cooldown()));
+        levelOneSpace.setCooldownPercent(Math.min(1.0, (double) elapsed / levelOneSpace.getShip().getShotCooldown()));
 
         updateEnemies(game);
         bulletController.update(levelOneSpace);

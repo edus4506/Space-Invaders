@@ -17,7 +17,7 @@ public class ShootCommand implements Command {
     @Override
     public void execute() {
         long now = System.currentTimeMillis();
-        if (now - space.getLastShotTime() >= space.getShip().getShot_cooldown()) {
+        if (now - space.getLastShotTime() >= space.getShip().getShotCooldown()) {
             controller.shoot(space);
             space.setLastShotTime(now);
         }

@@ -15,7 +15,14 @@ public class ShipController {
     }
 
     public void shoot(LevelSpace space) {
-        Position p = space.getShip().getPosition();
-        space.getBullets().add(new Bullet(p.x() + 2, p.y() - 2));
+        long now = System.currentTimeMillis();
+        Ship ship = space.getShip();
+
+        if (now - space.getLastShotTime() >= ship.getShotCooldown()) {
+            Position p = ship.getPosition();
+            space.getBullets().add(new Bullet(p.x() + 2, p.y() - 2));
+            space.setLastShotTime(now);
+        }
     }
+
 }

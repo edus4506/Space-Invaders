@@ -10,7 +10,10 @@ import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.controller.strategy.movement.ClassicLineMovement;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
+import com.t04g06.spaceinvaders.factory.PowerUpFactory;
 import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.powerups.PowerUp;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.state.LevelState;
 import com.t04g06.spaceinvaders.state.StateType;
@@ -24,25 +27,28 @@ public class LevelTwoState implements GameState, LevelState {
     private final LevelTwoSpace levelTwoSpace;
     private final ScreenViewLevel<LevelTwoSpace> gameplayScreen;
 
-    private final ShipController shipController;
     private final EnemyLineController enemyController;
     private final BulletController bulletController;
 
     private final InputHandler input;
+    private final PowerUpManager powerUpManager;
 
     private int wave = 0;
     private boolean movingLeft = true;
     private int currentY = 10;
     private boolean newLine = true;
 
-    public LevelTwoState(Game game, ScreenViewLevel<LevelTwoSpace> gameplayScreen) {
+    public LevelTwoState(Game game, ScreenViewLevel<LevelTwoSpace> gameplayScreen, PowerUpManager powerUpManager) {
         this.game = game;
 
         this.levelTwoSpace = new LevelTwoSpace(game.getTerminalWidth(), game.getTerminalHeight());
 
         this.gameplayScreen = gameplayScreen;
+        this.powerUpManager = powerUpManager;
 
-        this.shipController = new ShipController();
+        this.powerUpManager.unlockPowerUp(PowerUpFactory.createRapidFire());
+        this.powerUpManager.applyAll(levelTwoSpace.getShip());
+
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
         this.bulletController = new BulletController();
 
@@ -65,6 +71,7 @@ public class LevelTwoState implements GameState, LevelState {
     @Override
     public void restartLevel() {
         levelTwoSpace.getShip().reset();
+        powerUpManager.applyAll(levelTwoSpace.getShip());
         levelTwoSpace.getBullets().clear();
         levelTwoSpace.getEnemies().clear();
         wave = 0;
@@ -79,7 +86,7 @@ public class LevelTwoState implements GameState, LevelState {
     public void update(TextGraphics graphics) {
         long now = System.currentTimeMillis();
         long elapsed = now - levelTwoSpace.getLastShotTime();
-        levelTwoSpace.setCooldownPercent(Math.min(1.0, (double) elapsed / levelTwoSpace.getShip().getShot_cooldown()));
+        levelTwoSpace.setCooldownPercent(Math.min(1.0, (double) elapsed / levelTwoSpace.getShip().getShotCooldown()));
 
         updateEnemies(game);
         bulletController.update(levelTwoSpace);
