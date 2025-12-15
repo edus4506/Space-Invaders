@@ -48,6 +48,7 @@ public class LevelTwoState implements GameState, LevelState {
         this.powerUpManager = powerUpManager;
 
         this.powerUpManager.unlockPowerUp(PowerUpFactory.createRapidFire());
+        this.powerUpManager.unlockPowerUp(PowerUpFactory.createExtraHealth());
         this.powerUpManager.applyAll(levelTwoSpace.getShip());
 
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
@@ -91,6 +92,11 @@ public class LevelTwoState implements GameState, LevelState {
 
         updateEnemies(game);
         bulletController.update(levelTwoSpace);
+
+        if (levelTwoSpace.getShip().isDead()) {
+            CommandFactory.gameover(game).execute();
+            return;
+        }
 
         gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), levelTwoSpace);
     }

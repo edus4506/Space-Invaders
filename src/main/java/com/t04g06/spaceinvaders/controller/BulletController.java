@@ -19,7 +19,7 @@ public class BulletController {
 
             if (b.isFromEnemy()) {
                 if (hitShip(b, space.getShip())) {
-                    space.setShipHit(true);
+                    space.getShip().takeDamage(1);
                     space.getBullets().remove(i);
                     i--;
                 }

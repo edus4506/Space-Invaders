@@ -84,8 +84,8 @@ public class LevelOneState implements GameState, LevelState {
 
         updateEnemies(game);
         bulletController.update(levelOneSpace);
-        if (levelOneSpace.isShipHit()) {
-            game.changeState(StateType.GAMEOVER, false);
+        if (levelOneSpace.getShip().isDead()) {
+            CommandFactory.gameover(game).execute();
             return;
         }
 

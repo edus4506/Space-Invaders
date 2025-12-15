@@ -6,7 +6,7 @@ public class Ship {
     private final Position initialPosition;
     private int score;
     private int health;
-    private final int maxHealth;
+    private int maxHealth;
     private final int defaultShotCooldown = 500;
     private int shotCooldown;
 
@@ -40,11 +40,20 @@ public class Ship {
     }
 
     public void setHealth(int health) {
-        this.health = Math.min(health, maxHealth);
+        this.health = health;
     }
 
-    public int getMaxHealth() {
-        return maxHealth;
+    public void setMaxHealth(int maxHealth) {
+        this.maxHealth = maxHealth;
+    }
+
+    public void takeDamage(int dmg) {
+        health -= dmg;
+        if (health < 0) health = 0;
+    }
+
+    public boolean isDead() {
+        return health <= 0;
     }
 
     public int getShotCooldown() {
