@@ -4,7 +4,7 @@ public class Bullet {
 
     private Position position;
     private boolean active;
-    private final int bullet_speed = 2;
+    private int bullet_speed = 2;
 
     private final boolean fromEnemy;
 
@@ -34,6 +34,8 @@ public class Bullet {
     public void setPosition(Position position) {
         this.position = position;
     }
+
+    public void setSpeed(int speed){this.bullet_speed = speed;}
 
     public void setActive() {
         active = false;

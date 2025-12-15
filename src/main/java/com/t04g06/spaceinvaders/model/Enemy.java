@@ -11,6 +11,8 @@ public abstract class Enemy {
     private final long moveDelay = 100;
     private EnemyShootingStrategy shootingStrategy = new NoShooting();
     private int hp;
+    private long lastShotTime = 0;
+
 
     public Enemy(int x, int y, int hp) {
         this.position = new Position(x, y);
@@ -44,6 +46,12 @@ public abstract class Enemy {
     public boolean isDead() {return hp <= 0;}
 
     public void takeDamage(int dmg){this.hp -= dmg;}
+
+    public long getLastShotTime() { return lastShotTime; }
+
+    public void setLastShotTime(long t) { lastShotTime = t; }
+
+    public void setShootingStrategy(EnemyShootingStrategy shootingStrategy){this.shootingStrategy = shootingStrategy;}
 
     public abstract void draw(TextGraphics graphics);
 }

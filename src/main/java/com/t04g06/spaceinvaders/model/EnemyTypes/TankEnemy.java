@@ -13,9 +13,16 @@ public class TankEnemy extends Enemy {
         int x = getPosition().x();
         int y = getPosition().y();
 
-        graphics.putString(x + 1, y,     "█   █");
-        graphics.putString(x + 2, y + 1,     "███");
-        graphics.putString(x, y + 2,     "██   ██");
-        graphics.putString(x + 2, y + 3, "███");
+        if(getHp() >= 2){graphics.putString(x + 1, y,     "█   █");
+            graphics.putString(x + 2, y + 1,     "███");
+            graphics.putString(x, y + 2,     "██   ██");
+            graphics.putString(x + 2, y + 3, "███");
+        }
+        else{
+            graphics.putString(x + 1, y,     "   ");
+            graphics.putString(x + 2, y + 1,     "███");
+            graphics.putString(x, y + 2,     " █   █");
+            graphics.putString(x + 2, y + 3, "█ █");
+        }
     }
 }
