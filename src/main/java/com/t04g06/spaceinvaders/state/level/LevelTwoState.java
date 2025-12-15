@@ -14,6 +14,7 @@ import com.t04g06.spaceinvaders.factory.PowerUpFactory;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.powerups.PowerUp;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
+import com.t04g06.spaceinvaders.model.Levels.LevelTwoSpace;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.state.LevelState;
 import com.t04g06.spaceinvaders.state.StateType;

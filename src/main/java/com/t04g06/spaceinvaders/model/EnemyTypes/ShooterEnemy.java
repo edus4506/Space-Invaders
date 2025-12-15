@@ -4,7 +4,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.Enemy;
 
 public class ShooterEnemy extends Enemy {
-    public ShooterEnemy(int x, int y){super(x,y);}
+    public ShooterEnemy(int x, int y){super(x,y, 1);}
 
     public void draw(TextGraphics graphics){
         int x = getPosition().x();

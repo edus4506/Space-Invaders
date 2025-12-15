@@ -5,8 +5,6 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
 
 import com.t04g06.spaceinvaders.state.*;
-import com.t04g06.spaceinvaders.state.level.LevelOneState;
-import com.t04g06.spaceinvaders.state.level.LevelTwoState;
 import com.t04g06.spaceinvaders.utils.TerminalCreator;
 import com.t04g06.spaceinvaders.factory.GameStateFactory;
 
@@ -28,7 +26,7 @@ public class Game {
         states = new HashMap<>();
 
         states.put(StateType.MENU, GameStateFactory.create(StateType.MENU, this));
-        states.put(StateType.SETTINGS, GameStateFactory.create(StateType.SETTINGS, this));
+        states.put(StateType.INSTRUCTIONS, GameStateFactory.create(StateType.INSTRUCTIONS, this));
 
         states.put(StateType.LEVELONE, GameStateFactory.create(StateType.LEVELONE, this));
         states.put(StateType.LEVELTWO, GameStateFactory.create(StateType.LEVELTWO, this));

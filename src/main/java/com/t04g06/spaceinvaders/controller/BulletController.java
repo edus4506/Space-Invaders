@@ -1,6 +1,7 @@
 package com.t04g06.spaceinvaders.controller;
 
 import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 
 public class BulletController {
 
@@ -29,10 +30,13 @@ public class BulletController {
                 Enemy e = space.getEnemies().get(j);
 
                 if (hitEnemy(b, e)) {
-                    space.getEnemies().remove(j);
+                    e.takeDamage(1);
                     space.getBullets().remove(i);
-                    space.getShip().setScore(1);
-                    space.setCollision(new Position(e.getPosition().x(), e.getPosition().y()));
+                    if(e.isDead()){
+                        space.getEnemies().remove(j);
+                        space.getShip().setScore(1);
+                        space.setCollision(new Position(e.getPosition().x(), e.getPosition().y()));
+                    }
                     i--;
                     break;
                 }

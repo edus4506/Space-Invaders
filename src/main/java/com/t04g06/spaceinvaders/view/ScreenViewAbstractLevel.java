@@ -57,12 +57,21 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
     protected void drawBullets(List<Bullet> bullets, TextGraphics graphics) {
         for (Bullet bullet : bullets) {
             if (bullet.isActive()) {
-                graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT);
-                int x = bullet.getPosition().x();
-                int y = bullet.getPosition().y();
-                graphics.putString(x, y, "^");
-                graphics.putString(x - 1, y + 1, "^");
-                graphics.putString(x + 1, y + 1, "^");
+                if (bullet.isFromEnemy()) {
+                    graphics.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
+                    int x = bullet.getPosition().x();
+                    int y = bullet.getPosition().y();
+                    graphics.putString(x, y + 1, "v");
+                    graphics.putString(x - 1, y, "v");
+                    graphics.putString(x + 1, y, "v");
+                } else {
+                    graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT);
+                    int x = bullet.getPosition().x();
+                    int y = bullet.getPosition().y();
+                    graphics.putString(x, y, "^");
+                    graphics.putString(x - 1, y + 1, "^");
+                    graphics.putString(x + 1, y + 1, "^");
+                }
             }
         }
     }

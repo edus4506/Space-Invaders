@@ -1,11 +1,10 @@
-package com.t04g06.spaceinvaders.model;
+package com.t04g06.spaceinvaders.model.Levels;
 
 import java.util.ArrayList;
 import java.util.List;
 import com.t04g06.spaceinvaders.factory.EnemyFactory;
+import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
-
-import static com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType.BASIC;
 
 public class LevelOneSpace implements EnemyLevelSpace {
 
@@ -23,7 +22,7 @@ public class LevelOneSpace implements EnemyLevelSpace {
     private final EnemyType[] lineTypes = {
             EnemyType.BASIC,
             EnemyType.BASIC,
-            EnemyType.BASIC
+            EnemyType.TANK
     };
     private final int enemyCount = 7;
     private final int enemyLineCount = lineTypes.length;
