@@ -1,5 +1,8 @@
 package com.t04g06.spaceinvaders.model;
 
+import com.t04g06.spaceinvaders.controller.strategy.shipshooting.ShipShootingStrategy;
+import com.t04g06.spaceinvaders.controller.strategy.shipshooting.SingleShotStrategy;
+
 public class Ship {
 
     private Position position;
@@ -9,6 +12,7 @@ public class Ship {
     private int maxHealth;
     private final int defaultShotCooldown = 500;
     private int shotCooldown;
+    private ShipShootingStrategy shootingStrategy;
 
     public Ship(int x, int y, int health) {
         this.position = new Position(x, y);
@@ -17,6 +21,7 @@ public class Ship {
         this.maxHealth = health;
         this.score = 0;
         this.shotCooldown = defaultShotCooldown;
+        this.shootingStrategy = new SingleShotStrategy();
     }
 
     public Position getPosition() {
@@ -66,6 +71,14 @@ public class Ship {
 
     public int getDefaultShotCooldown() {
         return defaultShotCooldown;
+    }
+
+    public void setShootingStrategy(ShipShootingStrategy strategy) {
+        this.shootingStrategy = strategy;
+    }
+
+    public ShipShootingStrategy getShootingStrategy() {
+        return shootingStrategy;
     }
 
     public void reset() {

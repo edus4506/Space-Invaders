@@ -49,6 +49,10 @@ public class LevelTwoState implements GameState, LevelState {
 
         this.powerUpManager.unlockPowerUp(PowerUpFactory.createRapidFire());
         this.powerUpManager.unlockPowerUp(PowerUpFactory.createExtraHealth());
+        this.powerUpManager.unlockPowerUp(PowerUpFactory.createTripleShot());
+
+        powerUpManager.applyAll(levelTwoSpace.getShip());
+
         this.powerUpManager.applyAll(levelTwoSpace.getShip());
 
         this.enemyController = new EnemyLineController(new ClassicLineMovement());

@@ -1,8 +1,8 @@
 package com.t04g06.spaceinvaders.model;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.t04g06.spaceinvaders.controller.strategy.shooting.EnemyShootingStrategy;
-import com.t04g06.spaceinvaders.controller.strategy.shooting.NoShooting;
+import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.EnemyShootingStrategy;
+import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.NoShooting;
 
 public abstract class Enemy {
 

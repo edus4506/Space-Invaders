@@ -1,6 +1,6 @@
 package com.t04g06.spaceinvaders.factory;
 
-import com.t04g06.spaceinvaders.controller.strategy.shooting.BasicShooting;
+import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.BasicShooting;
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
 import com.t04g06.spaceinvaders.model.EnemyTypes.BasicEnemy;
