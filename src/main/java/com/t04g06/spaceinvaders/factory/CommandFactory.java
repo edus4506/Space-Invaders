@@ -12,7 +12,7 @@ import com.t04g06.spaceinvaders.command.overlay.GameOverCommand;
 import com.t04g06.spaceinvaders.command.overlay.GameWinCommand;
 import com.t04g06.spaceinvaders.command.overlay.PauseCommand;
 import com.t04g06.spaceinvaders.command.shell.MenuCommand;
-import com.t04g06.spaceinvaders.command.shell.SettingsCommand;
+import com.t04g06.spaceinvaders.command.shell.InstructionsCommand;
 import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.model.LevelSpace;
 import com.t04g06.spaceinvaders.Game;
@@ -52,7 +52,7 @@ public final class CommandFactory {
     }
 
     public static Command settigs(Game game) {
-        return new SettingsCommand(game);
+        return new InstructionsCommand(game);
     }
 
     public static Command gameover(Game game) {

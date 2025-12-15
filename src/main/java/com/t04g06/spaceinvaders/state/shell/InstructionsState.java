@@ -9,15 +9,14 @@ import com.t04g06.spaceinvaders.command.InputHandler;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.ScreenView;
-import com.t04g06.spaceinvaders.state.StateType;
 
-public class SettingsState implements GameState {
+public class InstructionsState implements GameState {
 
     private final Game game;
     private final ScreenView settingsScreen;
     private final InputHandler input;
 
-    public SettingsState(Game game, ScreenView settingsScreen) {
+    public InstructionsState(Game game, ScreenView settingsScreen) {
         this.game = game;
         this.settingsScreen = settingsScreen;
         this.input = new InputHandler();

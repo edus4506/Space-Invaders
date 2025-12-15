@@ -21,8 +21,9 @@ public class LevelTwoSpace implements EnemyLevelSpace {
 
     private final EnemyType[] lineTypes = {
             EnemyType.TANK,
+            EnemyType.SHOOTER,
             EnemyType.BASIC,
-            EnemyType.BASIC
+            EnemyType.SHOOTER
     };
 
     private final int enemyLineCount = lineTypes.length;

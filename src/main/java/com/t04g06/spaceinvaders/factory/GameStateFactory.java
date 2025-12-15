@@ -18,7 +18,7 @@ public final class GameStateFactory {
         return switch (type) {
 
             case MENU -> new MenuState(game, ScreenFactory.create(StateType.MENU, game));
-            case SETTINGS -> new SettingsState(game, ScreenFactory.create(StateType.SETTINGS, game));
+            case INSTRUCTIONS -> new InstructionsState(game, ScreenFactory.create(StateType.INSTRUCTIONS, game));
             case LEVELONE -> {
                 ScreenViewLevel<LevelOneSpace> levelOneScreen = ScreenFactory.createLevelOneScreen(game);
                 yield new LevelOneState(game, levelOneScreen);

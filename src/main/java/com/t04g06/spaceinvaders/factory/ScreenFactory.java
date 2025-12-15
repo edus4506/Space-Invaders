@@ -15,7 +15,7 @@ public class ScreenFactory {
     public static ScreenView create(StateType type, Game game) {
         return switch (type) {
             case MENU -> new MenuScreen();
-            case SETTINGS -> new SettingsScreen();
+            case INSTRUCTIONS -> new InstructionsScreen();
             case PAUSE -> new PauseScreen();
             case GAMEWIN -> new GameWinScreen();
             case GAMEOVER -> new GameOverScreen();

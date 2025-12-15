@@ -20,9 +20,9 @@ public class LevelOneSpace implements EnemyLevelSpace {
     private double cooldownPercent = 1.0;
 
     private final EnemyType[] lineTypes = {
-            EnemyType.SHOOTER,
-            EnemyType.SHOOTER,
-            EnemyType.SHOOTER
+            EnemyType.BASIC,
+            EnemyType.BASIC,
+            EnemyType.TANK
     };
     private final int enemyCount = 7;
     private final int enemyLineCount = lineTypes.length;

@@ -2,7 +2,7 @@ package com.t04g06.spaceinvaders.state;
 
 public enum StateType {
     MENU,
-    SETTINGS,
+    INSTRUCTIONS,
     LEVELONE,
     LEVELTWO,
     PAUSE,
