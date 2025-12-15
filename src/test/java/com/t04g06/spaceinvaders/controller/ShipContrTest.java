@@ -4,7 +4,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Ship;
-import com.t04g06.spaceinvaders.model.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.Levels.LevelOneSpace;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

@@ -2,7 +2,7 @@ package com.t04g06.spaceinvaders.controller;
 
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.Position;
-import com.t04g06.spaceinvaders.model.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.Levels.LevelOneSpace;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

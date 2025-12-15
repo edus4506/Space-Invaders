@@ -10,6 +10,7 @@ import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.strategy.movement.ClassicLineMovement;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.Levels.LevelOneSpace;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.state.LevelState;
 import com.t04g06.spaceinvaders.state.StateType;

@@ -1,11 +1,12 @@
 package com.t04g06.spaceinvaders.factory;
 
+import com.t04g06.spaceinvaders.model.Levels.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.Levels.LevelTwoSpace;
 import com.t04g06.spaceinvaders.state.*;
 import com.t04g06.spaceinvaders.state.level.*;
 import com.t04g06.spaceinvaders.state.overlay.*;
 import com.t04g06.spaceinvaders.state.shell.*;
 import com.t04g06.spaceinvaders.Game;
-import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 
 public final class GameStateFactory {

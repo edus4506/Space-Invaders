@@ -1,6 +1,7 @@
 package com.t04g06.spaceinvaders.controller;
 
 import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 
 public class BulletController {
 

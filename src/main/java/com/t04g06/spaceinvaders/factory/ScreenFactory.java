@@ -1,7 +1,8 @@
 package com.t04g06.spaceinvaders.factory;
 
 import com.t04g06.spaceinvaders.Game;
-import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.Levels.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.Levels.LevelTwoSpace;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.view.shell.*;
 import com.t04g06.spaceinvaders.view.overlay.*;

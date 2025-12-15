@@ -1,13 +1,12 @@
-package com.t04g06.spaceinvaders.model;
+package com.t04g06.spaceinvaders.model.Levels;
 
 import java.util.ArrayList;
 import java.util.List;
 import com.t04g06.spaceinvaders.factory.EnemyFactory;
+import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
 
-import static com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType.BASIC;
-
-public class LevelTwoSpace implements EnemyLevelSpace {
+public class LevelOneSpace implements EnemyLevelSpace {
 
     private final int width;
     private final int height;
@@ -21,19 +20,19 @@ public class LevelTwoSpace implements EnemyLevelSpace {
     private double cooldownPercent = 1.0;
 
     private final EnemyType[] lineTypes = {
-            EnemyType.TANK,
+            EnemyType.BASIC,
             EnemyType.BASIC,
             EnemyType.BASIC
     };
-
-    private final int enemyLineCount = lineTypes.length;
     private final int enemyCount = 7;
+    private final int enemyLineCount = lineTypes.length;
 
     private boolean shipHit = false;
 
-    public LevelTwoSpace(int terminalWidth, int terminalHeight){
+    public LevelOneSpace(int terminalWidth, int terminalHeight){
         this.width = terminalWidth;
         this.height = terminalHeight;
+
         this.ship = new Ship(width / 2, height - 7, 1);
     }
 
@@ -58,10 +57,6 @@ public class LevelTwoSpace implements EnemyLevelSpace {
         return enemies;
     }
 
-    public List<Bullet> getBullets() {
-        return bullets;
-    }
-
     public int getMinX(){
         return 0;
     }
@@ -70,12 +65,12 @@ public class LevelTwoSpace implements EnemyLevelSpace {
         return width - 5;
     }
 
-    public int getMinY() {
-        return 0;
-    }
+    public int getMinY() {return 0;}
 
-    public int getMaxY() {
-        return height - 1;
+    public int getMaxY() {return height - 1;}
+
+    public List<Bullet> getBullets() {
+        return bullets;
     }
 
     public int getEnemyLineCount() {
@@ -106,9 +101,7 @@ public class LevelTwoSpace implements EnemyLevelSpace {
         this.cooldownPercent = cooldownPercent;
     }
 
-    public boolean isShipHit() {
-        return shipHit;
-    }
+    public boolean isShipHit(){return shipHit;}
 
     public void setShipHit(boolean shipHit) {
         this.shipHit = shipHit;
