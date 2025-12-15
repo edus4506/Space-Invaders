@@ -30,10 +30,13 @@ public class BulletController {
                 Enemy e = space.getEnemies().get(j);
 
                 if (hitEnemy(b, e)) {
-                    space.getEnemies().remove(j);
+                    e.takeDamage(1);
                     space.getBullets().remove(i);
-                    space.getShip().setScore(1);
-                    space.setCollision(new Position(e.getPosition().x(), e.getPosition().y()));
+                    if(e.isDead()){
+                        space.getEnemies().remove(j);
+                        space.getShip().setScore(1);
+                        space.setCollision(new Position(e.getPosition().x(), e.getPosition().y()));
+                    }
                     i--;
                     break;
                 }

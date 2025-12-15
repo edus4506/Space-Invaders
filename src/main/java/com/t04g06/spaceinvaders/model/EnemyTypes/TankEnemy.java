@@ -5,7 +5,7 @@ import com.t04g06.spaceinvaders.model.Enemy;
 
 public class TankEnemy extends Enemy {
     public TankEnemy(int x, int y) {
-        super(x, y);
+        super(x, y, 2);
     }
 
     @Override
