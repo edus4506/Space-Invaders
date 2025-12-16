@@ -6,7 +6,7 @@ import com.t04g06.spaceinvaders.model.powerups.*;
 public final class PowerUpFactory {
 
     public static PowerUp createRapidFire() {
-        return new RapidFirePowerUp(0.6);
+        return new RapidFirePowerUp(0.7);
     }
 
     public static PowerUp createExtraHealth() {

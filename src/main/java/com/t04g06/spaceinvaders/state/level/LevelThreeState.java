@@ -47,9 +47,9 @@ public class LevelThreeState implements GameState, LevelState {
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
         this.bulletController = new BulletController();
 
-        this.powerUpManager.unlockPowerUp(PowerUpFactory.createTripleShot());
+        powerUpManager.unlockPowerUp(PowerUpFactory.createTripleShot(), 3);
 
-        powerUpManager.applyAll(levelThreeSpace.getShip());
+        powerUpManager.applyAll(levelThreeSpace.getShip(), 3);
 
         this.input = new InputHandler();
         input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelThreeSpace));
@@ -66,7 +66,7 @@ public class LevelThreeState implements GameState, LevelState {
     public void restartLevel() {
 
         levelThreeSpace.getShip().reset();
-        powerUpManager.applyAll(levelThreeSpace.getShip());
+        powerUpManager.applyAll(levelThreeSpace.getShip(), 3);
         levelThreeSpace.getBullets().clear();
         levelThreeSpace.getEnemies().clear();
         wave = 0;

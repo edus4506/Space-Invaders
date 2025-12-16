@@ -43,7 +43,7 @@ public class LevelBossSpace implements EnemyLevelSpace {
         EnemyType type = lineTypes[linesAdded];
 
         for (int i = 0; i < enemyCount; i++) {
-            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10, 0));
+            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10, 50));
         }
     }
 

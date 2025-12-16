@@ -47,9 +47,9 @@ public class LevelBossState implements GameState, LevelState {
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
         this.bulletController = new BulletController();
 
-        this.powerUpManager.unlockPowerUp(PowerUpFactory.createExtraHealth());
+        powerUpManager.unlockPowerUp(PowerUpFactory.createExtraHealth(), 4);
 
-        this.powerUpManager.applyAll(levelBossSpace.getShip());
+        powerUpManager.applyAll(levelBossSpace.getShip(), 4);
 
         this.input = new InputHandler();
         input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelBossSpace));
@@ -66,7 +66,7 @@ public class LevelBossState implements GameState, LevelState {
     public void restartLevel() {
 
         levelBossSpace.getShip().reset();
-        powerUpManager.applyAll(levelBossSpace.getShip());
+        powerUpManager.applyAll(levelBossSpace.getShip(), 4);
         levelBossSpace.getBullets().clear();
         levelBossSpace.getEnemies().clear();
         wave = 0;
