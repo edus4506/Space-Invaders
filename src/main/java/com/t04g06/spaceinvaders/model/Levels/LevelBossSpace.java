@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import com.t04g06.spaceinvaders.factory.EnemyFactory;
 import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.EnemyTypes.BossEnemy;
 import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
 
 public class LevelBossSpace implements EnemyLevelSpace {
@@ -21,11 +22,13 @@ public class LevelBossSpace implements EnemyLevelSpace {
     private double cooldownPercent = 1.0;
 
     private final EnemyType[] lineTypes = {
+            EnemyType.TANK,
             EnemyType.BOSS,
+            EnemyType.SHOOTER
     };
 
     private final int enemyLineCount = lineTypes.length;
-    private final int enemyCount = 1;
+    private final int enemyCount[] = {3, 1, 5};
 
     private boolean shipHit = false;
 
@@ -37,16 +40,22 @@ public class LevelBossSpace implements EnemyLevelSpace {
 
     public void createEnemyLine(int linesAdded){
         int startX = (linesAdded % 2 == 0)
-                ? width - 10 - ((enemyCount - 1) * 12)
+                ? width - 10 - ((enemyCount[linesAdded] - 1) * 12)
                 : 5;
 
         EnemyType type = lineTypes[linesAdded];
 
-        for (int i = 0; i < enemyCount; i++) {
-            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 11, 60));
+        for (int i = 0; i < enemyCount[linesAdded]; i++) {
+            if (linesAdded == 0) enemies.add(EnemyFactory.createEnemy(type, startX + i * 12 + 12, 22, 60));
+
+            else if (linesAdded == 1) enemies.add(EnemyFactory.createEnemy(type, startX + i * 12 + (enemies.size()-1)*6, 20, 60));
+
+            else enemies.add(EnemyFactory.createEnemy(type,
+                        enemies.stream().filter(e -> e instanceof BossEnemy).findFirst().get().getPosition().x() - 24 + i * 12,
+                        20,
+                        60));
         }
     }
-
 
     public Ship getShip(){
         return ship;

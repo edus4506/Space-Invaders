@@ -33,8 +33,8 @@ public class LevelBossState implements GameState, LevelState {
     private final InputHandler input;
 
     private int wave = 0;
-    private boolean movingLeft = true;
-    private int currentY = 10;
+    private boolean movingLeft = false;
+    private int currentY = 22;
     private boolean newLine = true;
 
     public LevelBossState(Game game, ScreenViewLevel<LevelBossSpace> gameplayScreen, PowerUpManager powerUpManager) {
@@ -71,7 +71,7 @@ public class LevelBossState implements GameState, LevelState {
         levelBossSpace.getEnemies().clear();
         wave = 0;
         movingLeft = true;
-        currentY = 10;
+        currentY = 15;
         newLine = true;
         levelBossSpace.setLastShotTime(0);
         levelBossSpace.setCooldownPercent(0.0);
@@ -110,7 +110,7 @@ public class LevelBossState implements GameState, LevelState {
     private void updateEnemies(Game game) {
         if (levelBossSpace.getEnemies().isEmpty()) {
             if (wave < levelBossSpace.getEnemyLineCount()) {
-                if (wave!=0) movingLeft = !movingLeft;
+                movingLeft = !movingLeft;
                 levelBossSpace.createEnemyLine(wave);
                 wave++;
                 newLine = false;

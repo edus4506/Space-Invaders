@@ -2,6 +2,7 @@ package com.t04g06.spaceinvaders.view.level;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.EnemyTypes.BossEnemy;
 import com.t04g06.spaceinvaders.model.Levels.LevelBossSpace;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
 import com.t04g06.spaceinvaders.view.ScreenViewAbstractLevel;
@@ -18,14 +19,16 @@ public class LevelBossScreen extends ScreenViewAbstractLevel<LevelBossSpace> {
     @Override
     protected void drawEnemies(List<Enemy> enemies, TextGraphics graphics) {
         super.drawEnemies(enemies, graphics);
-        if (!enemies.isEmpty()) {
-            Enemy boss = enemies.getFirst();
-            drawBossBar(boss.getHp(), graphics);
-        }
+        drawBossBar(enemies, graphics);
     }
 
-    protected void drawBossBar(int hp, TextGraphics graphics) {
-        new ImageCreator("/default_pack/boss_bar/boss_bar_" + (hp/2+1) + ".png", new Position(43, 13), graphics);
+    protected void drawBossBar(List<Enemy> enemies, TextGraphics graphics) {
+        for (Enemy e : enemies){
+            if (e instanceof BossEnemy){
+                System.out.println(e.getHp());
+                new ImageCreator("/default_pack/boss_bar/boss_bar_" + (e.getHp()/3+1) + ".png", new Position(43, 13), graphics);
+            }
+        }
     }
 
     @Override
