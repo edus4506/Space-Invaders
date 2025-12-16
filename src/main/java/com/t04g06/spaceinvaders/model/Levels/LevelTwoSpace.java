@@ -35,7 +35,7 @@ public class LevelTwoSpace implements EnemyLevelSpace {
     public LevelTwoSpace(int terminalWidth, int terminalHeight){
         this.width = terminalWidth;
         this.height = terminalHeight;
-        this.ship = new Ship(width / 2, height - 7, 2);
+        this.ship = new Ship(width / 2, height - 7, 3);
     }
 
     public void createEnemyLine(int linesAdded){

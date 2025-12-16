@@ -7,6 +7,10 @@ import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.command.Command;
 import com.t04g06.spaceinvaders.command.InputHandler;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
+import com.t04g06.spaceinvaders.factory.GameStateFactory;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpType;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpType;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.state.StateType;
@@ -16,16 +20,22 @@ public class InBetweenOneTwoState implements GameState {
     private final Game game;
     private final ScreenView gameWinScreen;
     private final InputHandler input;
+    private final PowerUpManager powerUpManager;
 
     public InBetweenOneTwoState(Game game, ScreenView gameWinScreen) {
         this.game = game;
         this.gameWinScreen = gameWinScreen;
         this.input = new InputHandler();
+        this.powerUpManager = GameStateFactory.getPowerUpManager();
         input.bind('m', CommandFactory.menu(game));
         input.bind('M', CommandFactory.menu(game));
         input.bind('q', CommandFactory.quitgame());
         input.bind('Q', CommandFactory.quitgame());
-        input.bind(KeyType.Enter, CommandFactory.leveltwo(game));
+    }
+
+    private void goNext() {
+        powerUpManager.commitPendingChoice();
+        game.changeState(StateType.LEVELTWO, true);
     }
 
     @Override
@@ -35,6 +45,18 @@ public class InBetweenOneTwoState implements GameState {
 
     @Override
     public void handleInput(KeyStroke key) {
+        if (key.getCharacter() != null) {
+            switch (key.getCharacter()) {
+                case '1' -> {
+                    powerUpManager.setPendingChoice(PowerUpType.EXTRA_HEALTH);
+                    goNext();
+                }
+                case '2' -> {
+                    powerUpManager.setPendingChoice(PowerUpType.RAPID_FIRE);
+                    goNext();
+                }
+            }
+        }
 
         Command command = input.handle(key);
         if (command != null) {

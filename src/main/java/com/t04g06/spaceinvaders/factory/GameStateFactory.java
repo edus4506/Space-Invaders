@@ -50,4 +50,8 @@ public final class GameStateFactory {
             case INBETWEENTHREEBOSS -> new InBetweenThreeBossState(game, ScreenFactory.create(StateType.INBETWEENTHREEBOSS, game));
         };
     }
+
+    public static PowerUpManager getPowerUpManager() {
+        return powerUpManager;
+    }
 }

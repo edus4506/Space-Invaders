@@ -32,7 +32,7 @@ public class LevelBossSpace implements EnemyLevelSpace {
     public LevelBossSpace(int terminalWidth, int terminalHeight){
         this.width = terminalWidth;
         this.height = terminalHeight;
-        this.ship = new Ship(width / 2, height - 7, 1);
+        this.ship = new Ship(width / 2, height - 7, 3);
     }
 
     public void createEnemyLine(int linesAdded){

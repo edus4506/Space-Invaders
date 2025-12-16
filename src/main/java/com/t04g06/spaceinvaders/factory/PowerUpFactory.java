@@ -5,19 +5,12 @@ import com.t04g06.spaceinvaders.model.powerups.*;
 
 public final class PowerUpFactory {
 
-    public static PowerUp createRapidFire() {
-        return new RapidFirePowerUp(0.7);
-    }
-
-    public static PowerUp createExtraHealth() {
-        return new ExtraHealthPowerUp(1);
-    }
-
-    public static PowerUp createDoubleShot() {
-        return new DoubleShotPowerUp();
-    }
-
-    public static PowerUp createTripleShot() {
-        return new TripleShotPowerUp();
+    public static PowerUp create(PowerUpType type) {
+        return switch (type) {
+            case RAPID_FIRE -> new RapidFirePowerUp(0.5);
+            case EXTRA_HEALTH -> new ExtraHealthPowerUp(1);
+            case DOUBLE_SHOT -> new DoubleShotPowerUp();
+            case TRIPLE_SHOT -> new TripleShotPowerUp();
+        };
     }
 }

@@ -12,7 +12,7 @@ public class ExtraHealthPowerUp implements PowerUp {
 
     @Override
     public void apply(Ship ship) {
-        int newMax = ship.getHealth() + extraHealth;
+        int newMax = ship.getMaxHealth() + extraHealth;
         ship.setMaxHealth(newMax);
         ship.setHealth(newMax);
     }
