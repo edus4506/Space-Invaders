@@ -14,6 +14,6 @@ public class RestartCommand implements Command {
 
     @Override
     public void execute() {
-        game.changeState(StateType.LEVELBOSS, true);
+        game.changeState(StateType.LEVELONE, true);
     }
 }
