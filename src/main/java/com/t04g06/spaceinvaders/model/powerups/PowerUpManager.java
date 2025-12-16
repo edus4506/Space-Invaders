@@ -1,12 +1,11 @@
 package com.t04g06.spaceinvaders.model.powerups;
 
 import com.t04g06.spaceinvaders.factory.PowerUpFactory;
+import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.Ship;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class PowerUpManager {
 
@@ -24,9 +23,9 @@ public class PowerUpManager {
         pendingChoice = null;
     }
 
-    public void applyAll(Ship ship) {
+    public void applyAll(Ship ship, List<Enemy> enemies) {
         for (PowerUpType type : unlocked) {
-            PowerUpFactory.create(type).apply(ship);
+            PowerUpFactory.create(type).apply(ship, enemies);
         }
     }
 

@@ -8,9 +8,34 @@ import com.t04g06.spaceinvaders.view.ScreenView;
 public class InBetweenTwoThreeScreen implements ScreenView {
     @Override
     public void draw(TextGraphics graphics, int width, int height){
-        new ImageCreator("/default_pack/game_win.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/in_between_two_three.png", "centro", graphics, width, height);
+
+        graphics.setBackgroundColor(new TextColor.RGB(188, 205, 186));
+        graphics.setForegroundColor(new TextColor.RGB(12, 10, 10));
+
+        String[] s1 = {
+                " press 1",
+                " to slow",
+                "enemies down"
+        };
+        for (int i = 0; i < s1.length; i++) {
+            int x = (70 - s1[i].length()) / 2 -1;
+            int y = height / 2 - 3;
+            graphics.putString(x, y+i, s1[i]);
+        }
+
+        String[] s2 = {
+                "press 2",
+                "to get",
+                "double shot"
+        };
+        for (int i = 0; i < s2.length; i++) {
+            int x = (189 - s2[i].length()) / 2;
+            int y = height / 2 - 3;
+            graphics.putString(x, y+i, s2[i]);
+        }
+
         String[] options = {
-                "Press enter to level 3",
                 "",
                 "Press Q to leave",
                 "",
@@ -18,8 +43,7 @@ public class InBetweenTwoThreeScreen implements ScreenView {
                 "to Main Menu",
         };
 
-        graphics.setBackgroundColor(new TextColor.RGB(188, 205, 186));
-        graphics.setForegroundColor(new TextColor.RGB(12, 10, 10));
+
 
         for (int i = 0; i < options.length; i++) {
             int x = (width - options[i].length()) / 2;

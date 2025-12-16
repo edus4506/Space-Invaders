@@ -48,7 +48,7 @@ public class InBetweenTwoThreeState implements GameState {
         if (key.getCharacter() != null) {
             switch (key.getCharacter()) {
                 case '1' -> {
-                    powerUpManager.setPendingChoice(PowerUpType.EXTRA_HEALTH);
+                    powerUpManager.setPendingChoice(PowerUpType.ENEMY_SLOWDOWN);
                     goNext();
                 }
                 case '2' -> {

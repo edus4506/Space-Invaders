@@ -47,7 +47,7 @@ public class LevelTwoState implements GameState, LevelState {
         this.gameplayScreen = gameplayScreen;
         this.powerUpManager = powerUpManager;
 
-        powerUpManager.applyAll(levelTwoSpace.getShip());
+        powerUpManager.applyAll(levelTwoSpace.getShip(), levelTwoSpace.getEnemies());
 
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
         this.bulletController = new BulletController();
@@ -71,7 +71,6 @@ public class LevelTwoState implements GameState, LevelState {
     @Override
     public void restartLevel() {
         levelTwoSpace.getShip().reset();
-        powerUpManager.applyAll(levelTwoSpace.getShip());
         levelTwoSpace.getBullets().clear();
         levelTwoSpace.getEnemies().clear();
         wave = 0;

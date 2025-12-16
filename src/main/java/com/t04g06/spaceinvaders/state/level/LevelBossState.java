@@ -47,7 +47,7 @@ public class LevelBossState implements GameState, LevelState {
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
         this.bulletController = new BulletController();
 
-        powerUpManager.applyAll(levelBossSpace.getShip());
+        powerUpManager.applyAll(levelBossSpace.getShip(), levelBossSpace.getEnemies());
 
         this.input = new InputHandler();
         input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelBossSpace));

@@ -22,7 +22,6 @@ public class LevelThreeSpace implements EnemyLevelSpace {
 
     private final EnemyType[] lineTypes = {
             EnemyType.TANK,
-            EnemyType.TANK,
             EnemyType.SHOOTER,
             EnemyType.TANK,
             EnemyType.SHOOTER
