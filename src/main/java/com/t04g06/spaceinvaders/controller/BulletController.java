@@ -2,6 +2,7 @@ package com.t04g06.spaceinvaders.controller;
 
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.EnemyTypes.BossEnemy;
 
 public class BulletController {
 
@@ -35,6 +36,7 @@ public class BulletController {
                     space.getBullets().remove(i);
                     if(e.isDead()){
                         space.getEnemies().remove(j);
+
                         space.getShip().setScore(1);
                         space.setCollision(new Position(e.getPosition().x(), e.getPosition().y()));
                     }
@@ -54,6 +56,17 @@ public class BulletController {
     }
 
     private boolean hitEnemy(Bullet b, Enemy e) {
+
+        if (e instanceof BossEnemy) {
+            int x = e.getPosition().x() - 3;
+            int y = e.getPosition().y();
+
+            return b.getPosition().x() >= x &&
+                    b.getPosition().x() <= x + 12 &&
+                    b.getPosition().y() >= y &&
+                    b.getPosition().y() <= y + 7;
+        }
+
         return b.getPosition().x() >= e.getPosition().x() &&
                 b.getPosition().x() <= e.getPosition().x() + 6 &&
                 b.getPosition().y() >= e.getPosition().y() &&
