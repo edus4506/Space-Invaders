@@ -1,5 +1,6 @@
 package com.t04g06.spaceinvaders.view.level;
 
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.Levels.LevelOneSpace;
@@ -12,7 +13,7 @@ public class LevelOneScreen extends ScreenViewAbstractLevel<LevelOneSpace> {
 
     @Override
     protected void drawBackground(TextGraphics graphics, int width, int height) {
-        new ImageCreator("/default_pack/gameplay_background.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/level_one_background.png", "centro", graphics, width, height);
     }
 
     @Override
@@ -41,7 +42,13 @@ public class LevelOneScreen extends ScreenViewAbstractLevel<LevelOneSpace> {
     }
 
     @Override
+    protected Position getShipCollision(LevelOneSpace model) {
+        return model.getShipCollision();
+    }
+
+    @Override
     protected void clearCollision(LevelOneSpace model) {
         model.setCollision(new Position(0, 0));
+        model.setShipCollision(new Position(0, 0));
     }
 }

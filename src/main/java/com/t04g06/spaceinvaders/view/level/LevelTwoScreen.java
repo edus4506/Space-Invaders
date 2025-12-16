@@ -12,7 +12,7 @@ public class LevelTwoScreen extends ScreenViewAbstractLevel<LevelTwoSpace> {
 
     @Override
     protected void drawBackground(TextGraphics graphics, int width, int height) {
-        new ImageCreator("/default_pack/gameplay_background.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/level_two_background.png", "centro", graphics, width, height);
     }
 
     @Override
@@ -41,7 +41,13 @@ public class LevelTwoScreen extends ScreenViewAbstractLevel<LevelTwoSpace> {
     }
 
     @Override
+    protected Position getShipCollision(LevelTwoSpace model) {
+        return model.getShipCollision();
+    }
+
+    @Override
     protected void clearCollision(LevelTwoSpace model) {
         model.setCollision(new Position(0, 0));
+        model.setShipCollision(new Position(0, 0));
     }
 }

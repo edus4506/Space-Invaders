@@ -109,7 +109,7 @@ public class LevelOneState implements GameState, LevelState {
                 wave++;
                 newLine = false;
             } else {
-                CommandFactory.gamewin(game).execute();
+                CommandFactory.inbetweenonetwo(game).execute();
                 return;
             }
         }

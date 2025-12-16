@@ -7,6 +7,12 @@ import com.t04g06.spaceinvaders.command.enemy.ShootCommand;
 import com.t04g06.spaceinvaders.command.gameflow.ContinueCommand;
 import com.t04g06.spaceinvaders.command.gameflow.QuitCommand;
 import com.t04g06.spaceinvaders.command.gameflow.RestartCommand;
+import com.t04g06.spaceinvaders.command.inbetween.InBetweenOneTwoCommand;
+import com.t04g06.spaceinvaders.command.inbetween.InBetweenThreeBossCommand;
+import com.t04g06.spaceinvaders.command.inbetween.InBetweenTwoThreeCommand;
+import com.t04g06.spaceinvaders.command.level.LevelBossCommand;
+import com.t04g06.spaceinvaders.command.level.LevelOneCommand;
+import com.t04g06.spaceinvaders.command.level.LevelThreeCommand;
 import com.t04g06.spaceinvaders.command.level.LevelTwoCommand;
 import com.t04g06.spaceinvaders.command.overlay.GameOverCommand;
 import com.t04g06.spaceinvaders.command.overlay.GameWinCommand;
@@ -63,7 +69,31 @@ public final class CommandFactory {
         return new GameWinCommand(game);
     }
 
+    public static Command levelone(Game game) {
+        return new LevelOneCommand(game);
+    }
+
     public static Command leveltwo(Game game) {
         return new LevelTwoCommand(game);
+    }
+
+    public static Command levelthree(Game game) {
+        return new LevelThreeCommand(game);
+    }
+
+    public static Command levelboss(Game game) {
+        return new LevelBossCommand(game);
+    }
+
+    public static Command inbetweenonetwo(Game game) {
+        return new InBetweenOneTwoCommand(game);
+    }
+
+    public static Command inbetweentwothree(Game game) {
+        return new InBetweenTwoThreeCommand(game);
+    }
+
+    public static Command inbetweenthreeboss(Game game) {
+        return new InBetweenThreeBossCommand(game);
     }
 }

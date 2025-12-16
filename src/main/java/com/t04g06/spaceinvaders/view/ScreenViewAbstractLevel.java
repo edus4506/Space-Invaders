@@ -20,6 +20,7 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
         drawBullets(getBullets(model), graphics);
         drawCooldown(ship, getCooldown(model), graphics);
         drawCollision(getCollision(model), graphics);
+        drawShipCollision(getShipCollision(model), graphics);
         clearCollision(model);
     }
 
@@ -92,6 +93,10 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
         if (collision.y() != 0) new ImageCreator("/default_pack/collision.png", collision, graphics);
     }
 
+    protected void drawShipCollision(Position collision, TextGraphics graphics) {
+        if (collision.y() != 0) new ImageCreator("/default_pack/ship_collision.png", collision, graphics);
+    }
+
     protected abstract void drawBackground(TextGraphics graphics, int width, int height);
 
     protected abstract Ship getShip(T model);
@@ -103,6 +108,8 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
     protected abstract double getCooldown(T model);
 
     protected abstract Position getCollision(T model);
+
+    protected abstract Position getShipCollision(T model);
 
     protected abstract void clearCollision(T model);
 }

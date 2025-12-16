@@ -30,10 +30,16 @@ public class Game {
 
         states.put(StateType.LEVELONE, GameStateFactory.create(StateType.LEVELONE, this));
         states.put(StateType.LEVELTWO, GameStateFactory.create(StateType.LEVELTWO, this));
+        states.put(StateType.LEVELTHREE, GameStateFactory.create(StateType.LEVELTHREE, this));
+        states.put(StateType.LEVELBOSS, GameStateFactory.create(StateType.LEVELBOSS, this));
 
         states.put(StateType.PAUSE, GameStateFactory.create(StateType.PAUSE, this));
         states.put(StateType.GAMEWIN, GameStateFactory.create(StateType.GAMEWIN, this));
         states.put(StateType.GAMEOVER, GameStateFactory.create(StateType.GAMEOVER, this));
+
+        states.put(StateType.INBETWEENONETWO, GameStateFactory.create(StateType.INBETWEENONETWO, this));
+        states.put(StateType.INBETWEENTWOTHREE, GameStateFactory.create(StateType.INBETWEENTWOTHREE, this));
+        states.put(StateType.INBETWEENTHREEBOSS, GameStateFactory.create(StateType.INBETWEENTHREEBOSS, this));
 
         currentState = states.get(StateType.MENU);
 

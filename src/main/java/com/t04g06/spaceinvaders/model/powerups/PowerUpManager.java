@@ -9,9 +9,7 @@ public class PowerUpManager {
     private final List<PowerUp> unlockedPowerUps = new ArrayList<>();
 
     public void unlockPowerUp(PowerUp powerUp) {
-        for (PowerUp p : unlockedPowerUps) {
-            if (p.getClass().equals(powerUp.getClass())) return;
-        }
+
         unlockedPowerUps.add(powerUp);
     }
 

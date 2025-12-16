@@ -8,7 +8,7 @@ public abstract class Enemy {
 
     private Position position;
     private long lastMove = 0;
-    private final long moveDelay = 100;
+    private long moveDelay;
     private EnemyShootingStrategy shootingStrategy = new NoShooting();
     private int hp;
     private long lastShotTime = 0;
@@ -29,6 +29,10 @@ public abstract class Enemy {
 
     public long getMoveDelay() {
         return moveDelay;
+    }
+
+    public void setMoveDelay(long moveDelay) {
+        this.moveDelay = moveDelay;
     }
 
     public void setPosition(Position p) {

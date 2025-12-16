@@ -21,6 +21,7 @@ public class BulletController {
                 if (hitShip(b, space.getShip())) {
                     space.getShip().takeDamage(1);
                     space.getBullets().remove(i);
+                    space.setShipCollision(space.getShip().getPosition());
                     i--;
                 }
                 continue;

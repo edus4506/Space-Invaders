@@ -10,7 +10,7 @@ public class Ship {
     private int score;
     private int health;
     private int maxHealth;
-    private final int defaultShotCooldown = 500;
+    private final int defaultShotCooldown = 1000;
     private int shotCooldown;
     private ShipShootingStrategy shootingStrategy;
 

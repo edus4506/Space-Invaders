@@ -7,6 +7,8 @@ public interface EnemyLevelSpace extends LevelSpace {
     List<Enemy> getEnemies();
     Position getCollisions();
     void setCollision(Position position);
+    Position getShipCollision();
+    void setShipCollision(Position position);
 
     int getMinX();
 

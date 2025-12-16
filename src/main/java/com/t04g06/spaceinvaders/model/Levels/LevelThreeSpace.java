@@ -1,0 +1,126 @@
+package com.t04g06.spaceinvaders.model.Levels;
+
+import java.util.ArrayList;
+import java.util.List;
+import com.t04g06.spaceinvaders.factory.EnemyFactory;
+import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
+
+public class LevelThreeSpace implements EnemyLevelSpace {
+
+    private final int width;
+    private final int height;
+
+    private final Ship ship;
+    private final List<Bullet> bullets = new ArrayList<>();
+    private final List<Enemy> enemies = new ArrayList<>();
+    private Position collision = new Position(0,0);
+    private Position shipCollision = new Position(0, 0);
+
+    private long lastShotTime = 0;
+    private double cooldownPercent = 1.0;
+
+    private final EnemyType[] lineTypes = {
+            EnemyType.TANK,
+            EnemyType.TANK,
+            EnemyType.SHOOTER,
+            EnemyType.TANK,
+            EnemyType.SHOOTER
+    };
+
+    private final int enemyLineCount = lineTypes.length;
+    private final int enemyCount = 7;
+
+    private boolean shipHit = false;
+
+    public LevelThreeSpace(int terminalWidth, int terminalHeight){
+        this.width = terminalWidth;
+        this.height = terminalHeight;
+        this.ship = new Ship(width / 2, height - 7, 1);
+    }
+
+    public void createEnemyLine(int linesAdded){
+        int startX = (linesAdded % 2 == 0)
+                ? width - 10 - ((enemyCount - 1) * 12)
+                : 5;
+
+        EnemyType type = lineTypes[linesAdded];
+
+        for (int i = 0; i < enemyCount; i++) {
+            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10, 50));
+        }
+    }
+
+
+    public Ship getShip(){
+        return ship;
+    }
+
+    public List<Enemy> getEnemies(){
+        return enemies;
+    }
+
+    public List<Bullet> getBullets() {
+        return bullets;
+    }
+
+    public int getMinX(){
+        return 0;
+    }
+
+    public int getMaxX(){
+        return width - 5;
+    }
+
+    public int getMinY() {
+        return 0;
+    }
+
+    public int getMaxY() {
+        return height - 1;
+    }
+
+    public int getEnemyLineCount() {
+        return enemyLineCount;
+    }
+
+    public Position getCollisions() {
+        return collision;
+    }
+
+    public void setCollision(Position collision) {
+        this.collision = collision;
+    }
+
+    public Position getShipCollision() {
+        return shipCollision;
+    }
+
+    public void setShipCollision(Position shipCollision) {
+        this.shipCollision = shipCollision;
+    }
+
+    public long getLastShotTime() {
+        return lastShotTime;
+    }
+
+    public void setLastShotTime(long lastShotTime) {
+        this.lastShotTime = lastShotTime;
+    }
+
+    public double getCooldownPercent() {
+        return cooldownPercent;
+    }
+
+    public void setCooldownPercent(double cooldownPercent) {
+        this.cooldownPercent = cooldownPercent;
+    }
+
+    public boolean isShipHit() {
+        return shipHit;
+    }
+
+    public void setShipHit(boolean shipHit) {
+        this.shipHit = shipHit;
+    }
+}

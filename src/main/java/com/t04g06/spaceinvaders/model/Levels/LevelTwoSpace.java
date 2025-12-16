@@ -15,6 +15,7 @@ public class LevelTwoSpace implements EnemyLevelSpace {
     private final List<Bullet> bullets = new ArrayList<>();
     private final List<Enemy> enemies = new ArrayList<>();
     private Position collision = new Position(0,0);
+    private Position shipCollision = new Position(0, 0);
 
     private long lastShotTime = 0;
     private double cooldownPercent = 1.0;
@@ -45,7 +46,7 @@ public class LevelTwoSpace implements EnemyLevelSpace {
         EnemyType type = lineTypes[linesAdded];
 
         for (int i = 0; i < enemyCount; i++) {
-            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10));
+            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10, 70));
         }
     }
 
@@ -88,6 +89,14 @@ public class LevelTwoSpace implements EnemyLevelSpace {
 
     public void setCollision(Position collision) {
         this.collision = collision;
+    }
+
+    public Position getShipCollision() {
+        return shipCollision;
+    }
+
+    public void setShipCollision(Position shipCollision) {
+        this.shipCollision = shipCollision;
     }
 
     public long getLastShotTime() {
