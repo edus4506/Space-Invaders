@@ -8,7 +8,7 @@ import com.t04g06.spaceinvaders.view.ScreenView;
 public class InBetweenOneTwoScreen implements ScreenView {
     @Override
     public void draw(TextGraphics graphics, int width, int height){
-        new ImageCreator("/default_pack/in_between_one_two.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/overlay/in_between_one_two.png", "centro", graphics, width, height);
 
         graphics.setBackgroundColor(new TextColor.RGB(188, 205, 186));
         graphics.setForegroundColor(new TextColor.RGB(12, 10, 10));

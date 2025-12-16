@@ -9,7 +9,7 @@ public class PauseScreen implements ScreenView {
 
     @Override
     public void draw(TextGraphics graphics, int width, int height) {
-        new ImageCreator("/default_pack/pause_background.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/overlay/pause_background.png", "centro", graphics, width, height);
 
         String[] options = {
                 "Press SPACE to continue",

@@ -12,7 +12,7 @@ public class LevelThreeScreen extends ScreenViewAbstractLevel<LevelThreeSpace> {
 
     @Override
     protected void drawBackground(TextGraphics graphics, int width, int height) {
-        new ImageCreator("/default_pack/level_three_background.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/background/level/level_three_background.png", "centro", graphics, width, height);
     }
 
     @Override

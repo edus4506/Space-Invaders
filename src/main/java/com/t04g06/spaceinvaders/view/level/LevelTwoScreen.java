@@ -12,7 +12,7 @@ public class LevelTwoScreen extends ScreenViewAbstractLevel<LevelTwoSpace> {
 
     @Override
     protected void drawBackground(TextGraphics graphics, int width, int height) {
-        new ImageCreator("/default_pack/level_two_background.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/background/level/level_two_background.png", "centro", graphics, width, height);
     }
 
     @Override

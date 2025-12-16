@@ -42,12 +42,12 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
 
     protected void drawScore(int score, TextGraphics graphics) {
         String s = String.format("%02d", score);
-        new ImageCreator("/default_pack/numbers/" + s.charAt(0) + ".png", new Position(29, 2), graphics);
-        new ImageCreator("/default_pack/numbers/" + s.charAt(1) + ".png", new Position(33, 2), graphics);
+        new ImageCreator("/default_pack/game/numbers/" + s.charAt(0) + ".png", new Position(29, 2), graphics);
+        new ImageCreator("/default_pack/game/numbers/" + s.charAt(1) + ".png", new Position(33, 2), graphics);
     }
 
     protected void drawHeart(int health, TextGraphics graphics) {
-        for (int i = 0; i < health; i++) new ImageCreator("/default_pack/heart.png", new Position(118 - i * 9, 1), graphics);
+        for (int i = 0; i < health; i++) new ImageCreator("/default_pack/game/heart.png", new Position(118 - i * 9, 1), graphics);
     }
 
     protected void drawEnemies(List<Enemy> enemies, TextGraphics graphics) {
@@ -90,11 +90,11 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
     }
 
     protected void drawCollision(Position collision, TextGraphics graphics) {
-        if (collision.y() != 0) new ImageCreator("/default_pack/collision.png", collision, graphics);
+        if (collision.y() != 0) new ImageCreator("/default_pack/game/enemy_collision.png", collision, graphics);
     }
 
     protected void drawShipCollision(Position collision, TextGraphics graphics) {
-        if (collision.y() != 0) new ImageCreator("/default_pack/ship_collision.png", collision, graphics);
+        if (collision.y() != 0) new ImageCreator("/default_pack/game/ship_collision.png", collision, graphics);
     }
 
     protected abstract void drawBackground(TextGraphics graphics, int width, int height);

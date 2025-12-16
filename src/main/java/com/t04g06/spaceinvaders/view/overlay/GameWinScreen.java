@@ -7,6 +7,6 @@ import com.t04g06.spaceinvaders.view.ScreenView;
 public class GameWinScreen implements ScreenView {
     @Override
     public void draw(TextGraphics graphics, int width, int height){
-        new ImageCreator("/default_pack/game_win.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/overlay/game_win.png", "centro", graphics, width, height);
     }
 }

@@ -13,7 +13,7 @@ public class LevelBossScreen extends ScreenViewAbstractLevel<LevelBossSpace> {
 
     @Override
     protected void drawBackground(TextGraphics graphics, int width, int height) {
-        new ImageCreator("/default_pack/boss_background.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/background/level/boss_background.png", "centro", graphics, width, height);
     }
 
     @Override
@@ -25,7 +25,7 @@ public class LevelBossScreen extends ScreenViewAbstractLevel<LevelBossSpace> {
     protected void drawBossBar(List<Enemy> enemies, TextGraphics graphics) {
         for (Enemy e : enemies){
             if (e instanceof BossEnemy){
-                new ImageCreator("/default_pack/boss_bar/boss_bar_" + (e.getHp()/3+1) + ".png", new Position(43, 13), graphics);
+                new ImageCreator("/default_pack/game/boss_bar/boss_bar_" + (e.getHp()/3+1) + ".png", new Position(43, 13), graphics);
             }
         }
     }

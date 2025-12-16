@@ -9,7 +9,7 @@ public class InstructionsScreen implements ScreenView {
 
     @Override
     public void draw(TextGraphics graphics, int width, int height) {
-        new ImageCreator("/default_pack/instructions.png", "centro", graphics, width, height);
+        new ImageCreator("/default_pack/background/instructions.png", "centro", graphics, width, height);
         String[] options = {
                 "Use A / D or Arrow Keys to move the ship",
                 "Press SPACE to shoot",

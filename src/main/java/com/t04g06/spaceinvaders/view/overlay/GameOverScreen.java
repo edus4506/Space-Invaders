@@ -9,8 +9,8 @@ import com.t04g06.spaceinvaders.view.ScreenView;
 public class GameOverScreen implements ScreenView {
     @Override
     public void draw(TextGraphics graphics, int width, int height) {
-        new ImageCreator("/default_pack/gameOver.png", new Position(43, 20), graphics);
-        new ImageCreator("/default_pack/gameOver_textBox.png", new Position(45, 50), graphics);
+        new ImageCreator("/default_pack/overlay/game_over.png", new Position(43, 20), graphics);
+        new ImageCreator("/default_pack/overlay/game_over_text_box.png", new Position(45, 50), graphics);
 
         String[] options = {
                 "Press R to restart",
