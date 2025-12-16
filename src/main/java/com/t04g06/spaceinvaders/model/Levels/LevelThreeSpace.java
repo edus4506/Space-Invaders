@@ -36,7 +36,7 @@ public class LevelThreeSpace implements EnemyLevelSpace {
     public LevelThreeSpace(int terminalWidth, int terminalHeight){
         this.width = terminalWidth;
         this.height = terminalHeight;
-        this.ship = new Ship(width / 2, height - 7, 1);
+        this.ship = new Ship(width / 2, height - 7, 3);
     }
 
     public void createEnemyLine(int linesAdded){
@@ -47,7 +47,7 @@ public class LevelThreeSpace implements EnemyLevelSpace {
         EnemyType type = lineTypes[linesAdded];
 
         for (int i = 0; i < enemyCount; i++) {
-            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10, 50));
+            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10, 70));
         }
     }
 

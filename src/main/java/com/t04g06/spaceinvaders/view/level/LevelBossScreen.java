@@ -16,6 +16,19 @@ public class LevelBossScreen extends ScreenViewAbstractLevel<LevelBossSpace> {
     }
 
     @Override
+    protected void drawEnemies(List<Enemy> enemies, TextGraphics graphics) {
+        super.drawEnemies(enemies, graphics);
+        if (!enemies.isEmpty()) {
+            Enemy boss = enemies.getFirst();
+            drawBossBar(boss.getHp(), graphics);
+        }
+    }
+
+    protected void drawBossBar(int hp, TextGraphics graphics) {
+        new ImageCreator("/default_pack/boss_bar/boss_bar_" + (hp/2+1) + ".png", new Position(43, 13), graphics);
+    }
+
+    @Override
     protected Ship getShip(LevelBossSpace model) {
         return model.getShip();
     }

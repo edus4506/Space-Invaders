@@ -1,6 +1,5 @@
 package com.t04g06.spaceinvaders.view.level;
 
-import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.Levels.LevelOneSpace;

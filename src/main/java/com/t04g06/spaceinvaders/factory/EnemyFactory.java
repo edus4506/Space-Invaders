@@ -23,7 +23,9 @@ public class EnemyFactory {
                 e3.setMoveDelay(moveDelay);
                 return e3;
             case BOSS:
-                return new BossEnemy(x, y);
+                Enemy e4 = new BossEnemy(x, y);
+                e4.setMoveDelay(moveDelay);
+                return e4;
             default: throw new IllegalArgumentException("Unknown enemy type: " + type);
         }
     }
