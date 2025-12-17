@@ -5,7 +5,7 @@ import com.t04g06.spaceinvaders.model.Enemy;
 
 public class BossEnemy extends Enemy {
     public BossEnemy(int x, int y) {
-        super(x, y, 200);
+        super(x, y, 209);
     }
 
     @Override

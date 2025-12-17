@@ -25,7 +25,10 @@ public class LevelBossScreen extends ScreenViewAbstractLevel<LevelBossSpace> {
     protected void drawBossBar(List<Enemy> enemies, TextGraphics graphics) {
         for (Enemy e : enemies){
             if (e instanceof BossEnemy){
-                new ImageCreator("/default_pack/game/boss_bar/boss_bar_" + (e.getHp()/10+1) + ".png", new Position(43, 13), graphics);
+                new ImageCreator("/default_pack/game/boss_bar/boss_bar_" + (e.getHp()/11+2) + ".png", new Position(43, 13), graphics);
+                if(e.getHp() == 0){
+                    new ImageCreator("/default_pack/game/boss_bar/boss_bar_1.png", new Position(43, 13), graphics);
+                }
             }
         }
     }
