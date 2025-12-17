@@ -21,4 +21,8 @@ public interface EnemyLevelSpace extends LevelSpace {
     boolean isShipHit();
 
     void setShipHit(boolean shipHit);
+
+    public long getEnemyMoveDelayModifier();
+
+    public void setEnemyMoveDelayModifier(long delay);
 }

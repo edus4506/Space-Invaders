@@ -15,7 +15,8 @@ public class ClassicLineMovement implements EnemyMovementStrategy {
 
         long now = System.currentTimeMillis();
         Enemy ref = enemies.getFirst();
-        if (now - ref.getLastMove() < ref.getMoveDelay()) return;
+        long effectiveDelay = 100 + space.getEnemyMoveDelayModifier();
+        if (now - ref.getLastMove() < effectiveDelay) return;
         ref.setLastMove(now);
 
         int minX = Integer.MAX_VALUE;

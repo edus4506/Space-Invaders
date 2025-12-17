@@ -16,6 +16,7 @@ public class LevelTwoSpace implements EnemyLevelSpace {
     private final List<Enemy> enemies = new ArrayList<>();
     private Position collision = new Position(0,0);
     private Position shipCollision = new Position(0, 0);
+    private long enemyMoveDelayModifier = 0;
 
     private long lastShotTime = 0;
     private double cooldownPercent = 1.0;
@@ -121,5 +122,13 @@ public class LevelTwoSpace implements EnemyLevelSpace {
 
     public void setShipHit(boolean shipHit) {
         this.shipHit = shipHit;
+    }
+
+    public long getEnemyMoveDelayModifier() {
+        return enemyMoveDelayModifier;
+    }
+
+    public void setEnemyMoveDelayModifier(long delay) {
+        this.enemyMoveDelayModifier = delay;
     }
 }

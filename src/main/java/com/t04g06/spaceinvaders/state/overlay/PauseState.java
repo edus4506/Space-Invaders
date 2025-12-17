@@ -8,6 +8,7 @@ import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.command.Command;
 import com.t04g06.spaceinvaders.command.InputHandler;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
+import com.t04g06.spaceinvaders.factory.GameStateFactory;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.state.StateType;
@@ -27,8 +28,14 @@ public class PauseState implements GameState {
         input.bind('Q', CommandFactory.quitgame());
         input.bind('m', CommandFactory.menu(game));
         input.bind('M', CommandFactory.menu(game));
-        input.bind('r', CommandFactory.restartgame(game));
-        input.bind('R', CommandFactory.restartgame(game));
+        input.bind('r', () -> {
+            GameStateFactory.getPowerUpManager().clear();
+            game.changeState(StateType.LEVELONE, true);
+        });
+        input.bind('R', () -> {
+            GameStateFactory.getPowerUpManager().clear();
+            game.changeState(StateType.LEVELONE, true);
+        });
         input.bind(' ', CommandFactory.continuegame(game));
     }
 

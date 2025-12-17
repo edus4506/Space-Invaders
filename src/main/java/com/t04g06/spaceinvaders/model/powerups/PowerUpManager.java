@@ -2,6 +2,7 @@ package com.t04g06.spaceinvaders.model.powerups;
 
 import com.t04g06.spaceinvaders.factory.PowerUpFactory;
 import com.t04g06.spaceinvaders.model.Enemy;
+import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 import com.t04g06.spaceinvaders.model.Ship;
 
 import java.util.ArrayList;
@@ -23,13 +24,18 @@ public class PowerUpManager {
         pendingChoice = null;
     }
 
-    public void applyAll(Ship ship, List<Enemy> enemies) {
+    public void applyAll(Ship ship, EnemyLevelSpace space) {
         for (PowerUpType type : unlocked) {
-            PowerUpFactory.create(type).apply(ship, enemies);
+            PowerUpFactory.create(type).apply(ship, space);
         }
     }
 
     public List<PowerUpType> getUnlocked() {
         return unlocked;
+    }
+
+    public void clear() {
+        unlocked.clear();
+        pendingChoice = null;
     }
 }

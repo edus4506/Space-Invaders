@@ -1,6 +1,8 @@
 package com.t04g06.spaceinvaders.model.powerups;
 
 import com.t04g06.spaceinvaders.model.Enemy;
+import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.Levels.LevelThreeSpace;
 import com.t04g06.spaceinvaders.model.Ship;
 import java.util.List;
 
@@ -12,10 +14,13 @@ public class EnemySlowDownPowerUp implements PowerUp {
         this.slowDown = slowDown;
     }
 
+    public long getSlowDown() {
+        return slowDown;
+    }
+
     @Override
-    public void apply(Ship ship, List<Enemy> enemies) {
-        for (Enemy enemy : enemies) {
-            enemy.setMoveDelay(slowDown);
-        }
+    public void apply(Ship ship, EnemyLevelSpace space) {
+        long currentModifier = space.getEnemyMoveDelayModifier();
+        space.setEnemyMoveDelayModifier(currentModifier + slowDown);
     }
 }

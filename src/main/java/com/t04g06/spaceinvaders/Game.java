@@ -71,7 +71,8 @@ public class Game {
             state = states.get(newState);
         }
 
-        if (state instanceof LevelState levelState) {
+        if (state instanceof LevelState levelState && restart) {
+            levelState.restartLevel();
             anteriorLevelState = levelState;
         }
 

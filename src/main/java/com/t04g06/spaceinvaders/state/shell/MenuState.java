@@ -7,6 +7,7 @@ import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.command.Command;
 import com.t04g06.spaceinvaders.command.InputHandler;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
+import com.t04g06.spaceinvaders.factory.GameStateFactory;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.state.StateType;
@@ -21,7 +22,10 @@ public class MenuState implements GameState {
         this.game = game;
         this.menuScreen = menuScreen;
         this.input = new InputHandler();
-        input.bind(KeyType.Enter, CommandFactory.restartgame(game));
+        input.bind(KeyType.Enter, () -> {
+            GameStateFactory.getPowerUpManager().clear();
+            game.changeState(StateType.LEVELONE, true);
+        });
         input.bind('q', CommandFactory.quitgame());
         input.bind('Q', CommandFactory.quitgame());
         input.bind(KeyType.Escape, CommandFactory.settigs(game));

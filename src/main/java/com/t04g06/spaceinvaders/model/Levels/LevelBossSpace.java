@@ -20,6 +20,7 @@ public class LevelBossSpace implements EnemyLevelSpace {
 
     private long lastShotTime = 0;
     private double cooldownPercent = 1.0;
+    private long enemyMoveDelayModifier = 0;
 
     private final EnemyType[] lineTypes = {
             EnemyType.TANK,
@@ -127,5 +128,13 @@ public class LevelBossSpace implements EnemyLevelSpace {
 
     public void setShipHit(boolean shipHit) {
         this.shipHit = shipHit;
+    }
+
+    public long getEnemyMoveDelayModifier() {
+        return enemyMoveDelayModifier;
+    }
+
+    public void setEnemyMoveDelayModifier(long delay) {
+        this.enemyMoveDelayModifier = delay;
     }
 }
