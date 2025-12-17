@@ -23,8 +23,10 @@ public class LevelOneSpace implements EnemyLevelSpace {
 
     private final EnemyType[] lineTypes = {
             EnemyType.BASIC,
+            EnemyType.BASIC,
+            EnemyType.BASIC
     };
-    private final int enemyCount = 1;
+    private final int enemyCount = 7;
     private final int enemyLineCount = lineTypes.length;
 
     private boolean shipHit = false;
