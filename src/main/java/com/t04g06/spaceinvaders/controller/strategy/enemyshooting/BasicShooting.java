@@ -8,13 +8,10 @@ import java.util.Random;
 
 public class BasicShooting implements EnemyShootingStrategy{
     private final Random rng = new Random();
-    private final int chance;
-    private final long cooldownMs;
+    private final int chance = 1;
+    private final long cooldownMs = 900;
 
-    public BasicShooting(int chance, long cooldownMs) {
-        this.chance = chance;
-        this.cooldownMs = cooldownMs;
-    }
+    public BasicShooting(){}
 
     @Override
     public void tryShoot(Enemy enemy, EnemyLevelSpace space, long now){

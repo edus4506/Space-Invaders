@@ -1,6 +1,7 @@
 package com.t04g06.spaceinvaders.factory;
 
 import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.BasicShooting;
+import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.BossShooting;
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.EnemyTypes.*;
 
@@ -19,12 +20,12 @@ public class EnemyFactory {
                 return e2;
             case SHOOTER:
                 Enemy e3 = new ShooterEnemy(x, y);
-                e3.setShootingStrategy(new BasicShooting(1,900));
+                e3.setShootingStrategy(new BasicShooting());
                 e3.setMoveDelay(moveDelay);
                 return e3;
             case BOSS:
                 Enemy e4 = new BossEnemy(x, y);
-                e4.setShootingStrategy(new BasicShooting(30,500));
+                e4.setShootingStrategy(new BossShooting());
                 e4.setMoveDelay(moveDelay);
                 return e4;
             default: throw new IllegalArgumentException("Unknown enemy type: " + type);
