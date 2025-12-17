@@ -66,8 +66,8 @@ public class LevelBossState implements GameState, LevelState {
         levelBossSpace.getBullets().clear();
         levelBossSpace.getEnemies().clear();
         wave = 0;
-        movingLeft = true;
-        currentY = 15;
+        movingLeft = false;
+        currentY = 22;
         newLine = true;
         levelBossSpace.setLastShotTime(0);
         levelBossSpace.setCooldownPercent(0.0);

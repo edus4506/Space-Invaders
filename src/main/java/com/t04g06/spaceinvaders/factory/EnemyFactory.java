@@ -24,6 +24,7 @@ public class EnemyFactory {
                 return e3;
             case BOSS:
                 Enemy e4 = new BossEnemy(x, y);
+                e4.setShootingStrategy(new BasicShooting(30,500));
                 e4.setMoveDelay(moveDelay);
                 return e4;
             default: throw new IllegalArgumentException("Unknown enemy type: " + type);
