@@ -7,7 +7,7 @@ import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 public class EnemyLineController {
 
     private final EnemyController enemyController = new EnemyController();
-    private EnemyMovementStrategy movementStrategy;
+    private final EnemyMovementStrategy movementStrategy;
 
     public EnemyLineController(EnemyMovementStrategy movementStrategy) {
         this.movementStrategy = movementStrategy;

@@ -52,7 +52,7 @@ public class LevelBossSpace implements EnemyLevelSpace {
             else if (linesAdded == 1) enemies.add(EnemyFactory.createEnemy(type, startX + i * 12 + (enemies.size()-1)*6, 20, 60));
 
             else enemies.add(EnemyFactory.createEnemy(type,
-                        enemies.stream().filter(e -> e instanceof BossEnemy).findFirst().get().getPosition().x() - 24 + i * 12,
+                        enemies.stream().filter(e -> e instanceof BossEnemy).findFirst().get().getPosition().x() - 21 + i * 12,
                         20,
                         60));
         }

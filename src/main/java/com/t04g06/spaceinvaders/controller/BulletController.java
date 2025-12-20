@@ -61,8 +61,8 @@ public class BulletController {
             int x = e.getPosition().x() - 3;
             int y = e.getPosition().y();
 
-            return b.getPosition().x() >= x &&
-                    b.getPosition().x() <= x + 12 &&
+            return b.getPosition().x() >= x + 2 &&
+                    b.getPosition().x() <= x + 16 &&
                     b.getPosition().y() >= y &&
                     b.getPosition().y() <= y + 7;
         }
