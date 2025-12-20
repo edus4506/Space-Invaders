@@ -18,6 +18,7 @@ import com.t04g06.spaceinvaders.state.LevelState;
 import com.t04g06.spaceinvaders.state.StateType;
 import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 import com.t04g06.spaceinvaders.command.*;
+import com.t04g06.spaceinvaders.view.hud.HudObserver;
 
 public class LevelThreeState implements GameState, LevelState {
 
@@ -29,6 +30,8 @@ public class LevelThreeState implements GameState, LevelState {
     private final EnemyLineController enemyController;
     private final BulletController bulletController;
     private final PowerUpManager powerUpManager;
+
+    private HudObserver hudObserver;
 
     private final InputHandler input;
 
@@ -47,6 +50,8 @@ public class LevelThreeState implements GameState, LevelState {
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
         this.bulletController = new BulletController();
 
+        this.hudObserver = new HudObserver();
+        levelThreeSpace.getShip().addObserver(hudObserver);
 
         this.input = new InputHandler();
         input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelThreeSpace));
