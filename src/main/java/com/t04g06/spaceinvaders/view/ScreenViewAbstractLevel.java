@@ -3,6 +3,7 @@ package com.t04g06.spaceinvaders.view;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
 
 import java.util.List;
@@ -52,7 +53,51 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
 
     protected void drawEnemies(List<Enemy> enemies, TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
-        for (Enemy enemy : enemies) enemy.draw(graphics);
+        for (Enemy enemy : enemies) {
+            int x = enemy.getPosition().x();
+            int y = enemy.getPosition().y();
+
+            EnemyType type = enemy.getType();
+
+            switch (type) {
+                case BASIC -> {
+                    graphics.putString(x + 2, y, "███");
+                    graphics.putString(x, y + 1, "█  █  █");
+                    graphics.putString(x, y + 2, "███ ███");
+                    graphics.putString(x + 2, y + 3, "█ █");
+                }
+                case SHOOTER -> {
+                    graphics.putString(x + 2, y, "███");
+                    graphics.putString(x, y + 1, "█ █ █ █");
+                    graphics.putString(x, y + 2, "███ ███");
+                    graphics.putString(x, y + 3, "█ █ █ █");
+                }
+                case TANK -> {
+                    if(enemy.getHp() >= 2){
+                        graphics.putString(x + 1, y,     "█   █");
+                        graphics.putString(x + 2, y + 1,     "███");
+                        graphics.putString(x, y + 2,     "██   ██");
+                        graphics.putString(x + 2, y + 3, "███");
+                    }
+                    else{
+                        graphics.putString(x + 1, y,     "   ");
+                        graphics.putString(x + 2, y + 1,     "███");
+                        graphics.putString(x, y + 2,     " █   █");
+                        graphics.putString(x + 2, y + 3, "█ █");
+                    }
+                }
+                case BOSS -> {
+                    graphics.putString(x + 2, y,     "█████████");
+                    graphics.putString(x + 1, y + 1, "███████████");
+                    graphics.putString(x,     y + 2, "████ ███ ████");
+                    graphics.putString(x,     y + 3, "████ ███ ████");
+                    graphics.putString(x,     y + 4, "█████████████");
+                    graphics.putString(x, y + 5, "█ ███   ███ █");
+                    graphics.putString(x, y + 6, "█ ███   ███ █");
+                    graphics.putString(x + 1, y + 7, "█  █   █  █");
+                }
+            }
+        }
     }
 
     protected void drawBullets(List<Bullet> bullets, TextGraphics graphics) {
@@ -66,7 +111,7 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
                     graphics.putString(x - 1, y, "v");
                     graphics.putString(x + 1, y, "v");
                 } else {
-                    graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT);
+                    graphics.setForegroundColor(TextColor.ANSI.BLUE_BRIGHT);
                     int x = bullet.getPosition().x();
                     int y = bullet.getPosition().y();
                     graphics.putString(x, y, "^");
