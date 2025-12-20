@@ -12,24 +12,19 @@ public class GameOverScreen implements ScreenView {
         new ImageCreator("/default_pack/overlay/game_over.png", new Position(43, 20), graphics);
         new ImageCreator("/default_pack/overlay/game_over_text_box.png", "centro", graphics, width, height);
 
-        String[] options = {
+        graphics.setForegroundColor(new TextColor.RGB(255, 255, 255));
+        graphics.setBackgroundColor(new TextColor.RGB(255, 165, 0));
+
+        String[] text = {
                 "Press R to restart",
+                "", "",
                 "Press M to return to Menu",
+                "", "",
                 "Press Q to leave"
         };
 
-        graphics.setForegroundColor(new TextColor.RGB(255, 255, 255));
-        graphics.setBackgroundColor(new TextColor.RGB(255, 165, 0));
-        int baseY = height / 2 + 7;
-
-        for (int i = 0; i < options.length; i++) {
-            int yText = baseY + i * 3 + 3;
-            int ySpace1 = yText + 1;
-            int ySpace2 = yText + 2;
-            int x = (width - options[i].length()) / 2;
-            graphics.putString(x, yText, options[i]);
-            graphics.putString(x, ySpace1, "");
-            graphics.putString(x, ySpace2, "");
+        for (int i = 0; i < text.length; i++) {
+            graphics.putString((width - text[i].length()) / 2, height / 2 + 10 + i, text[i]);
         }
     }
 }
