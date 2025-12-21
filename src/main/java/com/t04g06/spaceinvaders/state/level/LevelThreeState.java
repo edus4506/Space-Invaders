@@ -13,6 +13,7 @@ import com.t04g06.spaceinvaders.factory.PowerUpFactory;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.Levels.LevelThreeSpace;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
+import com.t04g06.spaceinvaders.observer.ShipDeathObserver;
 import com.t04g06.spaceinvaders.state.GameState;
 import com.t04g06.spaceinvaders.state.LevelState;
 import com.t04g06.spaceinvaders.state.StateType;
@@ -32,6 +33,7 @@ public class LevelThreeState implements GameState, LevelState {
     private final PowerUpManager powerUpManager;
 
     private HudObserver hudObserver;
+    private ShipDeathObserver shipDeathObserver;
 
     private final InputHandler input;
 
@@ -52,6 +54,9 @@ public class LevelThreeState implements GameState, LevelState {
 
         this.hudObserver = new HudObserver();
         levelThreeSpace.getShip().addObserver(hudObserver);
+
+        this.shipDeathObserver = new ShipDeathObserver(game);
+        levelThreeSpace.getShip().addObserver(shipDeathObserver);
 
         this.input = new InputHandler();
         input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelThreeSpace));
@@ -91,10 +96,6 @@ public class LevelThreeState implements GameState, LevelState {
 
         updateEnemies(game);
         bulletController.update(levelThreeSpace);
-        if (levelThreeSpace.getShip().isDead()) {
-            CommandFactory.gameover(game).execute();
-            return;
-        }
 
         gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), levelThreeSpace);
     }
