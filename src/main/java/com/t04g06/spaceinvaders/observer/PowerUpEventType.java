@@ -1,4 +1,4 @@
-package com.t04g06.spaceinvaders.model.powerups;
+package com.t04g06.spaceinvaders.observer;
 
 public enum PowerUpEventType {
     POWERUP_UNLOCKED

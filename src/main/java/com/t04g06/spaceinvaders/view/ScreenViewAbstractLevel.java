@@ -2,6 +2,7 @@ package com.t04g06.spaceinvaders.view;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
@@ -11,12 +12,12 @@ import java.util.List;
 public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
 
     @Override
-    public final void draw(TextGraphics graphics, int width, int height, T model) {
+    public final void draw(TextGraphics graphics, int width, int height, Game game, T model) {
         drawBackground(graphics, width, height);
 
         Ship ship = getShip(model);
 
-        drawShip(ship, graphics);
+        drawShip(ship, graphics, game);
         drawEnemies(getEnemies(model), graphics);
         drawBullets(getBullets(model), graphics);
         drawCooldown(ship, getCooldown(model), graphics);
@@ -25,7 +26,7 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
         clearCollision(model);
     }
 
-    protected void drawShip(Ship ship, TextGraphics graphics) {
+    protected void drawShip(Ship ship, TextGraphics graphics, Game game) {
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
         graphics.setBackgroundColor(new TextColor.RGB(12, 10, 10));
 
@@ -37,14 +38,16 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
         graphics.putString(x, y + 2, "|###|");
         graphics.putString(x, y + 3, " \\-/ ");
 
-        drawScore(ship.getScore(), graphics);
+        drawScore(game.getScore(), graphics);
         drawHeart(ship.getHealth(), graphics);
     }
 
     protected void drawScore(int score, TextGraphics graphics) {
-        String s = String.format("%02d", score);
+        String s = String.format("%04d", score);
         new ImageCreator("/default_pack/game/numbers/" + s.charAt(0) + ".png", new Position(29, 2), graphics);
         new ImageCreator("/default_pack/game/numbers/" + s.charAt(1) + ".png", new Position(33, 2), graphics);
+        new ImageCreator("/default_pack/game/numbers/" + s.charAt(2) + ".png", new Position(37, 2), graphics);
+        new ImageCreator("/default_pack/game/numbers/" + s.charAt(3) + ".png", new Position(41, 2), graphics);
     }
 
     protected void drawHeart(int health, TextGraphics graphics) {

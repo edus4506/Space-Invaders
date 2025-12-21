@@ -57,7 +57,7 @@ public class LevelTwoState implements GameState, LevelState {
 
 
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
-        this.bulletController = new BulletController();
+        this.bulletController = new BulletController(game);
 
         this.hudObserver = new HudObserver();
         levelTwoSpace.getShip().addObserver(hudObserver);
@@ -110,7 +110,7 @@ public class LevelTwoState implements GameState, LevelState {
         updateEnemies(game);
         bulletController.update(levelTwoSpace);
 
-        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), levelTwoSpace);
+        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), game, levelTwoSpace);
     }
 
     @Override

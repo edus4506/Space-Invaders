@@ -53,7 +53,7 @@ public class LevelThreeState implements GameState, LevelState {
         this.gameplayScreen = gameplayScreen;
         this.powerUpManager = powerUpManager;
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
-        this.bulletController = new BulletController();
+        this.bulletController = new BulletController(game);
 
         this.hudObserver = new HudObserver();
         levelThreeSpace.getShip().addObserver(hudObserver);
@@ -106,7 +106,7 @@ public class LevelThreeState implements GameState, LevelState {
         updateEnemies(game);
         bulletController.update(levelThreeSpace);
 
-        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), levelThreeSpace);
+        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), game, levelThreeSpace);
     }
 
     @Override

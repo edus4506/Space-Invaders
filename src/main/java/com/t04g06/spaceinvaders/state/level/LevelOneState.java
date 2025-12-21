@@ -52,7 +52,7 @@ public class LevelOneState implements GameState, LevelState {
         this.gameplayScreen = gameplayScreen;
         this.powerUpManager = powerUpManager;
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
-        this.bulletController = new BulletController();
+        this.bulletController = new BulletController(game);
 
         this.hudObserver = new HudObserver();
         levelOneSpace.getShip().addObserver(hudObserver);
@@ -105,7 +105,7 @@ public class LevelOneState implements GameState, LevelState {
         updateEnemies(game);
         bulletController.update(levelOneSpace);
 
-        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), levelOneSpace);
+        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), game, levelOneSpace);
     }
 
     @Override

@@ -16,7 +16,7 @@ public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements G
     protected final Game game;
     protected final T levelSpace;
     protected final ShipController shipController = new ShipController();
-    protected final BulletController bulletController = new BulletController();
+    protected final BulletController bulletController;
     protected final InputHandler input = new InputHandler();
 
     protected int wave = 0;
@@ -27,6 +27,7 @@ public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements G
     protected AbstractLevelState(Game game, T levelSpace) {
         this.game = game;
         this.levelSpace = levelSpace;
+        this.bulletController = new BulletController(game);
 
         bindCommonInputs();
     }

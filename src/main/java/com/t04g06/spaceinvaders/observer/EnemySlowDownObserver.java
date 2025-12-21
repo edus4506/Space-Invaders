@@ -1,8 +1,6 @@
 package com.t04g06.spaceinvaders.observer;
 
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
-import com.t04g06.spaceinvaders.model.powerups.PowerUpEvent;
-import com.t04g06.spaceinvaders.model.powerups.PowerUpEventType;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpType;
 
 public class EnemySlowDownObserver implements Observer<PowerUpEvent> {

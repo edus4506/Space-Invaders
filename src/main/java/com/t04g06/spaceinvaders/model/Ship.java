@@ -16,7 +16,6 @@ public class Ship implements Subject<ShipEvent> {
 
     private Position position;
     private final Position initialPosition;
-    private int score;
     private int health;
     private int maxHealth;
     private final int defaultShotCooldown = 1000;
@@ -29,7 +28,6 @@ public class Ship implements Subject<ShipEvent> {
         this.initialPosition = new Position(x, y);
         this.health = health;
         this.maxHealth = health;
-        this.score = 0;
         this.shotCooldown = defaultShotCooldown;
         this.shootingStrategy = new SingleShotStrategy();
     }
@@ -40,14 +38,6 @@ public class Ship implements Subject<ShipEvent> {
 
     public void setPosition(Position position) {
         this.position = position;
-    }
-
-    public int getScore() {
-        return score;
-    }
-
-    public void setScore(int amount) {
-        this.score += amount;
     }
 
     public int getHealth() {
@@ -110,7 +100,6 @@ public class Ship implements Subject<ShipEvent> {
     public void reset() {
         this.position = new Position(initialPosition.x(), initialPosition.y());
         this.health = maxHealth;
-        this.score = 0;
         this.shotCooldown = defaultShotCooldown;
 
         notifyObservers(new ShipEvent(ShipEventType.HEALTH_CHANGED, health));

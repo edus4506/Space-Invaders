@@ -4,6 +4,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
 
+import com.t04g06.spaceinvaders.model.Ship;
 import com.t04g06.spaceinvaders.state.*;
 import com.t04g06.spaceinvaders.utils.TerminalCreator;
 import com.t04g06.spaceinvaders.factory.GameStateFactory;
@@ -20,6 +21,7 @@ public class Game {
     public final Map<StateType, GameState> states;
     private GameState currentState;
     private LevelState anteriorLevelState = null;
+    private int score = 0;
 
     public Game() {
 
@@ -87,6 +89,18 @@ public class Game {
 
     public int getTerminalHeight() {
         return terminalHeight;
+    }
+
+    public void addScore(int amount) {
+        score += amount;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public void resetScore() {
+        score = 0;
     }
 
     public LevelState getAnteriorLevelState() {

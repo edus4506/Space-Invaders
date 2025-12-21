@@ -1,6 +1,8 @@
 package com.t04g06.spaceinvaders.model.powerups;
 
 import com.t04g06.spaceinvaders.observer.Observer;
+import com.t04g06.spaceinvaders.observer.PowerUpEvent;
+import com.t04g06.spaceinvaders.observer.PowerUpEventType;
 import com.t04g06.spaceinvaders.observer.Subject;
 
 import java.util.ArrayList;
