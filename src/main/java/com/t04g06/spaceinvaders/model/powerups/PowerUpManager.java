@@ -1,12 +1,6 @@
 package com.t04g06.spaceinvaders.model.powerups;
 
-import com.t04g06.spaceinvaders.factory.PowerUpFactory;
-import com.t04g06.spaceinvaders.model.Enemy;
-import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
-import com.t04g06.spaceinvaders.model.Ship;
 import com.t04g06.spaceinvaders.observer.Observer;
-import com.t04g06.spaceinvaders.observer.PowerUpEvent;
-import com.t04g06.spaceinvaders.observer.PowerUpEventType;
 import com.t04g06.spaceinvaders.observer.Subject;
 
 import java.util.ArrayList;
@@ -26,6 +20,9 @@ public class PowerUpManager implements Subject<PowerUpEvent> {
         if (pendingChoice != null && !unlocked.contains(pendingChoice)) {
             unlocked.add(pendingChoice);
             notifyObservers(new PowerUpEvent(PowerUpEventType.POWERUP_UNLOCKED, pendingChoice));
+
+            PowerUpEvent event = new PowerUpEvent(PowerUpEventType.POWERUP_UNLOCKED, pendingChoice);
+            notifyObservers(event);
         }
         pendingChoice = null;
     }

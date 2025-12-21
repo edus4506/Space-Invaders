@@ -15,6 +15,7 @@ import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.powerups.PowerUp;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.model.Levels.LevelTwoSpace;
+import com.t04g06.spaceinvaders.observer.EnemySlowDownObserver;
 import com.t04g06.spaceinvaders.observer.ShipDeathObserver;
 import com.t04g06.spaceinvaders.observer.ShipPowerUpObserver;
 import com.t04g06.spaceinvaders.state.GameState;
@@ -66,6 +67,9 @@ public class LevelTwoState implements GameState, LevelState {
 
         powerUpObserver = new ShipPowerUpObserver(levelTwoSpace.getShip(), levelTwoSpace);
         powerUpManager.addObserver(powerUpObserver);
+
+        EnemySlowDownObserver enemySlowDownObserver = new EnemySlowDownObserver(levelTwoSpace);
+        powerUpManager.addObserver(enemySlowDownObserver);
 
         this.input = new InputHandler();
         input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelTwoSpace));

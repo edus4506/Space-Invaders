@@ -4,6 +4,8 @@ import com.t04g06.spaceinvaders.factory.PowerUpFactory;
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 import com.t04g06.spaceinvaders.model.Ship;
 import com.t04g06.spaceinvaders.model.powerups.PowerUp;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpEvent;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpEventType;
 
 public class ShipPowerUpObserver implements Observer<PowerUpEvent> {
 
