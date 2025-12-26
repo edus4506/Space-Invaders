@@ -2,7 +2,7 @@ package com.t04g06.spaceinvaders.model;
 
 import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.EnemyShootingStrategy;
 import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.NoShooting;
-import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
+import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 
 public abstract class Enemy {
 

@@ -1,7 +1,7 @@
 package com.t04g06.spaceinvaders.controller.strategy.enemyshooting;
 
 import com.t04g06.spaceinvaders.model.Enemy;
-import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
+import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 import com.t04g06.spaceinvaders.model.Position;
 import org.junit.jupiter.api.Test;
 

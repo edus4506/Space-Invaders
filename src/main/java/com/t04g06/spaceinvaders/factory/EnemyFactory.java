@@ -3,7 +3,7 @@ package com.t04g06.spaceinvaders.factory;
 import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.BasicShooting;
 import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.BossShooting;
 import com.t04g06.spaceinvaders.model.Enemy;
-import com.t04g06.spaceinvaders.model.EnemyTypes.*;
+import com.t04g06.spaceinvaders.model.enemytypes.*;
 
 
 public class EnemyFactory {

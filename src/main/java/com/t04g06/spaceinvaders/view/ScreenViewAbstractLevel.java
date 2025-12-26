@@ -4,7 +4,7 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.model.*;
-import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
+import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
 
 import java.util.List;

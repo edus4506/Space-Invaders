@@ -13,7 +13,7 @@ import com.t04g06.spaceinvaders.controller.strategy.movement.ClassicLineMovement
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
-import com.t04g06.spaceinvaders.model.Levels.LevelTwoSpace;
+import com.t04g06.spaceinvaders.model.levels.LevelTwoSpace;
 import com.t04g06.spaceinvaders.model.observer.EnemySlowDownObserver;
 import com.t04g06.spaceinvaders.model.observer.ShipDeathObserver;
 import com.t04g06.spaceinvaders.model.observer.ShipPowerUpObserver;

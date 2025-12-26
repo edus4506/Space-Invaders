@@ -1,4 +1,4 @@
-package com.t04g06.spaceinvaders.model.EnemyTypes;
+package com.t04g06.spaceinvaders.model.enemytypes;
 
 public enum EnemyType {
     BASIC(10),
