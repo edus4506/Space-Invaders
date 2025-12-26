@@ -24,6 +24,7 @@ public class MenuState implements GameState {
         this.input = new InputHandler();
         input.bind(KeyType.Enter, () -> {
             GameStateFactory.getPowerUpManager().clear();
+            game.resetScore();
             game.changeState(StateType.LEVELONE, true);
         });
         input.bind('q', CommandFactory.quitgame());

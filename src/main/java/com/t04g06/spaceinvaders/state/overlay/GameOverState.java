@@ -27,10 +27,12 @@ public class GameOverState implements GameState {
         input.bind('M', CommandFactory.menu(game));
         input.bind('r', () -> {
             GameStateFactory.getPowerUpManager().clear();
+            game.resetScore();
             game.changeState(StateType.LEVELONE, true);
         });
         input.bind('R', () -> {
             GameStateFactory.getPowerUpManager().clear();
+            game.resetScore();
             game.changeState(StateType.LEVELONE, true);
         });
         input.bind('q', CommandFactory.quitgame());
