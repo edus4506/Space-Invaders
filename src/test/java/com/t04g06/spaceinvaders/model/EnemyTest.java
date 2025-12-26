@@ -1,59 +1,92 @@
 package com.t04g06.spaceinvaders.model;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.BeforeEach;
+import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.EnemyShootingStrategy;
+import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.NoShooting;
+import com.t04g06.spaceinvaders.model.EnemyTypes.EnemyType;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class EnemyTest {
 
-
-    private Enemy enemy;
-
-    @BeforeEach
-    void setUp() {
-        enemy = new Enemy(5, 5);
+    static class TestEnemy extends Enemy {
+        TestEnemy(int x, int y, EnemyType type, int hp) {
+            super(x, y, type, hp);
+        }
     }
 
     @Test
-    void testInitialPosition() {
-        Position pos = enemy.getPosition();
-        assertEquals(5, pos.x());
-        assertEquals(5, pos.y());
+    void constructor_setsPositionTypeHp_andDefaults() {
+        Enemy e = new TestEnemy(3, 4, EnemyType.BASIC, 2);
+
+        assertEquals(3, e.getPosition().x());
+        assertEquals(4, e.getPosition().y());
+        assertEquals(EnemyType.BASIC, e.getType());
+        assertEquals(2, e.getHp());
+        assertEquals(0, e.getLastMove());
+        assertEquals(0, e.getLastShotTime());
+        assertTrue(e.getShootingStrategy() instanceof NoShooting);
+        assertFalse(e.isDead());
     }
 
     @Test
-    void testMoveLeft() {
-        enemy.moveLeft();
-        Position pos = enemy.getPosition();
-        assertEquals(4, pos.x());
-        assertEquals(5, pos.y());
+    void setPosition_updatesPosition() {
+        Enemy e = new TestEnemy(0, 0, EnemyType.BASIC, 1);
+
+        e.setPosition(new Position(9, 8));
+        assertEquals(9, e.getPosition().x());
+        assertEquals(8, e.getPosition().y());
     }
 
     @Test
-    void testMoveRight() {
-        enemy.moveRight();
-        Position pos = enemy.getPosition();
-        assertEquals(6, pos.x());
-        assertEquals(5, pos.y());
+    void setMoveDelay_setsMoveDelay() {
+        Enemy e = new TestEnemy(0, 0, EnemyType.BASIC, 1);
+
+        e.setMoveDelay(123L);
+        assertEquals(123L, e.getMoveDelay());
     }
 
     @Test
-    void testMoveDown() {
-        enemy.moveDown();
-        Position pos = enemy.getPosition();
-        assertEquals(5, pos.x());
-        assertEquals(15, pos.y());
+    void setLastMove_setsLastMove() {
+        Enemy e = new TestEnemy(0, 0, EnemyType.BASIC, 1);
+
+        e.setLastMove(999L);
+        assertEquals(999L, e.getLastMove());
     }
 
     @Test
-    void testMultipleMoves() {
-        enemy.moveLeft();
-        enemy.moveRight();
-        enemy.moveDown();
-        Position pos = enemy.getPosition();
-        assertEquals(5, pos.x());
-        assertEquals(15, pos.y());
+    void setLastShotTime_setsLastShotTime() {
+        Enemy e = new TestEnemy(0, 0, EnemyType.BASIC, 1);
+
+        e.setLastShotTime(456L);
+        assertEquals(456L, e.getLastShotTime());
     }
 
+    @Test
+    void takeDamage_reducesHp_andDeathIsHpLessOrEqualZero() {
+        Enemy e = new TestEnemy(0, 0, EnemyType.BASIC, 1);
+
+        e.takeDamage(1);
+        assertEquals(0, e.getHp());
+        assertTrue(e.isDead());
+    }
+
+    @Test
+    void takeDamage_canGoNegative_butStillDead() {
+        Enemy e = new TestEnemy(0, 0, EnemyType.BASIC, 1);
+
+        e.takeDamage(10);
+        assertTrue(e.getHp() < 0);
+        assertTrue(e.isDead());
+    }
+
+    @Test
+    void setShootingStrategy_changesStrategy() {
+        Enemy e = new TestEnemy(0, 0, EnemyType.BASIC, 1);
+
+        EnemyShootingStrategy s = new NoShooting();
+        e.setShootingStrategy(s);
+
+        assertSame(s, e.getShootingStrategy());
+    }
 }
