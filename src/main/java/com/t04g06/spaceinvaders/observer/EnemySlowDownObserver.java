@@ -1,6 +1,7 @@
 package com.t04g06.spaceinvaders.observer;
 
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.powerups.EnemySlowDownPowerUp;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpType;
 
 public class EnemySlowDownObserver implements Observer<PowerUpEvent> {
@@ -13,12 +14,10 @@ public class EnemySlowDownObserver implements Observer<PowerUpEvent> {
 
     @Override
     public void onNotify(PowerUpEvent event) {
-        if (event.getType() == PowerUpEventType.POWERUP_UNLOCKED &&
-                event.getPowerUp() == PowerUpType.ENEMY_SLOWDOWN) {
+        if (event.getType() != PowerUpEventType.POWERUP_UNLOCKED) return;
 
-            long currentModifier = space.getEnemyMoveDelayModifier();
-            long slowDown = 35;
-            space.setEnemyMoveDelayModifier(currentModifier + slowDown);
+        if (event.getPowerUp() instanceof EnemySlowDownPowerUp slowdown) {
+            slowdown.apply(null, space);
         }
     }
 }

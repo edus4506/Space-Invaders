@@ -8,6 +8,7 @@ import com.t04g06.spaceinvaders.command.Command;
 import com.t04g06.spaceinvaders.command.InputHandler;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.factory.GameStateFactory;
+import com.t04g06.spaceinvaders.factory.PowerUpFactory;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpType;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpType;
@@ -48,11 +49,11 @@ public class InBetweenOneTwoState implements GameState {
         if (key.getCharacter() != null) {
             switch (key.getCharacter()) {
                 case '1' -> {
-                    powerUpManager.setPendingChoice(PowerUpType.EXTRA_HEALTH);
+                    powerUpManager.setPendingChoice(PowerUpFactory.create(PowerUpType.EXTRA_HEALTH));
                     goNext();
                 }
                 case '2' -> {
-                    powerUpManager.setPendingChoice(PowerUpType.RAPID_FIRE);
+                    powerUpManager.setPendingChoice(PowerUpFactory.create(PowerUpType.RAPID_FIRE));
                     goNext();
                 }
             }

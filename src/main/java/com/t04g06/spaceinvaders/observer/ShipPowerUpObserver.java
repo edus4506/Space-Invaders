@@ -17,9 +17,6 @@ public class ShipPowerUpObserver implements Observer<PowerUpEvent> {
 
     @Override
     public void onNotify(PowerUpEvent event) {
-        if (event.getType() == PowerUpEventType.POWERUP_UNLOCKED) {
-            PowerUp powerUp = PowerUpFactory.create(event.getPowerUp());
-            powerUp.apply(ship, space);
-        }
+        if (event.getType() == PowerUpEventType.POWERUP_UNLOCKED) event.getPowerUp().apply(ship, space);
     }
 }

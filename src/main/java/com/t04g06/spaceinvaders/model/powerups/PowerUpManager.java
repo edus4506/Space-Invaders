@@ -10,33 +10,26 @@ import java.util.List;
 
 public class PowerUpManager implements Subject<PowerUpEvent> {
 
-    private final List<PowerUpType> unlocked = new ArrayList<>();
-    private PowerUpType pendingChoice;
+    private final List<PowerUp> unlocked = new ArrayList<>();
+    private PowerUp pendingChoice;
     private final List<Observer<PowerUpEvent>> observers = new ArrayList<>();
 
-    public void setPendingChoice(PowerUpType choice) {
-        this.pendingChoice = choice;
+    public void setPendingChoice(PowerUp powerUp) {
+        this.pendingChoice = powerUp;
     }
 
     public void commitPendingChoice() {
         if (pendingChoice != null && !unlocked.contains(pendingChoice)) {
             unlocked.add(pendingChoice);
             notifyObservers(new PowerUpEvent(PowerUpEventType.POWERUP_UNLOCKED, pendingChoice));
-
-            PowerUpEvent event = new PowerUpEvent(PowerUpEventType.POWERUP_UNLOCKED, pendingChoice);
-            notifyObservers(event);
         }
         pendingChoice = null;
     }
 
     public void replayUnlockedPowerUps() {
-        for (PowerUpType type : unlocked) {
-            notifyObservers(new PowerUpEvent(PowerUpEventType.POWERUP_UNLOCKED, type));
+        for (PowerUp p : unlocked) {
+            notifyObservers(new PowerUpEvent(PowerUpEventType.POWERUP_UNLOCKED, p));
         }
-    }
-
-    public List<PowerUpType> getUnlocked() {
-        return unlocked;
     }
 
     public void clear() {

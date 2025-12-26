@@ -8,6 +8,7 @@ import com.t04g06.spaceinvaders.command.Command;
 import com.t04g06.spaceinvaders.command.InputHandler;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.factory.GameStateFactory;
+import com.t04g06.spaceinvaders.factory.PowerUpFactory;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpType;
 import com.t04g06.spaceinvaders.state.GameState;
@@ -47,11 +48,11 @@ public class InBetweenThreeBossState implements GameState {
         if (key.getCharacter() != null) {
             switch (key.getCharacter()) {
                 case '1' -> {
-                    powerUpManager.setPendingChoice(PowerUpType.SUPER_FIRE);
+                    powerUpManager.setPendingChoice(PowerUpFactory.create(PowerUpType.SUPER_FIRE));
                     goNext();
                 }
                 case '2' -> {
-                    powerUpManager.setPendingChoice(PowerUpType.TRIPLE_SHOT);
+                    powerUpManager.setPendingChoice(PowerUpFactory.create(PowerUpType.TRIPLE_SHOT));
                     goNext();
                 }
             }
