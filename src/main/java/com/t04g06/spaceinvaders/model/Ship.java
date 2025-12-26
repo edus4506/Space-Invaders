@@ -2,12 +2,10 @@ package com.t04g06.spaceinvaders.model;
 
 import com.t04g06.spaceinvaders.controller.strategy.shipshooting.ShipShootingStrategy;
 import com.t04g06.spaceinvaders.controller.strategy.shipshooting.SingleShotStrategy;
-import com.t04g06.spaceinvaders.factory.PowerUpFactory;
-import com.t04g06.spaceinvaders.model.powerups.PowerUpType;
-import com.t04g06.spaceinvaders.observer.Observer;
-import com.t04g06.spaceinvaders.observer.ShipEvent;
-import com.t04g06.spaceinvaders.observer.ShipEventType;
-import com.t04g06.spaceinvaders.observer.Subject;
+import com.t04g06.spaceinvaders.model.observer.Observer;
+import com.t04g06.spaceinvaders.model.observer.ShipEvent;
+import com.t04g06.spaceinvaders.model.observer.ShipEventType;
+import com.t04g06.spaceinvaders.model.observer.Subject;
 
 import java.util.ArrayList;
 import java.util.List;

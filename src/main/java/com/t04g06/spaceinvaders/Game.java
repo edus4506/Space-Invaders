@@ -4,8 +4,9 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
 
-import com.t04g06.spaceinvaders.model.Ship;
-import com.t04g06.spaceinvaders.state.*;
+import com.t04g06.spaceinvaders.model.state.GameState;
+import com.t04g06.spaceinvaders.model.state.LevelState;
+import com.t04g06.spaceinvaders.model.state.StateType;
 import com.t04g06.spaceinvaders.utils.TerminalCreator;
 import com.t04g06.spaceinvaders.factory.GameStateFactory;
 

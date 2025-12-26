@@ -1,0 +1,41 @@
+package com.t04g06.spaceinvaders.model.state.overlay;
+
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
+import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.controller.command.Command;
+import com.t04g06.spaceinvaders.controller.command.InputHandler;
+import com.t04g06.spaceinvaders.factory.CommandFactory;
+import com.t04g06.spaceinvaders.model.state.GameState;
+import com.t04g06.spaceinvaders.view.ScreenView;
+
+public class GameWinState implements GameState {
+
+    private final Game game;
+    private final ScreenView gameWinScreen;
+    private final InputHandler input;
+
+    public GameWinState(Game game, ScreenView gameWinScreen) {
+        this.game = game;
+        this.gameWinScreen = gameWinScreen;
+        this.input = new InputHandler();
+        input.bind('m', CommandFactory.menu(game));
+        input.bind('M', CommandFactory.menu(game));
+        input.bind(KeyType.Enter, CommandFactory.menu(game));
+    }
+
+    @Override
+    public void update(TextGraphics graphics) {
+        gameWinScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight());
+    }
+
+    @Override
+    public void handleInput(KeyStroke key) {
+
+        Command command = input.handle(key);
+        if (command != null) {
+            command.execute();
+        }
+    }
+}

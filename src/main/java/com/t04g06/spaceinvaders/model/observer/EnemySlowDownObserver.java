@@ -1,0 +1,22 @@
+package com.t04g06.spaceinvaders.model.observer;
+
+import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.powerups.EnemySlowDownPowerUp;
+
+public class EnemySlowDownObserver implements Observer<PowerUpEvent> {
+
+    private final EnemyLevelSpace space;
+
+    public EnemySlowDownObserver(EnemyLevelSpace space) {
+        this.space = space;
+    }
+
+    @Override
+    public void onNotify(PowerUpEvent event) {
+        if (event.getType() != PowerUpEventType.POWERUP_UNLOCKED) return;
+
+        if (event.getPowerUp() instanceof EnemySlowDownPowerUp slowdown) {
+            slowdown.apply(null, space);
+        }
+    }
+}

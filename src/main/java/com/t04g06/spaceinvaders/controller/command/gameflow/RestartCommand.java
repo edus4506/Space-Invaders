@@ -1,0 +1,19 @@
+package com.t04g06.spaceinvaders.controller.command.gameflow;
+
+import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.controller.command.Command;
+import com.t04g06.spaceinvaders.model.state.StateType;
+
+public class RestartCommand implements Command {
+
+    private Game game;
+
+    public RestartCommand(Game game) {
+        this.game = game;
+    }
+
+    @Override
+    public void execute() {
+        game.changeState(StateType.LEVELONE, true);
+    }
+}

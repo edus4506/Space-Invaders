@@ -1,0 +1,20 @@
+package com.t04g06.spaceinvaders.model.observer;
+
+import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.Ship;
+
+public class ShipPowerUpObserver implements Observer<PowerUpEvent> {
+
+    private final Ship ship;
+    private final EnemyLevelSpace space;
+
+    public ShipPowerUpObserver(Ship ship, EnemyLevelSpace space) {
+        this.ship = ship;
+        this.space = space;
+    }
+
+    @Override
+    public void onNotify(PowerUpEvent event) {
+        if (event.getType() == PowerUpEventType.POWERUP_UNLOCKED) event.getPowerUp().apply(ship, space);
+    }
+}

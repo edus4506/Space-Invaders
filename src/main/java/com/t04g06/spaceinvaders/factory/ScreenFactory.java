@@ -5,13 +5,13 @@ import com.t04g06.spaceinvaders.model.Levels.LevelBossSpace;
 import com.t04g06.spaceinvaders.model.Levels.LevelOneSpace;
 import com.t04g06.spaceinvaders.model.Levels.LevelThreeSpace;
 import com.t04g06.spaceinvaders.model.Levels.LevelTwoSpace;
+import com.t04g06.spaceinvaders.model.state.StateType;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.view.inbetween.InBetweenOneTwoScreen;
 import com.t04g06.spaceinvaders.view.inbetween.InBetweenThreeBossScreen;
 import com.t04g06.spaceinvaders.view.inbetween.InBetweenTwoThreeScreen;
 import com.t04g06.spaceinvaders.view.shell.*;
 import com.t04g06.spaceinvaders.view.overlay.*;
-import com.t04g06.spaceinvaders.state.*;
 import com.t04g06.spaceinvaders.view.level.*;
 import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 
