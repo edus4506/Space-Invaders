@@ -1,0 +1,89 @@
+package com.t04g06.spaceinvaders.controller.strategy.enemyshooting;
+
+import com.t04g06.spaceinvaders.model.Bullet;
+import com.t04g06.spaceinvaders.model.enemytypes.BasicEnemy;
+import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
+import org.junit.jupiter.api.Test;
+
+import java.lang.reflect.Field;
+import java.util.Random;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class BossShootingTest {
+
+    static class FixedRandom extends Random {
+        private final int value;
+        FixedRandom(int value) { this.value = value; }
+        @Override public int nextInt(int bound) { return value; }
+    }
+
+    static void setRng(Object strategy, Random rng) {
+        try {
+            Field f = strategy.getClass().getDeclaredField("rng");
+            f.setAccessible(true);
+            f.set(strategy, rng);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    void tryShoot_whenCooldownNotPassed_doesNothing() {
+        LevelOneSpace space = new LevelOneSpace(100, 100);
+        BasicEnemy enemy = new BasicEnemy(10, 20);
+
+        long now = System.currentTimeMillis();
+        enemy.setLastShotTime(now);
+
+        int before = space.getBullets().size();
+        new BossShooting().tryShoot(enemy, space, now);
+
+        assertEquals(before, space.getBullets().size());
+        assertEquals(now, enemy.getLastShotTime());
+    }
+
+    @Test
+    void tryShoot_whenCooldownPassed_andRngHits_addsBullet_andUpdatesLastShotTime() {
+        LevelOneSpace space = new LevelOneSpace(100, 100);
+        BasicEnemy enemy = new BasicEnemy(10, 20);
+
+        long now = System.currentTimeMillis();
+        enemy.setLastShotTime(now - 100000);
+
+        BossShooting s = new BossShooting();
+        setRng(s, new FixedRandom(0));
+
+        int before = space.getBullets().size();
+        s.tryShoot(enemy, space, now);
+
+        assertEquals(before + 1, space.getBullets().size());
+
+        Bullet b = space.getBullets().get(space.getBullets().size() - 1);
+        assertTrue(b.isFromEnemy());
+        assertEquals(1, b.getBullet_speed());
+        assertEquals(enemy.getPosition().x() + 3, b.getPosition().x());
+        assertEquals(enemy.getPosition().y() + 4, b.getPosition().y());
+
+        assertEquals(now, enemy.getLastShotTime());
+    }
+
+    @Test
+    void tryShoot_whenCooldownPassed_andRngMisses_doesNothing() {
+        LevelOneSpace space = new LevelOneSpace(100, 100);
+        BasicEnemy enemy = new BasicEnemy(10, 20);
+
+        long now = System.currentTimeMillis();
+        enemy.setLastShotTime(now - 100000);
+        long beforeLastShot = enemy.getLastShotTime();
+
+        BossShooting s = new BossShooting();
+        setRng(s, new FixedRandom(249));
+
+        int before = space.getBullets().size();
+        s.tryShoot(enemy, space, now);
+
+        assertEquals(before, space.getBullets().size());
+        assertEquals(beforeLastShot, enemy.getLastShotTime());
+    }
+}
