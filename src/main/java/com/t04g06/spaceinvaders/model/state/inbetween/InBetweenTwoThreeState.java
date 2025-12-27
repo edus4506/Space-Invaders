@@ -28,8 +28,8 @@ public class InBetweenTwoThreeState implements GameState {
         this.powerUpManager = GameStateFactory.getPowerUpManager();
         input.bind('m', CommandFactory.menu(game));
         input.bind('M', CommandFactory.menu(game));
-        input.bind('q', CommandFactory.quitgame());
-        input.bind('Q', CommandFactory.quitgame());
+        input.bind('q', CommandFactory.quitgame(game));
+        input.bind('Q', CommandFactory.quitgame(game));
     }
 
     private void goNext() {

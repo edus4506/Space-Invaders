@@ -25,8 +25,8 @@ public class PauseState implements GameState {
         this.pauseScreen = pauseScreen;
         this.input = new InputHandler();
 
-        input.bind('q', CommandFactory.quitgame());
-        input.bind('Q', CommandFactory.quitgame());
+        input.bind('q', CommandFactory.quitgame(game));
+        input.bind('Q', CommandFactory.quitgame(game));
         input.bind('m', CommandFactory.menu(game));
         input.bind('M', CommandFactory.menu(game));
         input.bind('r', () -> {

@@ -37,8 +37,8 @@ public class GameOverState implements GameState {
             scoreManager.resetScore();
             game.changeState(StateType.LEVELONE, true);
         });
-        input.bind('q', CommandFactory.quitgame());
-        input.bind('Q', CommandFactory.quitgame());
+        input.bind('q', CommandFactory.quitgame(game));
+        input.bind('Q', CommandFactory.quitgame(game));
     }
 
     @Override

@@ -84,6 +84,10 @@ public class Game {
         currentState = state;
     }
 
+    public void exit(int status) {
+        System.exit(status);
+    }
+
     public int getTerminalWidth() {
         return terminalWidth;
     }
