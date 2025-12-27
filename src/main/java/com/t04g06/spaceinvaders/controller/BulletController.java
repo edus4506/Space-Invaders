@@ -1,6 +1,5 @@
 package com.t04g06.spaceinvaders.controller;
 
-import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
@@ -8,11 +7,9 @@ import com.t04g06.spaceinvaders.model.enemytypes.BossEnemy;
 
 public class BulletController {
 
-    private Game game;
     private ScoreManager scoreManager;
 
-    public BulletController(Game game, ScoreManager scoreManager) {
-        this.game = game;
+    public BulletController(ScoreManager scoreManager) {
         this.scoreManager = scoreManager;
     }
 

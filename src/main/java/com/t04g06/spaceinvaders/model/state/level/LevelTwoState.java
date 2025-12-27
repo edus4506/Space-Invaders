@@ -55,7 +55,7 @@ public class LevelTwoState implements GameState, LevelState {
         this.scoreManager = scoreManager;
 
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
-        this.bulletController = new BulletController(game, scoreManager);
+        this.bulletController = new BulletController(scoreManager);
 
         this.shipDeathObserver = new ShipDeathObserver(game);
         levelTwoSpace.getShip().addObserver(shipDeathObserver);

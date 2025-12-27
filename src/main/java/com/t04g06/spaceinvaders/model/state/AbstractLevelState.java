@@ -29,7 +29,7 @@ public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements G
     protected AbstractLevelState(Game game, T levelSpace, ScoreManager scoreManager) {
         this.game = game;
         this.levelSpace = levelSpace;
-        this.bulletController = new BulletController(game, scoreManager);
+        this.bulletController = new BulletController(scoreManager);
 
         bindCommonInputs();
     }

@@ -53,7 +53,7 @@ public class LevelThreeState implements GameState, LevelState {
         this.gameplayScreen = gameplayScreen;
         this.powerUpManager = powerUpManager;
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
-        this.bulletController = new BulletController(game, scoreManager);
+        this.bulletController = new BulletController(scoreManager);
         this.scoreManager = scoreManager;
 
         this.shipDeathObserver = new ShipDeathObserver(game);
