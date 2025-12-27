@@ -1,0 +1,78 @@
+package com.t04g06.spaceinvaders.model.levels;
+
+import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class LevelOneSpaceTest {
+
+    private LevelOneSpace level;
+
+    @BeforeEach
+    void setUp() {
+        level = new LevelOneSpace(100, 50);
+    }
+
+    @Test
+    void testInitialDimensions() {
+        assertEquals(0, level.getMinX());
+        assertEquals(95, level.getMaxX());
+        assertEquals(0, level.getMinY());
+        assertEquals(49, level.getMaxY());
+    }
+
+    @Test
+    void testEnemyLineCount() {
+        assertEquals(3, level.getEnemyLineCount());
+    }
+
+    @Test
+    void testCreateEnemyLineAddsEnemies() {
+        level.createEnemyLine(0);
+        List<Enemy> enemies = level.getEnemies();
+
+        assertEquals(7, enemies.size());
+        assertEquals(EnemyType.BASIC, enemies.getFirst().getType());
+    }
+
+    @Test
+    void testCollisionSetAndGet() {
+        Position p = new Position(10, 20);
+        level.setCollision(p);
+
+        assertEquals(p, level.getCollisions());
+    }
+
+    @Test
+    void testShipCollisionSetAndGet() {
+        Position p = new Position(5, 6);
+        level.setShipCollision(p);
+
+        assertEquals(p, level.getShipCollision());
+    }
+
+    @Test
+    void testCooldownPercent() {
+        level.setCooldownPercent(0.5);
+        assertEquals(0.5, level.getCooldownPercent());
+    }
+
+    @Test
+    void testShipHitFlag() {
+        assertFalse(level.isShipHit());
+
+        level.setShipHit(true);
+        assertTrue(level.isShipHit());
+    }
+
+    @Test
+    void testEnemyMoveDelayModifier() {
+        level.setEnemyMoveDelayModifier(200);
+        assertEquals(200, level.getEnemyMoveDelayModifier());
+    }
+}
