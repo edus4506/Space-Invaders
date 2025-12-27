@@ -4,6 +4,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.controller.command.Command;
 import com.t04g06.spaceinvaders.controller.command.InputHandler;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
@@ -17,8 +18,9 @@ public class PauseState implements GameState {
     private final Game game;
     private ScreenView pauseScreen;
     private InputHandler input;
+    private ScoreManager scoreManager;
 
-    public PauseState(Game game, ScreenView pauseScreen){
+    public PauseState(Game game, ScreenView pauseScreen, ScoreManager scoreManager){
         this.game = game;
         this.pauseScreen = pauseScreen;
         this.input = new InputHandler();
@@ -29,12 +31,12 @@ public class PauseState implements GameState {
         input.bind('M', CommandFactory.menu(game));
         input.bind('r', () -> {
             GameStateFactory.getPowerUpManager().clear();
-            game.resetScore();
+            scoreManager.resetScore();
             game.changeState(StateType.LEVELONE, true);
         });
         input.bind('R', () -> {
             GameStateFactory.getPowerUpManager().clear();
-            game.resetScore();
+            scoreManager.resetScore();
             game.changeState(StateType.LEVELONE, true);
         });
         input.bind(' ', CommandFactory.continuegame(game));

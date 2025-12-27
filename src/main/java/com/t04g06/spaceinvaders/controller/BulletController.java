@@ -1,6 +1,7 @@
 package com.t04g06.spaceinvaders.controller;
 
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 import com.t04g06.spaceinvaders.model.enemytypes.BossEnemy;
@@ -8,9 +9,11 @@ import com.t04g06.spaceinvaders.model.enemytypes.BossEnemy;
 public class BulletController {
 
     private Game game;
+    private ScoreManager scoreManager;
 
-    public BulletController(Game game) {
+    public BulletController(Game game, ScoreManager scoreManager) {
         this.game = game;
+        this.scoreManager = scoreManager;
     }
 
     public void update(EnemyLevelSpace space) {
@@ -44,7 +47,7 @@ public class BulletController {
                     if(e.isDead()){
                         space.getEnemies().remove(j);
 
-                        game.addScore(e.getType().getScore());
+                        scoreManager.addScore(e.getType().getScore());
                         space.setCollision(new Position(e.getPosition().x(), e.getPosition().y()));
                     }
                     i--;

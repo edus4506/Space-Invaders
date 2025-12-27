@@ -4,6 +4,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
@@ -18,16 +19,17 @@ public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements G
     protected final ShipController shipController = new ShipController();
     protected final BulletController bulletController;
     protected final InputHandler input = new InputHandler();
+    protected final ScoreManager scoreManager = new ScoreManager();
 
     protected int wave = 0;
     protected boolean direction = true;
     protected int currentY = 10;
     protected boolean newLine = true;
 
-    protected AbstractLevelState(Game game, T levelSpace) {
+    protected AbstractLevelState(Game game, T levelSpace, ScoreManager scoreManager) {
         this.game = game;
         this.levelSpace = levelSpace;
-        this.bulletController = new BulletController(game);
+        this.bulletController = new BulletController(game, scoreManager);
 
         bindCommonInputs();
     }

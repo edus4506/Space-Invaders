@@ -22,27 +22,27 @@ public class Game {
     public final Map<StateType, GameState> states;
     private GameState currentState;
     private LevelState anteriorLevelState = null;
-    private int score = 0;
+    private final ScoreManager scoreManager = new ScoreManager();
 
     public Game() {
 
         states = new HashMap<>();
 
-        states.put(StateType.MENU, GameStateFactory.create(StateType.MENU, this));
-        states.put(StateType.INSTRUCTIONS, GameStateFactory.create(StateType.INSTRUCTIONS, this));
+        states.put(StateType.MENU, GameStateFactory.create(StateType.MENU, this, scoreManager));
+        states.put(StateType.INSTRUCTIONS, GameStateFactory.create(StateType.INSTRUCTIONS, this, scoreManager));
 
-        states.put(StateType.LEVELONE, GameStateFactory.create(StateType.LEVELONE, this));
-        states.put(StateType.LEVELTWO, GameStateFactory.create(StateType.LEVELTWO, this));
-        states.put(StateType.LEVELTHREE, GameStateFactory.create(StateType.LEVELTHREE, this));
-        states.put(StateType.LEVELBOSS, GameStateFactory.create(StateType.LEVELBOSS, this));
+        states.put(StateType.LEVELONE, GameStateFactory.create(StateType.LEVELONE, this, scoreManager));
+        states.put(StateType.LEVELTWO, GameStateFactory.create(StateType.LEVELTWO, this, scoreManager));
+        states.put(StateType.LEVELTHREE, GameStateFactory.create(StateType.LEVELTHREE, this, scoreManager));
+        states.put(StateType.LEVELBOSS, GameStateFactory.create(StateType.LEVELBOSS, this, scoreManager));
 
-        states.put(StateType.PAUSE, GameStateFactory.create(StateType.PAUSE, this));
-        states.put(StateType.GAMEWIN, GameStateFactory.create(StateType.GAMEWIN, this));
-        states.put(StateType.GAMEOVER, GameStateFactory.create(StateType.GAMEOVER, this));
+        states.put(StateType.PAUSE, GameStateFactory.create(StateType.PAUSE, this, scoreManager));
+        states.put(StateType.GAMEWIN, GameStateFactory.create(StateType.GAMEWIN, this, scoreManager));
+        states.put(StateType.GAMEOVER, GameStateFactory.create(StateType.GAMEOVER, this, scoreManager));
 
-        states.put(StateType.INBETWEENONETWO, GameStateFactory.create(StateType.INBETWEENONETWO, this));
-        states.put(StateType.INBETWEENTWOTHREE, GameStateFactory.create(StateType.INBETWEENTWOTHREE, this));
-        states.put(StateType.INBETWEENTHREEBOSS, GameStateFactory.create(StateType.INBETWEENTHREEBOSS, this));
+        states.put(StateType.INBETWEENONETWO, GameStateFactory.create(StateType.INBETWEENONETWO, this, scoreManager));
+        states.put(StateType.INBETWEENTWOTHREE, GameStateFactory.create(StateType.INBETWEENTWOTHREE, this, scoreManager));
+        states.put(StateType.INBETWEENTHREEBOSS, GameStateFactory.create(StateType.INBETWEENTHREEBOSS, this, scoreManager));
 
         currentState = states.get(StateType.MENU);
 
@@ -68,7 +68,7 @@ public class Game {
     public void changeState(StateType newState, boolean restart) {
         GameState state;
         if (restart) {
-            state = GameStateFactory.create(newState, this);
+            state = GameStateFactory.create(newState, this, scoreManager);
             states.put(newState, state);
         } else {
             state = states.get(newState);
@@ -90,18 +90,6 @@ public class Game {
 
     public int getTerminalHeight() {
         return terminalHeight;
-    }
-
-    public void addScore(int amount) {
-        score += amount;
-    }
-
-    public int getScore() {
-        return score;
-    }
-
-    public void resetScore() {
-        score = 0;
     }
 
     public LevelState getAnteriorLevelState() {

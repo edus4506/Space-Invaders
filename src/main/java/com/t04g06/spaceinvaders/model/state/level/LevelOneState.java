@@ -5,6 +5,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.command.Command;
@@ -32,6 +33,7 @@ public class LevelOneState implements GameState, LevelState {
     private final EnemyLineController enemyController;
     private final BulletController bulletController;
     private final PowerUpManager powerUpManager;
+    private ScoreManager scoreManager;
 
     private ShipDeathObserver shipDeathObserver;
     private ShipPowerUpObserver powerUpObserver;
@@ -43,7 +45,7 @@ public class LevelOneState implements GameState, LevelState {
     private int currentY = 10;
     private boolean newLine = true;
 
-    public LevelOneState(Game game, ScreenViewLevel<LevelOneSpace> gameplayScreen, PowerUpManager powerUpManager) {
+    public LevelOneState(Game game, ScreenViewLevel<LevelOneSpace> gameplayScreen, PowerUpManager powerUpManager, ScoreManager scoreManager) {
         this.game = game;
 
         this.levelOneSpace = new LevelOneSpace(game.getTerminalWidth(), game.getTerminalHeight());
@@ -51,7 +53,8 @@ public class LevelOneState implements GameState, LevelState {
         this.gameplayScreen = gameplayScreen;
         this.powerUpManager = powerUpManager;
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
-        this.bulletController = new BulletController(game);
+        this.bulletController = new BulletController(game, scoreManager);
+        this.scoreManager = scoreManager;
 
         this.shipDeathObserver = new ShipDeathObserver(game);
         levelOneSpace.getShip().addObserver(shipDeathObserver);
@@ -100,7 +103,7 @@ public class LevelOneState implements GameState, LevelState {
         updateEnemies(game);
         bulletController.update(levelOneSpace);
 
-        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), game, levelOneSpace);
+        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), scoreManager, levelOneSpace);
     }
 
     @Override

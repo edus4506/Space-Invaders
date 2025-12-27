@@ -1,5 +1,6 @@
 package com.t04g06.spaceinvaders.factory;
 
+import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.model.levels.LevelBossSpace;
 import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
 import com.t04g06.spaceinvaders.model.levels.LevelThreeSpace;
@@ -27,31 +28,31 @@ public final class GameStateFactory {
     private GameStateFactory() {}
     private static final PowerUpManager powerUpManager = new PowerUpManager();
 
-    public static GameState create(StateType type, Game game) {
+    public static GameState create(StateType type, Game game, ScoreManager scoreManager) {
 
         return switch (type) {
 
-            case MENU -> new MenuState(game, ScreenFactory.create(StateType.MENU, game));
+            case MENU -> new MenuState(game, ScreenFactory.create(StateType.MENU, game), scoreManager);
             case INSTRUCTIONS -> new InstructionsState(game, ScreenFactory.create(StateType.INSTRUCTIONS, game));
             case LEVELONE -> {
                 ScreenViewLevel<LevelOneSpace> screen = ScreenFactory.createLevelOneScreen(game);
-                yield new LevelOneState(game, screen, powerUpManager);
+                yield new LevelOneState(game, screen, powerUpManager, scoreManager);
             }
             case LEVELTWO -> {
                 ScreenViewLevel<LevelTwoSpace> screen = ScreenFactory.createLevelTwoScreen(game);
-                yield new LevelTwoState(game, screen, powerUpManager);
+                yield new LevelTwoState(game, screen, powerUpManager, scoreManager);
             }
             case LEVELTHREE -> {
                 ScreenViewLevel<LevelThreeSpace> screen = ScreenFactory.createLevelThreeScreen(game);
-                yield new LevelThreeState(game, screen, powerUpManager);
+                yield new LevelThreeState(game, screen, powerUpManager, scoreManager);
             }
             case LEVELBOSS -> {
                 ScreenViewLevel<LevelBossSpace> screen = ScreenFactory.createLevelBossScreen(game);
-                yield new LevelBossState(game, screen, powerUpManager);
+                yield new LevelBossState(game, screen, powerUpManager, scoreManager);
             }
-            case PAUSE -> new PauseState(game, ScreenFactory.create(StateType.PAUSE, game));
+            case PAUSE -> new PauseState(game, ScreenFactory.create(StateType.PAUSE, game), scoreManager);
             case GAMEWIN -> new GameWinState(game, ScreenFactory.create(StateType.GAMEWIN, game));
-            case GAMEOVER -> new GameOverState(game, ScreenFactory.create(StateType.GAMEOVER, game));
+            case GAMEOVER -> new GameOverState(game, ScreenFactory.create(StateType.GAMEOVER, game), scoreManager);
             case INBETWEENONETWO -> new InBetweenOneTwoState(game, ScreenFactory.create(StateType.INBETWEENONETWO, game));
             case INBETWEENTWOTHREE -> new InBetweenTwoThreeState(game, ScreenFactory.create(StateType.INBETWEENTWOTHREE, game));
             case INBETWEENTHREEBOSS -> new InBetweenThreeBossState(game, ScreenFactory.create(StateType.INBETWEENTHREEBOSS, game));

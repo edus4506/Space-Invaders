@@ -3,6 +3,7 @@ package com.t04g06.spaceinvaders.view;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
@@ -12,12 +13,12 @@ import java.util.List;
 public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
 
     @Override
-    public final void draw(TextGraphics graphics, int width, int height, Game game, T model) {
+    public final void draw(TextGraphics graphics, int width, int height, ScoreManager scoreManager, T model) {
         drawBackground(graphics, width, height);
 
         Ship ship = getShip(model);
 
-        drawShip(ship, graphics, game);
+        drawShip(ship, graphics, scoreManager);
         drawEnemies(getEnemies(model), graphics);
         drawBullets(getBullets(model), graphics);
         drawCooldown(ship, getCooldown(model), graphics);
@@ -26,7 +27,7 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
         clearCollision(model);
     }
 
-    protected void drawShip(Ship ship, TextGraphics graphics, Game game) {
+    protected void drawShip(Ship ship, TextGraphics graphics, ScoreManager scoreManager) {
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
         graphics.setBackgroundColor(new TextColor.RGB(12, 10, 10));
 
@@ -38,7 +39,7 @@ public abstract class ScreenViewAbstractLevel<T> implements ScreenViewLevel<T> {
         graphics.putString(x, y + 2, "|###|");
         graphics.putString(x, y + 3, " \\-/ ");
 
-        drawScore(game.getScore(), graphics);
+        drawScore(scoreManager.getScore(), graphics);
         drawHeart(ship.getHealth(), graphics);
     }
 
