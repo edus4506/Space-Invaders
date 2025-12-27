@@ -1,41 +1,37 @@
 package com.t04g06.spaceinvaders;
 
 import com.t04g06.spaceinvaders.model.state.StateType;
+import net.bytebuddy.utility.visitor.StackAwareMethodVisitor;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
 
 public class ScoreTest {
 
-    static class FakeLevel {
-        private final ScoreManager scoreManager;
+    private ScoreManager scoreManager;
+    private Game game;
 
-        FakeLevel(ScoreManager scoreManager) {
-            this.scoreManager = scoreManager;
-        }
-
-        void completeLevel(int pointsEarned) {
-            scoreManager.addScore(pointsEarned);
-        }
+    @BeforeEach
+    void setUp() {
+        game = mock(Game.class);
+        scoreManager = new ScoreManager();
     }
 
     @Test
     void initialScoreIsZero() {
-        ScoreManager scoreManager = new ScoreManager();
-        assertEquals(0, scoreManager.getScore(), "Initial score should be zero");
+        assertEquals(0, scoreManager.getScore());
     }
 
     @Test
     void scoreAddition() {
-        ScoreManager scoreManager = new ScoreManager();
         scoreManager.addScore(150);
         assertEquals(150, scoreManager.getScore());
     }
 
     @Test
     void scoreResetsOnRestart() {
-        ScoreManager scoreManager = new ScoreManager();
-
         scoreManager.addScore(150);
         scoreManager.resetScore();
 
@@ -44,23 +40,25 @@ public class ScoreTest {
 
     @Test
     void scorePersistsBetweenLevels() {
-        ScoreManager scoreManager = new ScoreManager();
+        game.changeState(StateType.LEVELONE, true);
 
-        FakeLevel levelOne = new FakeLevel(scoreManager);
-        FakeLevel levelTwo = new FakeLevel(scoreManager);
-        FakeLevel levelThree = new FakeLevel(scoreManager);
-        FakeLevel levelBoss = new FakeLevel(scoreManager);
+        assertEquals(0, scoreManager.getScore());
+        scoreManager.addScore(300);
+        assertEquals(300, scoreManager.getScore());
 
-        levelOne.completeLevel(150);
+        game.changeState(StateType.LEVELTWO, true);
+        assertEquals(300, scoreManager.getScore());
+        scoreManager.addScore(300);
+        assertEquals(600, scoreManager.getScore());
 
-        levelTwo.completeLevel(200);
-        assertEquals(350, scoreManager.getScore());
+        game.changeState(StateType.LEVELTHREE, true);
+        assertEquals(600, scoreManager.getScore());
+        scoreManager.addScore(300);
+        assertEquals(900, scoreManager.getScore());
 
-        levelThree.completeLevel(100);
-        assertEquals(450, scoreManager.getScore());
-
-        levelBoss.completeLevel(550);
+        game.changeState(StateType.LEVELBOSS, true);
+        assertEquals(900, scoreManager.getScore());
+        scoreManager.addScore(100);
         assertEquals(1000, scoreManager.getScore());
-
     }
 }

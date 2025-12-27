@@ -76,6 +76,10 @@ public class LevelThreeState implements GameState, LevelState {
         input.bind(KeyType.Escape, CommandFactory.pausegame(game));
     }
 
+    public LevelThreeSpace getLevelThreeSpace() {
+        return levelThreeSpace;
+    }
+
     @Override
     public void restartLevel() {
         levelThreeSpace.getShip().reset();

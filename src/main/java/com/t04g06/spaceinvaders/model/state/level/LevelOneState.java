@@ -76,6 +76,10 @@ public class LevelOneState implements GameState, LevelState {
         input.bind(KeyType.Escape, CommandFactory.pausegame(game));
     }
 
+    public LevelOneSpace getLevelOneSpace() {
+        return levelOneSpace;
+    }
+
     @Override
     public void restartLevel() {
         levelOneSpace.getShip().reset();

@@ -14,6 +14,7 @@ import com.t04g06.spaceinvaders.controller.strategy.movement.ClassicLineMovement
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.levels.LevelBossSpace;
+import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.model.observer.EnemySlowDownObserver;
 import com.t04g06.spaceinvaders.model.observer.ShipDeathObserver;
@@ -74,6 +75,10 @@ public class LevelBossState implements GameState, LevelState {
         input.bind('D', CommandFactory.moveRight(levelBossSpace));
         input.bind(' ', CommandFactory.shoot(levelBossSpace));
         input.bind(KeyType.Escape, CommandFactory.pausegame(game));
+    }
+
+    public LevelBossSpace getLevelBossSpace() {
+        return levelBossSpace;
     }
 
     @Override

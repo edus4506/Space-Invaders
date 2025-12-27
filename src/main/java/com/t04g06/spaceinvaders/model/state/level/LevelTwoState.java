@@ -13,6 +13,7 @@ import com.t04g06.spaceinvaders.controller.command.InputHandler;
 import com.t04g06.spaceinvaders.controller.strategy.movement.ClassicLineMovement;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.*;
+import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.model.levels.LevelTwoSpace;
 import com.t04g06.spaceinvaders.model.observer.EnemySlowDownObserver;
@@ -75,6 +76,10 @@ public class LevelTwoState implements GameState, LevelState {
         input.bind('D', CommandFactory.moveRight(levelTwoSpace));
         input.bind(' ', CommandFactory.shoot(levelTwoSpace));
         input.bind(KeyType.Escape, CommandFactory.pausegame(game));
+    }
+
+    public LevelTwoSpace getLevelTwoSpace() {
+        return levelTwoSpace;
     }
 
     @Override
