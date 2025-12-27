@@ -1,7 +1,9 @@
 plugins {
     id 'java'
-    id  'application'
+    id 'application'
+    id 'info.solidsoft.pitest' version '1.19.0-rc.2'
 }
+
 
 group = 'com.t04g06.spaceinvaders'
 version = '1.0-SNAPSHOT'
@@ -25,4 +27,26 @@ test {
 
 application{
     mainClass.set("com.t04g06.spaceinvaders.Application")
+}
+
+pitest {
+    junit5PluginVersion = '1.2.3'
+
+    targetClasses = [
+            'com.t04g06.spaceinvaders.model.*',
+            'com.t04g06.spaceinvaders.controller.*',
+            'com.t04g06.spaceinvaders.factory.*',
+            'com.t04g06.spaceinvaders.ScoreManager*'
+    ]
+    targetTests = ['com.t04g06.spaceinvaders.*']
+
+    excludedClasses = [
+            'com.t04g06.spaceinvaders.view.*',
+            'com.t04g06.spaceinvaders.utils.*',
+            'com.t04g06.spaceinvaders.Application*',
+            'com.t04g06.spaceinvaders.Game*'
+    ]
+
+    threads = 4
+    outputFormats = ['HTML']
 }
