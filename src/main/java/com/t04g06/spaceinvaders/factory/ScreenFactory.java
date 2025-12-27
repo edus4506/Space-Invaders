@@ -18,6 +18,10 @@ import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 public class ScreenFactory {
 
     public static ScreenView create(StateType type, Game game) {
+        if (type == null) {
+            throw new IllegalArgumentException();
+        }
+
         return switch (type) {
             case MENU -> new MenuScreen();
             case INSTRUCTIONS -> new InstructionsScreen();
@@ -27,7 +31,12 @@ public class ScreenFactory {
             case INBETWEENONETWO -> new InBetweenOneTwoScreen();
             case INBETWEENTWOTHREE -> new InBetweenTwoThreeScreen();
             case INBETWEENTHREEBOSS -> new InBetweenThreeBossScreen();
-            default -> throw new IllegalArgumentException();
+
+            case LEVELONE,
+                 LEVELTWO,
+                 LEVELTHREE,
+                 LEVELBOSS ->
+                    throw new IllegalArgumentException();
         };
     }
 
