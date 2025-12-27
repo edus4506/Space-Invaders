@@ -5,6 +5,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.command.Command;
@@ -37,23 +38,24 @@ public class LevelTwoState implements GameState, LevelState {
 
     private final InputHandler input;
     private final PowerUpManager powerUpManager;
+    private ScoreManager scoreManager;
 
     private int wave = 0;
     private boolean movingLeft = true;
     private int currentY = 10;
     private boolean newLine = true;
 
-    public LevelTwoState(Game game, ScreenViewLevel<LevelTwoSpace> gameplayScreen, PowerUpManager powerUpManager) {
+    public LevelTwoState(Game game, ScreenViewLevel<LevelTwoSpace> gameplayScreen, PowerUpManager powerUpManager, ScoreManager scoreManager) {
         this.game = game;
 
         this.levelTwoSpace = new LevelTwoSpace(game.getTerminalWidth(), game.getTerminalHeight());
 
         this.gameplayScreen = gameplayScreen;
         this.powerUpManager = powerUpManager;
-
+        this.scoreManager = scoreManager;
 
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
-        this.bulletController = new BulletController(game);
+        this.bulletController = new BulletController(game, scoreManager);
 
         this.shipDeathObserver = new ShipDeathObserver(game);
         levelTwoSpace.getShip().addObserver(shipDeathObserver);
@@ -103,7 +105,7 @@ public class LevelTwoState implements GameState, LevelState {
         updateEnemies(game);
         bulletController.update(levelTwoSpace);
 
-        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), game, levelTwoSpace);
+        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), scoreManager, levelTwoSpace);
     }
 
     @Override

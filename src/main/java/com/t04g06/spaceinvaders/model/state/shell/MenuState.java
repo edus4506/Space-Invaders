@@ -4,6 +4,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.controller.command.Command;
 import com.t04g06.spaceinvaders.controller.command.InputHandler;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
@@ -17,14 +18,15 @@ public class MenuState implements GameState {
     private final Game game;
     private final ScreenView menuScreen;
     private final InputHandler input;
+    private ScoreManager scoreManager;
 
-    public MenuState(Game game, ScreenView menuScreen){
+    public MenuState(Game game, ScreenView menuScreen, ScoreManager scoreManager){
         this.game = game;
         this.menuScreen = menuScreen;
         this.input = new InputHandler();
         input.bind(KeyType.Enter, () -> {
             GameStateFactory.getPowerUpManager().clear();
-            game.resetScore();
+            scoreManager.resetScore();
             game.changeState(StateType.LEVELONE, true);
         });
         input.bind('q', CommandFactory.quitgame());

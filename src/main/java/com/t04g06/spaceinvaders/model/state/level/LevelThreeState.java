@@ -5,6 +5,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
 import com.t04g06.spaceinvaders.Game;
+import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.controller.command.Command;
@@ -32,6 +33,7 @@ public class LevelThreeState implements GameState, LevelState {
     private final EnemyLineController enemyController;
     private final BulletController bulletController;
     private final PowerUpManager powerUpManager;
+    private ScoreManager scoreManager;
 
     private ShipDeathObserver shipDeathObserver;
     private ShipPowerUpObserver powerUpObserver;
@@ -43,7 +45,7 @@ public class LevelThreeState implements GameState, LevelState {
     private int currentY = 10;
     private boolean newLine = true;
 
-    public LevelThreeState(Game game, ScreenViewLevel<LevelThreeSpace> gameplayScreen, PowerUpManager powerUpManager) {
+    public LevelThreeState(Game game, ScreenViewLevel<LevelThreeSpace> gameplayScreen, PowerUpManager powerUpManager, ScoreManager scoreManager) {
         this.game = game;
 
         this.levelThreeSpace = new LevelThreeSpace(game.getTerminalWidth(), game.getTerminalHeight());
@@ -51,7 +53,8 @@ public class LevelThreeState implements GameState, LevelState {
         this.gameplayScreen = gameplayScreen;
         this.powerUpManager = powerUpManager;
         this.enemyController = new EnemyLineController(new ClassicLineMovement());
-        this.bulletController = new BulletController(game);
+        this.bulletController = new BulletController(game, scoreManager);
+        this.scoreManager = scoreManager;
 
         this.shipDeathObserver = new ShipDeathObserver(game);
         levelThreeSpace.getShip().addObserver(shipDeathObserver);
@@ -101,7 +104,7 @@ public class LevelThreeState implements GameState, LevelState {
         updateEnemies(game);
         bulletController.update(levelThreeSpace);
 
-        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), game, levelThreeSpace);
+        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), scoreManager, levelThreeSpace);
     }
 
     @Override
