@@ -58,7 +58,8 @@ class CommandFactoryTest {
 
     @Test
     void quitgame_createsQuitCommand() {
-        Command command = CommandFactory.quitgame();
+        Game game = mock(Game.class);
+        Command command = CommandFactory.quitgame(game);
         assertInstanceOf(QuitCommand.class, command);
     }
 
