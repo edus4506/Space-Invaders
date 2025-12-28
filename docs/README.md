@@ -13,55 +13,55 @@ This project was developed by David Gomes, Eduardo Santos, and Tiago Ribeiro for
 
 ### Main Menu   
 
-![Main Menu](docs/Images/Screenshots/MainMenu.png)
+![Main Menu](Images/Screenshots/MainMenu.png)
 
 **Fig 1. Main Menu**
 
 ### Gameplay
 
-![Gameplay](docs/Images/Screenshots/Level1.png)
+![Gameplay](Images/Screenshots/Level1.png)
 
 **Fig 2. Gameplay - Level 1**
 
-![Gameplay](docs/Images/Screenshots/Level2.png)
+![Gameplay](Images/Screenshots/Level2.png)
 
 **Fig 3. Gameplay - Level 2**
 
-![Gameplay](docs/Images/Screenshots/Level3.png)
+![Gameplay](Images/Screenshots/Level3.png)
 
 **Fig 4. Gameplay - Level 3**
 
-![Gameplay](docs/Images/Screenshots/BossLevel.png)
+![Gameplay](Images/Screenshots/BossLevel.png)
 
 **Fig 5. Gameplay - Boss Level**
 
 ### Upgrades
 
-![PauseScreen](docs/Images/Screenshots/UpgradeScreen.png)
+![PauseScreen](Images/Screenshots/UpgradeScreen.png)
 
 **Fig 6. Upgrade Menu**
 
 ### Pause Screen
 
-![PauseScreen](docs/Images/Screenshots/PauseScreen.png)
+![PauseScreen](Images/Screenshots/PauseScreen.png)
 
 **Fig 7. Pause Menu**
 
 ### Instructions
 
-![Instructions](docs/Images/Screenshots/Instructions.png)
+![Instructions](Images/Screenshots/Instructions.png)
 
 **Fig 8. Instructions Menu**
 
 ### Game Win
 
-![GameWin](docs/Images/Screenshots/GameWin.png)
+![GameWin](Images/Screenshots/GameWin.png)
 
 **Fig 9. Game Win Screen**
 
 ### Game Over
 
-![PauseScreen](docs/Images/Screenshots/GameOver.png)
+![PauseScreen](Images/Screenshots/GameOver.png)
 
 **Fig 10. Game Over Screen**
 
