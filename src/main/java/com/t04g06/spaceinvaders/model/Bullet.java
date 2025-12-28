@@ -4,19 +4,24 @@ public class Bullet {
 
     private Position position;
     private boolean active;
-    private int bullet_speed = 2;
-
+    private int speed = 2;
     private final boolean fromEnemy;
 
     public Bullet(int x, int y) {
-        this.position = new Position(x, y);
-        this.active = true;
-        this.fromEnemy = false;
+        this(x, y, false);
     }
+
     public Bullet(int x, int y, boolean fromEnemy) {
         this.position = new Position(x, y);
         this.active = true;
         this.fromEnemy = fromEnemy;
+    }
+
+    public void move() {
+        if (!active) return;
+
+        int dy = fromEnemy ? speed : -speed;
+        position = new Position(position.x(), position.y() + dy);
     }
 
     public Position getPosition() {
@@ -27,17 +32,11 @@ public class Bullet {
         return active;
     }
 
-    public int getBullet_speed() {
-        return bullet_speed;
+    public void setSpeed(int speed) {
+        this.speed = speed;
     }
 
-    public void setPosition(Position position) {
-        this.position = position;
-    }
-
-    public void setSpeed(int speed){this.bullet_speed = speed;}
-
-    public void setActive() {
+    public void deactivate() {
         active = false;
     }
 

@@ -7,30 +7,38 @@ import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 public abstract class Enemy {
 
     private Position position;
-    private final EnemyType type;
     private long lastMove = 0;
     private long moveDelay;
-    private EnemyShootingStrategy shootingStrategy = new NoShooting();
+    private final EnemyType type;
     private int hp;
     private long lastShotTime = 0;
+    private EnemyShootingStrategy shootingStrategy = new NoShooting();
 
+    private final int hitWidth;
+    private final int hitHeight;
 
-    public Enemy(int x, int y, EnemyType type,int hp) {
+    protected Enemy(int x, int y, EnemyType type, int hp, int hitWidth, int hitHeight) {
         this.position = new Position(x, y);
         this.type = type;
         this.hp = hp;
+        this.hitWidth = hitWidth;
+        this.hitHeight = hitHeight;
     }
 
     public Position getPosition() {
         return position;
     }
 
-    public EnemyType getType() {
-        return type;
+    public void setPosition(Position p) {
+        this.position = p;
     }
 
     public long getLastMove() {
         return lastMove;
+    }
+
+    public void setLastMove(long lastMove) {
+        this.lastMove = lastMove;
     }
 
     public long getMoveDelay() {
@@ -41,26 +49,43 @@ public abstract class Enemy {
         this.moveDelay = moveDelay;
     }
 
-    public void setPosition(Position p) {
-        this.position = p;
+    public EnemyType getType() {
+        return type;
     }
 
-    public void setLastMove(long lastMove) {
-        this.lastMove = lastMove;
+    public int getHp() {
+        return hp;
     }
 
-    public EnemyShootingStrategy getShootingStrategy() {return shootingStrategy;}
+    public void takeDamage(int dmg) {
+        hp -= dmg;
+    }
 
-    public int getHp() {return hp;}
+    public boolean isDead() {
+        return hp <= 0;
+    }
 
-    public boolean isDead() {return hp <= 0;}
+    public int getHitWidth() {
+        return hitWidth;
+    }
 
-    public void takeDamage(int dmg){this.hp -= dmg;}
+    public int getHitHeight() {
+        return hitHeight;
+    }
 
-    public long getLastShotTime() { return lastShotTime; }
+    public long getLastShotTime() {
+        return lastShotTime;
+    }
 
-    public void setLastShotTime(long t) { lastShotTime = t; }
+    public void setLastShotTime(long time) {
+        this.lastShotTime = time;
+    }
 
-    public void setShootingStrategy(EnemyShootingStrategy shootingStrategy){this.shootingStrategy = shootingStrategy;}
+    public EnemyShootingStrategy getShootingStrategy() {
+        return shootingStrategy;
+    }
 
+    public void setShootingStrategy(EnemyShootingStrategy strategy) {
+        this.shootingStrategy = strategy;
+    }
 }

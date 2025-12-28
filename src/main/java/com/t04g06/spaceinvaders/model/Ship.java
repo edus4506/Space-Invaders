@@ -21,6 +21,9 @@ public class Ship implements Subject<ShipEvent> {
     private ShipShootingStrategy shootingStrategy;
     private final List<Observer<ShipEvent>> observers = new ArrayList<>();
 
+    private final int hitWidth = 6;
+    private final int hitHeight = 3;
+
     public Ship(int x, int y, int health) {
         this.position = new Position(x, y);
         this.initialPosition = new Position(x, y);
@@ -29,6 +32,9 @@ public class Ship implements Subject<ShipEvent> {
         this.shotCooldown = defaultShotCooldown;
         this.shootingStrategy = new SingleShotStrategy();
     }
+
+    public int getHitWidth() { return hitWidth; }
+    public int getHitHeight() { return hitHeight; }
 
     public Position getPosition() {
         return position;
