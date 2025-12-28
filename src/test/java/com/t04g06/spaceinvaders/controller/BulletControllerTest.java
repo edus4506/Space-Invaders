@@ -131,4 +131,28 @@ class BulletControllerTest {
 
         assertEquals(1, space.getEnemies().size());
     }
+
+    @Test
+    void playerBulletKillsEnemy_addsScore() {
+        Enemy enemy = new BasicEnemy(10, 10);
+
+        while (enemy.getHp() > 1) {
+            enemy.takeDamage(1);
+        }
+
+        space.getEnemies().add(enemy);
+
+        int bulletSpeed = new Bullet(0, 0).getBullet_speed();
+
+        Bullet bullet = new Bullet(10, 10 + bulletSpeed);
+        space.getBullets().add(bullet);
+
+        int scoreBefore = scoreManager.getScore();
+
+        controller.update(space);
+
+        assertTrue(space.getEnemies().isEmpty());
+        assertTrue(space.getBullets().isEmpty());
+        assertTrue(scoreManager.getScore() > scoreBefore);
+    }
 }

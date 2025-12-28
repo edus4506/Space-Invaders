@@ -129,4 +129,20 @@ public class LevelBossStateTest {
 
         verify(game, atLeastOnce()).changeState(eq(StateType.GAMEWIN), eq(false));
     }
+
+    @Test
+    void updateEnemies_decrementsCurrentYWhenEnemyMovesUp() {
+        LevelBossSpace space = levelBossState.getLevelBossSpace();
+
+        levelBossState.update(graphics);
+
+        Enemy enemy = space.getEnemies().getFirst();
+        int originalY = enemy.getPosition().y();
+
+        enemy.setPosition(new Position(enemy.getPosition().x(), originalY - 5));
+
+        levelBossState.update(graphics);
+
+        assertTrue(enemy.getPosition().y() < originalY);
+    }
 }

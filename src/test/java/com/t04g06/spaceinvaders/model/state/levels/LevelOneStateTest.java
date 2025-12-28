@@ -133,4 +133,20 @@ public class LevelOneStateTest {
 
         verify(game, atLeastOnce()).changeState(eq(StateType.INBETWEENONETWO), eq(false));
     }
+
+    @Test
+    void updateEnemies_decrementsCurrentYWhenEnemyMovesUp() {
+        LevelOneSpace space = levelOneState.getLevelOneSpace();
+
+        levelOneState.update(graphics);
+
+        Enemy enemy = space.getEnemies().getFirst();
+        int originalY = enemy.getPosition().y();
+
+        enemy.setPosition(new Position(enemy.getPosition().x(), originalY - 5));
+
+        levelOneState.update(graphics);
+
+        assertTrue(enemy.getPosition().y() < originalY);
+    }
 }

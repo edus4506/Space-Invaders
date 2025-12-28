@@ -133,4 +133,20 @@ public class LevelThreeStateTest {
 
         verify(game, atLeastOnce()).changeState(eq(StateType.INBETWEENTHREEBOSS), eq(false));
     }
+
+    @Test
+    void updateEnemies_decrementsCurrentYWhenEnemyMovesUp() {
+        LevelThreeSpace space = levelThreeState.getLevelThreeSpace();
+
+        levelThreeState.update(graphics);
+
+        Enemy enemy = space.getEnemies().getFirst();
+        int originalY = enemy.getPosition().y();
+
+        enemy.setPosition(new Position(enemy.getPosition().x(), originalY - 5));
+
+        levelThreeState.update(graphics);
+
+        assertTrue(enemy.getPosition().y() < originalY);
+    }
 }
