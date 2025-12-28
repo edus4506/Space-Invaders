@@ -1,4 +1,4 @@
--# LDTS_T04_G06 - SPACE INVADERS
+# LDTS_T04_G06 - SPACE INVADERS
 
 ## Game Description
 
