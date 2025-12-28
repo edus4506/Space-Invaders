@@ -1,4 +1,4 @@
-# LDTS_T04_G06 - SPACE INVADERS
+-# LDTS_T04_G06 - SPACE INVADERS
 
 ## Game Description
 
@@ -34,23 +34,11 @@ For a more detailed version of this description, see [this file](./docs/README.m
 
 ## Implemented Features
 
-- Player movement in four directions.
-- Player shooting mechanics.
-- Enemy automatic movement patterns.
-- Modular screen management (Menu, Gameplay, Pause).
-- Pause functionality with options to resume or return to Menu.
-
-## Planned Features
-
-- Enemy destruction mechanics for player bullets.
-- Grid formation for enemies and multiple levels.
-- Scoring system.
-- Endgame screens (Victory and Game Over).
-
-## Mockup
-![Mockup](docs/Images/Screenshots/mockup1pag.png)
-![Mockup](docs/Images/Screenshots/mockup2pag.png)
-![Mockup](docs/Images/Screenshots/mockup3pag.png)
-
-## Design
-![UML](docs/Images/Screenshots/UML.png)
+- **Main Menu + Instructions**: Main Menu with an Instructions screen (press **Esc** to view). Press Enter to start the game, and return to the menu when exiting gameplay.
+- **Player Controls & Combat**: Player moves **left/right**, shoots bullets, and is limited by a **lives** system.
+- **Score System**: Score increases when enemies are defeated.
+- **Multiple Levels + Boss**: **3 different levels** plus a **Boss level** with its own mechanics and higher difficulty.
+- **Enemy Variety**: Three enemy types: **Normal**, **Tank** (double HP), and **Shooter** (fires at the player), plus a **Boss** with more health and ranged attacks.
+- **Between-Level Upgrade Screen**: Between levels, the player chooses between **two upgrades**, such as **+1 life**, **faster shooting**, **multi-shot**, or **slower enemies**.
+- **Pause Menu**: In-game pause menu with options to resume or return/exit.
+- **Game End Screens**: Dedicated **Game Win** and **Game Lose** screens.
