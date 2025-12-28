@@ -69,45 +69,101 @@ This project was developed by David Gomes, Eduardo Santos, and Tiago Ribeiro for
 
 ## Implemented Features
 
-* **Player Movement:** Fully implemented. The player can move the ship in four directions using the arrow keys while respecting the game boundaries.
-* **Player Shooting:** Active mechanics, allowing the player to attack enemies and interact with the battlefield.
-* **Enemy Movement:** Enemies move automatically from left to right and descend when reaching the edges of the screen.
-* **Screen Management:** Isolated logic. Menu, Gameplay, and Pause screens have separate controllers, ensuring modularity and clean separation of concerns.
-* **Screen Switching:** Manually managed in the `Game` class. The game transitions between screens using logic within `Game.run()`.
-* **Pause Functionality:** Allows the game to be paused using the **ESC** key. Players can resume, restart, or return to the Menu.
-* **Model Separation:** Classes such as `Ship`, `Enemy`, `Space`, and `Position` are isolated from the UI to maintain modularity and testability.
+### Menus and Navigation
+- **Main Menu:** Start the game with **Enter**.
+- **Instructions Screen:** Accessible from the menu (press **Esc** to open the instructions menu/screen).
+- **Pause Menu:** During gameplay, press **Esc** to pause, with options to resume and return to the menu.
+
+### Gameplay Core
+- **Player Movement:** The ship moves **left and right**, respecting screen boundaries.
+- **Player Shooting:** The player can shoot bullets; shooting is **cooldown-based**.
+- **Lives System:** The player has **lives** and loses them when hit. Reaching zero triggers **Game Over**.
+- **Score System:** The score increases **only when enemies are defeated**.
+
+### Levels and Progression
+- **Multiple Levels:** The game includes **three levels** plus a **Boss level**.
+- **Enemy Waves/Formations:** Enemies spawn in structured waves/lines and move automatically with consistent patterns.
+- **Between-Level Upgrade Screen:** Between levels, the player chooses **one of two upgrades**, including:
+  - **+1 Life**
+  - **Faster shooting**
+  - **Multi-shot** (Double/Triple shot)
+  - **Slower enemies**
+
+### Enemies
+- **Normal Enemy:** Standard health and behavior.
+- **Tank Enemy:** Higher durability (**double HP**).
+- **Shooter Enemy:** Fires bullets towards the player.
+- **Boss Enemy:** Higher HP and an active shooting pattern.
+
+### End States
+- **Game Win Screen:** Displayed when the boss is defeated / the game is completed.
+- **Game Lose Screen:** Displayed when the player runs out of lives.
 
 ## Planned Features
 
-* **Expanded Enemy Destruction:** Mechanics to handle interactions with player shots and multiple enemy types.
-* **Grid Formations:** Multiple enemies will be arranged in grid formations to create challenging levels.
-* **Scoring System:** Implementation of a score tracker to evaluate player performance throughout the game.
-* **Endgame Screens:** Visual feedback for **Game Over** and **Victory** states.
+All features planned during the intermediate delivery were implemented in the final version.
 
 ---
 
 ## Design
 
-Currently, the game uses a basic **MVC (Model-View-Controller)** architecture:
-* **Model:** Includes classes like `Ship`, `Enemy`, `Space`, and `Position`.
-* **View:** Consists of Lanterna screens.
-* **Controller:** Includes `MenuController`, `GameplayController`, and `PauseController`.
+The project is structured around a modular **MVC-inspired** architecture, extended with patterns that support game flow, input decoupling, and interchangeable behaviors.
 
-To improve maintainability, readability, and extensibility, the following patterns are planned:
-* **State Pattern:** To replace `instanceof` checks for screen switching.
-* **Factory / Abstract Factory:** To standardize screen and controller creation.
-* **Strategy Pattern:** For flexible enemy movement behaviors.
-* **Command Pattern:** To decouple input handling from actions.
-* **Observer Pattern:** To centralize input notifications to controllers.
+### Package structure
+- `model/` — core game entities and data (`Ship`, `Enemy`, `Bullet`, `Position`, level spaces, power-ups, observers)
+- `view/` — Lanterna rendering screens (menu/instructions, levels, in-between upgrades, pause, win/lose)
+- `controller/` — gameplay logic and orchestration (ship/enemy/bullet controllers)
+- `controller/command/` — input actions as commands (movement, shooting, pause, navigation, level transitions)
+- `controller/strategy/` — interchangeable behaviors (enemy movement, enemy shooting, ship shooting)
+- `factory/` — centralized creation of commands/screens/states (`CommandFactory`, `ScreenFactory`, `GameStateFactory`)
+
+### State Pattern (game flow)
+Game flow is modeled explicitly with **states** under `model/state/`, driven by `StateType` and created via `GameStateFactory`.
+
+**Implemented states:**
+- Shell: `MenuState`, `InstructionsState`
+- Levels: `LevelOneState`, `LevelTwoState`, `LevelThreeState`, `LevelBossState`
+- Between levels: `InBetweenOneTwoState`, `InBetweenTwoThreeState`, `InBetweenThreeBossState`
+- Overlay: `PauseState`, `GameWinState`, `GameOverState`
+
+State transitions are handled through commands (e.g., pause, go to menu, next level, game over, game win), keeping the game loop clean and making it easier to add new screens/levels.
+
+### Factory Pattern (state/screen creation)
+- `GameStateFactory` creates the correct `GameState` from a `StateType`, ensuring all state dependencies are built consistently.
+- `ScreenFactory` centralizes the creation of Lanterna views/screens (including level screens like `createLevelOneScreen`, etc.).
+- `CommandFactory` centralizes the creation of commands for gameplay and navigation.
+
+`GameStateFactory` maintains a shared `PowerUpManager` instance (static) used across levels, ensuring unlocked power-ups persist across level transitions and restarts.
+
+### Command Pattern (input handling)
+Input is decoupled from gameplay logic via `controller/command` and `InputHandler`. Keys are bound to commands such as:
+- Movement/shooting: `MoveLeftCommand`, `MoveRightCommand`, `ShootCommand`
+- Gameflow/navigation: `PauseCommand`, `QuitCommand`, `RestartCommand`, `ContinueCommand`, `MenuCommand`, `InstructionsCommand`
+- State transitions: `LevelOneCommand`, `LevelTwoCommand`, `LevelThreeCommand`, `LevelBossCommand`, `InBetween...Command`, `GameOverCommand`, `GameWinCommand`
+
+This keeps the states/controllers focused on game rules rather than raw input handling.
+
+### Strategy Pattern (behavior variation)
+Different behaviors are represented through strategies under `controller/strategy/`:
+- Enemy movement: `ClassicLineMovement` (`EnemyMovementStrategy`)
+- Enemy shooting: `BasicShooting`, `BossShooting`, `NoShooting` (`EnemyShootingStrategy`)
+- Ship shooting: `SingleShotStrategy`, `DoubleShotStrategy`, `TripleShotStrategy` (`ShipShootingStrategy`)
+
+This supports multiple enemy types (normal/tank/shooter/boss) and upgrades (multi-shot, faster shooting, etc.) without duplicating logic.
+
+### Observer Pattern (events and power-ups)
+Gameplay events and power-up effects are handled through observers under `model/observer/`, e.g.:
+- `ShipDeathObserver`
+- `ShipPowerUpObserver`
+- `EnemySlowDownObserver`
+
+This reduces coupling between systems (ship, power-ups, enemy behavior) and keeps the effect logic modular.
 
 ---
+## Known Code Smells / Trade-offs
 
-## Known Code Smells
-
-* **Complex Flow Control (Game.run):** The method relies heavily on multiple type checks (`instanceof`) to determine the active screen. This makes adding new screens difficult and error-prone.
-* **Large Class / Single Responsibility Violation:** The `GameplayController` handles too many responsibilities (updating positions, controlling player, managing screen updates). This makes testing and debugging difficult.
-* **Primitive Obsession / Scattered Constants:** Boundary values (min/max X and Y) are scattered throughout the code rather than being centralized, making layout adjustments hard.
-* **Feature Envy / Tight Coupling:** Controllers frequently access internal fields of model classes directly (e.g., `ship.getPosition().getX()`). This reduces encapsulation and makes the code brittle.
+- Some gameplay values (cooldowns/thresholds) are hardcoded for simplicity and could be centralized for easier tuning.
+- UI rendering depends on Lanterna/terminal behavior, so view-related code is naturally more coupled than pure game logic.
 
 ---
 
