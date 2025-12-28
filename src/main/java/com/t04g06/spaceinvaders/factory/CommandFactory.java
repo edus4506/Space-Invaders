@@ -41,8 +41,8 @@ public final class CommandFactory {
         return new PauseCommand(game);
     }
 
-    public static Command quitgame() {
-        return new QuitCommand();
+    public static Command quitgame(Game game) {
+        return new QuitCommand(game);
     }
 
     public static Command menu(Game game) {

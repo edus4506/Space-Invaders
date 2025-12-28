@@ -3,38 +3,40 @@ package com.t04g06.spaceinvaders.controller.command.gameflow;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.model.state.LevelState;
 import com.t04g06.spaceinvaders.model.state.StateType;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.*;
 
 class ContinueCommandTest {
 
-    @Test
-    void execute_changesStateWhenLastLevelExists() {
-        Game game = mock(Game.class);
-        LevelState levelState = mock(LevelState.class);
-        StateType stateType = mock(StateType.class);
+    private Game game;
+    private ContinueCommand continueCommand;
 
-        when(game.getAnteriorLevelState()).thenReturn(levelState);
-        when(levelState.getStateType()).thenReturn(stateType);
-
-        ContinueCommand command = new ContinueCommand(game);
-
-        command.execute();
-
-        verify(game).changeState(stateType, false);
+    @BeforeEach
+    void setUp() {
+        game = mock(Game.class);
+        continueCommand = new ContinueCommand(game);
     }
 
     @Test
-    void execute_doesNothingWhenLastLevelIsNull() {
-        Game game = mock(Game.class);
+    void executeWithAnteriorLevelStateChangesGameState() {
+        LevelState previousLevel = mock(LevelState.class);
+        when(previousLevel.getStateType()).thenReturn(StateType.LEVELONE);
+        when(game.getAnteriorLevelState()).thenReturn(previousLevel);
 
+        continueCommand.execute();
+
+        verify(game, atLeastOnce()).changeState(StateType.LEVELONE, false);
+    }
+
+    @Test
+    void executeWithNoAnteriorLevelStateDoesNothing() {
         when(game.getAnteriorLevelState()).thenReturn(null);
 
-        ContinueCommand command = new ContinueCommand(game);
-
-        command.execute();
+        continueCommand.execute();
 
         verify(game, never()).changeState(any(), anyBoolean());
     }
 }
+
