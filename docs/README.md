@@ -11,23 +11,59 @@ This project was developed by David Gomes, Eduardo Santos, and Tiago Ribeiro for
 
 ## Screenshots
 
-### Main Menu
+### Main Menu   
 
-![Main Menu](Images/Screenshots/MainMenu.png)
+![Main Menu](docs/Images/Screenshots/MainMenu.png)
 
 **Fig 1. Main Menu**
 
 ### Gameplay
 
-![Gameplay](Images/Screenshots/Gameplay.png)
+![Gameplay](docs/Images/Screenshots/Level1.png)
 
-**Fig 2. Gameplay**
+**Fig 2. Gameplay - Level 1**
+
+![Gameplay](docs/Images/Screenshots/Level2.png)
+
+**Fig 3. Gameplay - Level 2**
+
+![Gameplay](docs/Images/Screenshots/Level3.png)
+
+**Fig 4. Gameplay - Level 3**
+
+![Gameplay](docs/Images/Screenshots/BossLevel.png)
+
+**Fig 5. Gameplay - Boss Level**
+
+### Upgrades
+
+![PauseScreen](docs/Images/Screenshots/UpgradeScreen.png)
+
+**Fig 6. Upgrade Menu**
 
 ### Pause Screen
 
-![PauseScreen](Images/Screenshots/PauseScreen.png)
+![PauseScreen](docs/Images/Screenshots/PauseScreen.png)
 
-**Fig 3. PauseScreen**
+**Fig 7. Pause Menu**
+
+### Instructions
+
+![Instructions](docs/Images/Screenshots/Instructions.png)
+
+**Fig 8. Instructions Menu**
+
+### Game Win
+
+![GameWin](docs/Images/Screenshots/GameWin.png)
+
+**Fig 9. Game Win Screen**
+
+### Game Over
+
+![PauseScreen](docs/Images/Screenshots/GameOver.png)
+
+**Fig 10. Game Over Screen**
 
 ---
 
