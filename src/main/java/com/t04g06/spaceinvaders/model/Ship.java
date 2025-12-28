@@ -16,7 +16,7 @@ public class Ship implements Subject<ShipEvent> {
     private final Position initialPosition;
     private int health;
     private int maxHealth;
-    private final int defaultShotCooldown = 1000;
+    private int defaultShotCooldown = 1000;
     private int shotCooldown;
     private ShipShootingStrategy shootingStrategy;
     private final List<Observer<ShipEvent>> observers = new ArrayList<>();
@@ -91,6 +91,10 @@ public class Ship implements Subject<ShipEvent> {
 
     public int getDefaultShotCooldown() {
         return defaultShotCooldown;
+    }
+
+    public void setDefaultShotCooldown(int cooldown) {
+        this.defaultShotCooldown = cooldown;
     }
 
     public void setShootingStrategy(ShipShootingStrategy strategy) {

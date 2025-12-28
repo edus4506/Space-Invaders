@@ -3,7 +3,6 @@ package com.t04g06.spaceinvaders.model.state.level;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.controller.BulletController;
@@ -12,151 +11,100 @@ import com.t04g06.spaceinvaders.controller.command.Command;
 import com.t04g06.spaceinvaders.controller.command.InputHandler;
 import com.t04g06.spaceinvaders.controller.strategy.movement.ClassicLineMovement;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
-import com.t04g06.spaceinvaders.model.*;
-import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
-import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
+import com.t04g06.spaceinvaders.model.levels.*;
 import com.t04g06.spaceinvaders.model.observer.EnemySlowDownObserver;
 import com.t04g06.spaceinvaders.model.observer.ShipDeathObserver;
 import com.t04g06.spaceinvaders.model.observer.ShipPowerUpObserver;
 import com.t04g06.spaceinvaders.model.state.GameState;
 import com.t04g06.spaceinvaders.model.state.LevelState;
 import com.t04g06.spaceinvaders.model.state.StateType;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 
 public class LevelOneState implements GameState, LevelState {
 
     private final Game game;
+    private final LevelOneSpace space;
+    private final ScreenViewLevel<LevelOneSpace> view;
 
-    private final LevelOneSpace levelOneSpace;
-    private final ScreenViewLevel<LevelOneSpace> gameplayScreen;
-
-    private final EnemyLineController enemyController;
     private final BulletController bulletController;
-    private final PowerUpManager powerUpManager;
-    private ScoreManager scoreManager;
+    private final EnemyWaveManager waveManager;
+    private final ScoreManager scoreManager;
 
-    private ShipDeathObserver shipDeathObserver;
-    private ShipPowerUpObserver powerUpObserver;
+    private final InputHandler input = new InputHandler();
 
-    private final InputHandler input;
+    public LevelOneState(Game game, ScreenViewLevel<LevelOneSpace> view, PowerUpManager powerUpManager, ScoreManager scoreManager) {
 
-    private int wave = 0;
-    private boolean movingLeft = true;
-    private int currentY = 10;
-    private boolean newLine = true;
-
-    public LevelOneState(Game game, ScreenViewLevel<LevelOneSpace> gameplayScreen, PowerUpManager powerUpManager, ScoreManager scoreManager) {
         this.game = game;
-
-        this.levelOneSpace = new LevelOneSpace(game.getTerminalWidth(), game.getTerminalHeight());
-
-        this.gameplayScreen = gameplayScreen;
-        this.powerUpManager = powerUpManager;
-        this.enemyController = new EnemyLineController(new ClassicLineMovement());
-        this.bulletController = new BulletController(scoreManager);
+        this.view = view;
         this.scoreManager = scoreManager;
 
-        this.shipDeathObserver = new ShipDeathObserver(game);
-        levelOneSpace.getShip().addObserver(shipDeathObserver);
+        this.space = new LevelOneSpace(game.getTerminalWidth(), game.getTerminalHeight());
 
-        powerUpObserver = new ShipPowerUpObserver(levelOneSpace.getShip(), levelOneSpace);
-        powerUpManager.addObserver(powerUpObserver);
+        EnemyLineController enemyController = new EnemyLineController(new ClassicLineMovement());
+        ClassicLineCreator lineCreator = new ClassicLineCreator();
+        WaveCompletionHandler completionHandler = game1 -> CommandFactory.inbetweenonetwo(game).execute();
 
-        EnemySlowDownObserver enemySlowDownObserver = new EnemySlowDownObserver(levelOneSpace);
-        powerUpManager.addObserver(enemySlowDownObserver);
+        this.waveManager = new EnemyWaveManager(enemyController, completionHandler, lineCreator);
+        this.bulletController = new BulletController(scoreManager);
 
-        this.input = new InputHandler();
-        input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelOneSpace));
-        input.bind(KeyType.ArrowRight, CommandFactory.moveRight(levelOneSpace));
-        input.bind('a', CommandFactory.moveLeft(levelOneSpace));
-        input.bind('d', CommandFactory.moveRight(levelOneSpace));
-        input.bind('A', CommandFactory.moveLeft(levelOneSpace));
-        input.bind('D', CommandFactory.moveRight(levelOneSpace));
-        input.bind(' ', CommandFactory.shoot(levelOneSpace));
+        setupObservers(powerUpManager);
+        setupInput();
+    }
+
+    private void setupObservers(PowerUpManager powerUpManager) {
+        space.getShip().addObserver(new ShipDeathObserver(game));
+        powerUpManager.addObserver(new ShipPowerUpObserver(space.getShip(), space));
+        powerUpManager.replayUnlockedPowerUps();
+    }
+
+    private void setupInput() {
+        input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(space));
+        input.bind(KeyType.ArrowRight, CommandFactory.moveRight(space));
+        input.bind('a', CommandFactory.moveLeft(space));
+        input.bind('A', CommandFactory.moveLeft(space));
+        input.bind('d', CommandFactory.moveRight(space));
+        input.bind('D', CommandFactory.moveRight(space));
+        input.bind(' ', CommandFactory.shoot(space));
         input.bind(KeyType.Escape, CommandFactory.pausegame(game));
     }
 
-    public LevelOneSpace getLevelOneSpace() {
-        return levelOneSpace;
+    @Override
+    public void update(TextGraphics graphics) {
+        updateCooldown();
+        waveManager.update(space, game);
+        bulletController.update(space);
+        view.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), scoreManager, space);
+    }
+
+    private void updateCooldown() {
+        long elapsed = System.currentTimeMillis() - space.getLastShotTime();
+        double percent = Math.min(1.0, (double) elapsed / space.getShip().getShotCooldown());
+        space.setCooldownPercent(percent);
+    }
+
+    @Override
+    public void handleInput(KeyStroke key) {
+        Command command = input.handle(key);
+        if (command != null) command.execute();
     }
 
     @Override
     public void restartLevel() {
-        levelOneSpace.getShip().reset();
-        levelOneSpace.getBullets().clear();
-        levelOneSpace.getEnemies().clear();
-        wave = 0;
-        movingLeft = true;
-        currentY = 10;
-        newLine = true;
-        levelOneSpace.setLastShotTime(0);
-        levelOneSpace.setCooldownPercent(0.0);
+        space.getShip().reset();
+        space.getBullets().clear();
+        space.getEnemies().clear();
+        space.setLastShotTime(0);
+        space.setCooldownPercent(0.0);
+        waveManager.reset();
+    }
+
+    public LevelOneSpace getLevelOneSpace() {
+        return space;
     }
 
     @Override
     public StateType getStateType() {
         return StateType.LEVELONE;
-    }
-
-    @Override
-    public void update(TextGraphics graphics) {
-        long now = System.currentTimeMillis();
-        long elapsed = now - levelOneSpace.getLastShotTime();
-        levelOneSpace.setCooldownPercent(Math.min(1.0, (double) elapsed / levelOneSpace.getShip().getShotCooldown()));
-
-        updateEnemies(game);
-        bulletController.update(levelOneSpace);
-
-        gameplayScreen.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), scoreManager, levelOneSpace);
-    }
-
-    @Override
-    public void handleInput(KeyStroke key) {
-
-        Command command = input.handle(key);
-        if (command != null) {
-            command.execute();
-        }
-    }
-
-    private void updateEnemies(Game game) {
-        if (levelOneSpace.getEnemies().isEmpty()) {
-            if (wave < levelOneSpace.getEnemyLineCount()) {
-                if (wave!=0) movingLeft = !movingLeft;
-                levelOneSpace.createEnemyLine(wave);
-                wave++;
-                newLine = false;
-            } else {
-                CommandFactory.inbetweenonetwo(game).execute();
-                return;
-            }
-        }
-
-        else if (wave < levelOneSpace.getEnemyLineCount() && newLine) {
-            levelOneSpace.createEnemyLine(wave);
-            wave++;
-            newLine = false;
-        }
-
-        enemyController.update(levelOneSpace, movingLeft);
-
-        if (!levelOneSpace.getEnemies().isEmpty()) {
-            int y = levelOneSpace.getEnemies().getFirst().getPosition().y();
-            if (y > currentY) {
-                movingLeft = !movingLeft;
-                currentY = y;
-                newLine = true;
-            }
-            else if(y < currentY){
-                currentY--;
-            }
-
-            for (Enemy e : levelOneSpace.getEnemies()) {
-                if (e.getPosition().y() + 5 >= levelOneSpace.getShip().getPosition().y()) {
-                    CommandFactory.gameover(game).execute();
-                    return;
-                }
-            }
-        }
     }
 }
