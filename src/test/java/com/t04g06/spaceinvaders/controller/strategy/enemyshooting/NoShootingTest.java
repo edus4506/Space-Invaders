@@ -11,7 +11,7 @@ class NoShootingTest {
 
     static class TestEnemy extends Enemy {
         TestEnemy() {
-            super(0, 0, EnemyType.BASIC, 1);
+            super(0, 0, EnemyType.BASIC, 1, 7, 4);
         }
     }
 

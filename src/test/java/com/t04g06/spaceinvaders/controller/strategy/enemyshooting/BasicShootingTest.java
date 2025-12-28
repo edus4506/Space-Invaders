@@ -66,7 +66,7 @@ class BasicShootingTest {
         assertEquals(1, bullets.size());
         Bullet b = bullets.getFirst();
         assertTrue(b.isFromEnemy());
-        assertEquals(1, b.getBullet_speed());
+        assertEquals(1, b.getSpeed());
         assertEquals(enemy.getPosition().x() + 3, b.getPosition().x());
         assertEquals(enemy.getPosition().y() + 4, b.getPosition().y());
         assertEquals(now, enemy.getLastShotTime());

@@ -28,8 +28,16 @@ public class Bullet {
         return position;
     }
 
+    public void setPosition(Position position) {
+        this.position = position;
+    }
+
     public boolean isActive() {
         return active;
+    }
+
+    public int getSpeed() {
+        return speed;
     }
 
     public void setSpeed(int speed) {
