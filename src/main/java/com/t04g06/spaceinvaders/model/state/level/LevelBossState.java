@@ -65,6 +65,6 @@ public class LevelBossState extends AbstractLevelState<LevelBossSpace> {
 
     @Override
     public StateType getStateType() {
-        return StateType.LEVELTWO;
+        return StateType.LEVELBOSS;
     }
 }
