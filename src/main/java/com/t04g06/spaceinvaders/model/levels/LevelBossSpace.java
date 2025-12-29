@@ -7,18 +7,7 @@ import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.enemytypes.BossEnemy;
 import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 
-public class LevelBossSpace implements EnemyLevelSpace {
-
-    private final int width;
-    private final int height;
-
-    private final Ship ship;
-    private final List<Bullet> bullets = new ArrayList<>();
-    private final List<Enemy> enemies = new ArrayList<>();
-    private Position collision = new Position(0,0);
-    private Position shipCollision = new Position(0, 0);
-
-    private long enemyMoveDelayModifier = 0;
+public class LevelBossSpace extends AbstractLevelSpace {
 
     private final EnemyType[] lineTypes = {
             EnemyType.TANK,
@@ -26,20 +15,24 @@ public class LevelBossSpace implements EnemyLevelSpace {
             EnemyType.SHOOTER
     };
 
-    private final int enemyLineCount = lineTypes.length;
     private final int enemyCount[] = {3, 1, 5};
 
-    private boolean shipHit = false;
-
-    public LevelBossSpace(int terminalWidth, int terminalHeight){
-        this.width = terminalWidth;
-        this.height = terminalHeight;
-        this.ship = new Ship(width / 2, height - 7, 3);
+    public LevelBossSpace(int width, int height){
+        super(width, height, width / 2, height - 7, 3);
+        ship.setDefaultShotCooldown(1000);
+        ship.setShotCooldown(1000);
     }
 
+    @Override
+    public EnemyType[] getLineTypes() { return lineTypes; }
+
+    @Override
+    public int getEnemyCount(int lineIndex) { return enemyCount[lineIndex]; }
+
+    @Override
     public void createEnemyLine(int linesAdded){
         int startX = (linesAdded % 2 == 0)
-                ? width - 10 - ((enemyCount[linesAdded] - 1) * 12)
+                ? width - 10 - ((getEnemyCount(linesAdded) - 1) * 12)
                 : 5;
 
         EnemyType type = lineTypes[linesAdded];
@@ -56,80 +49,4 @@ public class LevelBossSpace implements EnemyLevelSpace {
         }
     }
 
-    public void resetLevel() {
-        ship.reset();
-        bullets.clear();
-        enemies.clear();
-        collision = new Position(0,0);
-        shipCollision = new Position(0,0);
-        shipHit = false;
-    }
-
-    public Ship getShip(){
-        return ship;
-    }
-
-    public List<Enemy> getEnemies(){
-        return enemies;
-    }
-
-    public List<Bullet> getBullets() {
-        return bullets;
-    }
-
-    public int getMinX(){
-        return 0;
-    }
-
-    public int getMaxX(){
-        return width - 5;
-    }
-
-    public int getMinY() {
-        return 0;
-    }
-
-    public int getMaxY() {
-        return height - 1;
-    }
-
-    public int getEnemyLineCount() {
-        return enemyLineCount;
-    }
-
-    public Position getCollisions() {
-        return collision;
-    }
-
-    public void setCollision(Position collision) {
-        this.collision = collision;
-    }
-
-    public Position getShipCollision() {
-        return shipCollision;
-    }
-
-    public void setShipCollision(Position shipCollision) {
-        this.shipCollision = shipCollision;
-    }
-
-    public double getCooldownPercent() {
-        return ship.getCooldownPercent();
-    }
-
-    public boolean isShipHit() {
-        return shipHit;
-    }
-
-    public void setShipHit(boolean shipHit) {
-        this.shipHit = shipHit;
-    }
-
-    public long getEnemyMoveDelayModifier() {
-        return enemyMoveDelayModifier;
-    }
-
-    public void setEnemyMoveDelayModifier(long delay) {
-        this.enemyMoveDelayModifier = delay;
-    }
 }
