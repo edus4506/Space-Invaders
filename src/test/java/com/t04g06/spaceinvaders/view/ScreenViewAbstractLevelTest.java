@@ -114,9 +114,9 @@ class ScreenViewAbstractLevelTest {
 
         List<Enemy> enemies = List.of(
                 new BasicEnemy(1, 1),
-                new Enemy(5, 5, EnemyType.SHOOTER, 1) {},
-                new Enemy(10, 10, EnemyType.TANK, 2) {},
-                new Enemy(15, 15, EnemyType.BOSS, 10) {}
+                new Enemy(5, 5, EnemyType.SHOOTER, 1, 7, 4) {},
+                new Enemy(10, 10, EnemyType.TANK, 2, 7, 4) {},
+                new Enemy(15, 15, EnemyType.BOSS, 10, 13, 8) {}
         );
 
         assertDoesNotThrow(() ->

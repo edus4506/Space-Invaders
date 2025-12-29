@@ -17,6 +17,7 @@ public class EnemySlowDownPowerUp implements PowerUp {
 
     @Override
     public void apply(Ship ship, EnemyLevelSpace space) {
-
+        long current = space.getEnemyMoveDelayModifier();
+        space.setEnemyMoveDelayModifier(current + slowDown);
     }
 }

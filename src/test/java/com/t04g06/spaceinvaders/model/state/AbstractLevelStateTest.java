@@ -5,30 +5,37 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.ScoreManager;
-import com.t04g06.spaceinvaders.controller.command.Command;
-import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.LevelSpace;
 import com.t04g06.spaceinvaders.model.Ship;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class AbstractLevelStateTest {
 
-    static class TestLevelState extends AbstractLevelState<EnemyLevelSpace> {
+    static class TestLevelState extends AbstractLevelState<LevelSpace> {
 
-        TestLevelState(Game game, EnemyLevelSpace levelSpace, ScoreManager scoreManager) {
+        boolean resetExtraCalled = false;
+
+        TestLevelState(Game game, LevelSpace levelSpace, ScoreManager scoreManager) {
             super(game, levelSpace, scoreManager);
         }
 
         @Override
-        protected void updateEnemies() {
+        protected void resetExtraState() {
+            resetExtraCalled = true;
         }
 
         @Override
-        public void update(TextGraphics graphics) {
-        }
+        public void setupObservers(PowerUpManager powerUpManager) {}
+
+        @Override
+        protected void updateEnemies() {}
+
+        @Override
+        public void update(TextGraphics graphics) {}
 
         @Override
         public StateType getStateType() {
@@ -36,77 +43,117 @@ class AbstractLevelStateTest {
         }
     }
 
-    @Test
-    void handleInput_executesBoundCommand() {
-        Game game = mock(Game.class);
-        EnemyLevelSpace space = mock(EnemyLevelSpace.class);
-
-        TestLevelState state = new TestLevelState(game, space, mock(ScoreManager.class));
-
-        Command cmd = mock(Command.class);
-        state.input.bind(KeyType.F1, cmd);
-
-        state.handleInput(new KeyStroke(KeyType.F1));
-
-        verify(cmd).execute();
+    private TestLevelState createState(Game game, LevelSpace levelSpace) {
+        return new TestLevelState(game, levelSpace, mock(ScoreManager.class));
     }
 
     @Test
-    void handleInput_doesNothingWhenNoCommandIsBound() {
+    void constructor_initializesAllCoreFields() {
         Game game = mock(Game.class);
-        EnemyLevelSpace space = mock(EnemyLevelSpace.class);
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        ScoreManager scoreManager = mock(ScoreManager.class);
 
-        TestLevelState state = new TestLevelState(game, space, mock(ScoreManager.class));
+        TestLevelState state = new TestLevelState(game, levelSpace, scoreManager);
 
-        state.handleInput(new KeyStroke(KeyType.F2));
+        assertSame(game, state.game);
+        assertSame(levelSpace, state.levelSpace);
+        assertSame(scoreManager, state.scoreManager);
+        assertNotNull(state.bulletController);
     }
 
     @Test
-    void restartLevel_resetsShipClearsCollectionsAndResetsFlags() {
+    void handleInput_escapeKey_executesPauseCommand() {
         Game game = mock(Game.class);
-        EnemyLevelSpace space = mock(EnemyLevelSpace.class);
-        Ship ship = mock(Ship.class);
+        LevelSpace levelSpace = mock(LevelSpace.class);
 
-        ArrayList<Object> bullets = new ArrayList<>();
-        bullets.add(new Object());
+        TestLevelState state = createState(game, levelSpace);
 
-        ArrayList<Object> enemies = new ArrayList<>();
-        enemies.add(new Object());
+        state.handleInput(new KeyStroke(KeyType.Escape));
 
-        when(space.getShip()).thenReturn(ship);
-        when(space.getBullets()).thenReturn((ArrayList) bullets);
-        when(space.getEnemies()).thenReturn((ArrayList) enemies);
+        verify(game, times(1)).changeState(StateType.PAUSE, false);
+    }
 
-        TestLevelState state = new TestLevelState(game, space, mock(ScoreManager.class));
+    @Test
+    void handleInput_multipleMoveLeftBindings_movesShipLeft() {
+        Game game = mock(Game.class);
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        ScoreManager scoreManager = mock(ScoreManager.class);
 
-        state.wave = 5;
-        state.direction = false;
-        state.currentY = 99;
-        state.newLine = false;
+        Ship ship = new Ship(10, 5, 3);
+        when(levelSpace.getShip()).thenReturn(ship);
+
+        // caso o ShipController use limites
+        when(levelSpace.getMinX()).thenReturn(0);
+        when(levelSpace.getMaxX()).thenReturn(200);
+
+        TestLevelState state = new TestLevelState(game, levelSpace, scoreManager);
+
+        int x0 = ship.getPosition().x();
+
+        state.handleInput(new KeyStroke('a', false, false));
+        int x1 = ship.getPosition().x();
+        assertTrue(x1 < x0);
+
+        state.handleInput(new KeyStroke('A', false, false));
+        int x2 = ship.getPosition().x();
+        assertTrue(x2 < x1);
+
+        state.handleInput(new KeyStroke(KeyType.ArrowLeft));
+        int x3 = ship.getPosition().x();
+        assertTrue(x3 < x2);
+    }
+
+    @Test
+    void handleInput_multipleMoveRightBindings_movesShipRight() {
+        Game game = mock(Game.class);
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        ScoreManager scoreManager = mock(ScoreManager.class);
+
+        Ship ship = new Ship(10, 5, 3);
+        when(levelSpace.getShip()).thenReturn(ship);
+
+        when(levelSpace.getMinX()).thenReturn(0);
+        when(levelSpace.getMaxX()).thenReturn(200);
+
+        TestLevelState state = new TestLevelState(game, levelSpace, scoreManager);
+
+        int x0 = ship.getPosition().x();
+
+        state.handleInput(new KeyStroke('d', false, false));
+        int x1 = ship.getPosition().x();
+        assertTrue(x1 > x0);
+
+        state.handleInput(new KeyStroke('D', false, false));
+        int x2 = ship.getPosition().x();
+        assertTrue(x2 > x1);
+
+        state.handleInput(new KeyStroke(KeyType.ArrowRight));
+        int x3 = ship.getPosition().x();
+        assertTrue(x3 > x2);
+    }
+
+    @Test
+    void handleInput_unboundKey_doesNothing() {
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        Game game = mock(Game.class);
+
+        TestLevelState state = createState(game, levelSpace);
+
+        state.handleInput(new KeyStroke('x', false, false));
+
+        verifyNoInteractions(game, levelSpace);
+    }
+
+    @Test
+    void restartLevel_resetsLevelAndExtraState() {
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        Game game = mock(Game.class);
+
+        TestLevelState state = createState(game, levelSpace);
 
         state.restartLevel();
 
-        verify(ship).reset();
-        verify(space).setLastShotTime(0);
-        verify(space).setCooldownPercent(0.0);
-
-        assert(bullets.isEmpty());
-        assert(enemies.isEmpty());
-        assert(state.wave == 0);
-        assert(state.direction);
-        assert(state.currentY == 10);
-        assert(state.newLine);
-    }
-
-    @Test
-    void updateBulletsAndEnemies_callsUpdateEnemies() {
-        Game game = mock(Game.class);
-        EnemyLevelSpace space = mock(EnemyLevelSpace.class);
-
-        TestLevelState state = spy(new TestLevelState(game, space, mock(ScoreManager.class)));
-
-        state.updateBulletsAndEnemies();
-
-        verify(state).updateEnemies();
+        verify(levelSpace, times(1)).resetLevel();
+        assertTrue(state.resetExtraCalled);
     }
 }

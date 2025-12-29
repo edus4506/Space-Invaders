@@ -1,25 +1,18 @@
 package com.t04g06.spaceinvaders.model.levels;
 
-import java.util.ArrayList;
-import java.util.List;
 import com.t04g06.spaceinvaders.factory.EnemyFactory;
-import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 
-public class LevelTwoSpace implements EnemyLevelSpace {
+public class LevelTwoSpace extends AbstractLevelSpace {
 
-    private final int width;
-    private final int height;
-
-    private final Ship ship;
-    private final List<Bullet> bullets = new ArrayList<>();
-    private final List<Enemy> enemies = new ArrayList<>();
-    private Position collision = new Position(0,0);
-    private Position shipCollision = new Position(0, 0);
-    private long enemyMoveDelayModifier = 0;
-
-    private long lastShotTime = 0;
-    private double cooldownPercent = 1.0;
+    private static final int ENEMY_COUNT = 7;
+    private static final int SHOT_COOLDOWN = 1000;
+    private static final int SHIP_LIVES = 3;
+    private static final int ENEMY_Y_POSITION = 10;
+    private static final int ENEMY_SPACING = 12;
+    private static final int LEFT_START_X = 5;
+    private static final int RIGHT_MARGIN = 10;
+    private static final int ENEMY_MOVE_DELAY = 85;
 
     private final EnemyType[] lineTypes = {
             EnemyType.TANK,
@@ -28,107 +21,30 @@ public class LevelTwoSpace implements EnemyLevelSpace {
             EnemyType.SHOOTER
     };
 
-    private final int enemyLineCount = lineTypes.length;
-    private final int enemyCount = 7;
 
-    private boolean shipHit = false;
 
-    public LevelTwoSpace(int terminalWidth, int terminalHeight){
-        this.width = terminalWidth;
-        this.height = terminalHeight;
-        this.ship = new Ship(width / 2, height - 7, 3);
+    public LevelTwoSpace(int width, int height){
+        super(width, height, width / 2, height - 7, SHIP_LIVES);
+        ship.setDefaultShotCooldown(SHOT_COOLDOWN);
+        ship.setShotCooldown(SHOT_COOLDOWN);
     }
 
+    @Override
+    public EnemyType[] getLineTypes() { return lineTypes; }
+
+    @Override
+    public int getEnemyCount(int lineIndex) { return ENEMY_COUNT; }
+
+    @Override
     public void createEnemyLine(int linesAdded){
         int startX = (linesAdded % 2 == 0)
-                ? width - 10 - ((enemyCount - 1) * 12)
-                : 5;
+                ? width - RIGHT_MARGIN - ((ENEMY_COUNT - 1) * ENEMY_SPACING)
+                : LEFT_START_X;
 
         EnemyType type = lineTypes[linesAdded];
 
-        for (int i = 0; i < enemyCount; i++) {
-            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10, 85));
+        for (int i = 0; i < ENEMY_COUNT; i++) {
+            enemies.add(EnemyFactory.createEnemy(type, startX + i * ENEMY_SPACING, ENEMY_Y_POSITION, ENEMY_MOVE_DELAY));
         }
-    }
-
-
-    public Ship getShip(){
-        return ship;
-    }
-
-    public List<Enemy> getEnemies(){
-        return enemies;
-    }
-
-    public List<Bullet> getBullets() {
-        return bullets;
-    }
-
-    public int getMinX(){
-        return 0;
-    }
-
-    public int getMaxX(){
-        return width - 5;
-    }
-
-    public int getMinY() {
-        return 0;
-    }
-
-    public int getMaxY() {
-        return height - 1;
-    }
-
-    public int getEnemyLineCount() {
-        return enemyLineCount;
-    }
-
-    public Position getCollisions() {
-        return collision;
-    }
-
-    public void setCollision(Position collision) {
-        this.collision = collision;
-    }
-
-    public Position getShipCollision() {
-        return shipCollision;
-    }
-
-    public void setShipCollision(Position shipCollision) {
-        this.shipCollision = shipCollision;
-    }
-
-    public long getLastShotTime() {
-        return lastShotTime;
-    }
-
-    public void setLastShotTime(long lastShotTime) {
-        this.lastShotTime = lastShotTime;
-    }
-
-    public double getCooldownPercent() {
-        return cooldownPercent;
-    }
-
-    public void setCooldownPercent(double cooldownPercent) {
-        this.cooldownPercent = cooldownPercent;
-    }
-
-    public boolean isShipHit() {
-        return shipHit;
-    }
-
-    public void setShipHit(boolean shipHit) {
-        this.shipHit = shipHit;
-    }
-
-    public long getEnemyMoveDelayModifier() {
-        return enemyMoveDelayModifier;
-    }
-
-    public void setEnemyMoveDelayModifier(long delay) {
-        this.enemyMoveDelayModifier = delay;
     }
 }

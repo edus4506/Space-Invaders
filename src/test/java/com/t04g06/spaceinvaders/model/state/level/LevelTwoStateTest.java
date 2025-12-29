@@ -1,149 +1,153 @@
 package com.t04g06.spaceinvaders.model.state.level;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.ScoreManager;
-import com.t04g06.spaceinvaders.model.Bullet;
+import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.model.Enemy;
+import com.t04g06.spaceinvaders.model.LevelSpace;
 import com.t04g06.spaceinvaders.model.Position;
+import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
+import com.t04g06.spaceinvaders.model.levels.EnemyWaveManager;
+import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.levels.LevelThreeSpace;
 import com.t04g06.spaceinvaders.model.levels.LevelTwoSpace;
+import com.t04g06.spaceinvaders.model.observer.Observer;
+import com.t04g06.spaceinvaders.model.observer.EnemySlowDownObserver;
+import com.t04g06.spaceinvaders.model.observer.ShipPowerUpObserver;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.model.state.StateType;
 import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.lang.reflect.Field;
+
 import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-public class LevelTwoStateTest {
+class LevelTwoStateTest {
 
     private Game game;
-    private ScreenViewLevel<LevelTwoSpace> screenView;
+    private ScreenViewLevel<LevelTwoSpace> view;
     private PowerUpManager powerUpManager;
     private ScoreManager scoreManager;
-    private LevelTwoState levelTwoState;
     private TextGraphics graphics;
+
+    private BulletController bulletControllerMock;
 
     @BeforeEach
     void setUp() {
         game = mock(Game.class);
-        screenView = mock(ScreenViewLevel.class);
+        view = mock(ScreenViewLevel.class);
         powerUpManager = mock(PowerUpManager.class);
-        scoreManager = mock(ScoreManager.class);
+        scoreManager = new ScoreManager();
         graphics = mock(TextGraphics.class);
 
-        levelTwoState = new LevelTwoState(game, screenView, powerUpManager, scoreManager);
+        when(game.getTerminalWidth()).thenReturn(128);
+        when(game.getTerminalHeight()).thenReturn(96);
     }
 
-    @Test
-    void getStateTypeReturnsLevelOne() {
-        assertEquals(StateType.LEVELTWO, levelTwoState.getStateType());
-    }
-
-    @Test
-    void restartLevelOne() {
-
-        levelTwoState.getLevelTwoSpace().createEnemyLine(1);
-        levelTwoState.getLevelTwoSpace().getBullets().add(new Bullet(10, 10));
-        levelTwoState.getLevelTwoSpace().getShip().takeDamage(1);
-        levelTwoState.getLevelTwoSpace().setCooldownPercent(10);
-        levelTwoState.getLevelTwoSpace().setLastShotTime(10);
-
-        levelTwoState.restartLevel();
-
-        assertEquals(3, levelTwoState.getLevelTwoSpace().getShip().getHealth());
-        assertEquals(0, levelTwoState.getLevelTwoSpace().getBullets().size());
-        assertEquals(0, levelTwoState.getLevelTwoSpace().getEnemies().size());
-        assertEquals(0.0, levelTwoState.getLevelTwoSpace().getCooldownPercent());
-        assertEquals(0, levelTwoState.getLevelTwoSpace().getLastShotTime());
-    }
-
-    @Test
-    void handleInputExecutesCommandWithoutException() {
-        KeyStroke leftArrow = mock(KeyStroke.class);
-        KeyStroke rightArrow = mock(KeyStroke.class);
-
-        when(leftArrow.getKeyType()).thenReturn(KeyType.ArrowLeft);
-        when(rightArrow.getKeyType()).thenReturn(KeyType.ArrowRight);
-
-        assertDoesNotThrow(() -> levelTwoState.handleInput(leftArrow));
-        assertDoesNotThrow(() -> levelTwoState.handleInput(rightArrow));
-    }
-
-    @Test
-    void updateEnemiesCreatesAllEnemyLines() {
-        LevelTwoSpace space = levelTwoState.getLevelTwoSpace();
-
-        assertTrue(space.getEnemies().isEmpty());
-
-        int enemyCount = 7;
-        int totalWaves = space.getEnemyLineCount();
-
-        assertEquals(4, totalWaves);
-
-        for (int i = 0; i < totalWaves; i++) {
-            levelTwoState.update(graphics);
-
-            for (Enemy e : space.getEnemies()) {
-                e.setPosition(new Position(e.getPosition().x(), e.getPosition().y() + 10));
-            }
-
-            levelTwoState.update(graphics);
+    static class TestEnemy extends Enemy {
+        public TestEnemy(int x, int y) {
+            super(x, y, EnemyType.BASIC, 1, 1, 1);
         }
+    }
 
-        assertEquals(enemyCount * totalWaves, space.getEnemies().size());
+    private LevelTwoState createStateWithBulletMock() throws Exception {
+        LevelTwoState state = new LevelTwoState(game, view, powerUpManager, scoreManager);
+
+        bulletControllerMock = mock(BulletController.class);
+        Field bulletField = LevelTwoState.class.getSuperclass().getDeclaredField("bulletController");
+        bulletField.setAccessible(true);
+        bulletField.set(state, bulletControllerMock);
+
+        return state;
     }
 
     @Test
-    void updateTriggersGameOverWhenEnemyReachesShip() {
-        LevelTwoSpace space = levelTwoState.getLevelTwoSpace();
-
-        for (Enemy e : space.getEnemies()) {
-            e.setPosition(new Position(e.getPosition().x(), space.getShip().getPosition().y()));
-        }
-
-        levelTwoState.update(graphics);
-
-        verify(game, atLeastOnce()).changeState(eq(StateType.GAMEOVER), eq(false));
+    void getStateType_returnsLEVELTWO() throws Exception {
+        LevelTwoState state = createStateWithBulletMock();
+        assertEquals(StateType.LEVELTWO, state.getStateType());
     }
 
     @Test
-    void updateTriggersInBetweenTwoThreeWhenEnemiesDie() {
-        LevelTwoSpace space = levelTwoState.getLevelTwoSpace();
+    void getLevelTwoSpace_isNotNull() throws Exception {
+        LevelTwoState state = createStateWithBulletMock();
+        assertNotNull(state.getLevelTwoSpace());
+    }
 
-        int totalWaves = space.getEnemyLineCount();
+    @Test
+    void constructor_registersPowerUpObservers_andReplaysUnlockedPowerUps_inOrder() throws Exception {
+        createStateWithBulletMock();
 
-        for (int i = 0; i < totalWaves; i++) {
-            levelTwoState.update(graphics);
-            for (Enemy e : space.getEnemies()) {
-                e.setPosition(new Position(e.getPosition().x(), e.getPosition().y() + 10));
-            }
-            levelTwoState.update(graphics);
-        }
+        ArgumentCaptor<Observer> captor = ArgumentCaptor.forClass(Observer.class);
+
+        verify(powerUpManager, times(2)).addObserver(captor.capture());
+
+        assertTrue(captor.getAllValues().stream().anyMatch(o -> o instanceof ShipPowerUpObserver));
+        assertTrue(captor.getAllValues().stream().anyMatch(o -> o instanceof EnemySlowDownObserver));
+
+        InOrder inOrder = inOrder(powerUpManager);
+        inOrder.verify(powerUpManager, times(2)).addObserver(any());
+        inOrder.verify(powerUpManager).replayUnlockedPowerUps();
+    }
+
+    @Test
+    void update_callsBulletController_andDraw() throws Exception {
+        LevelTwoState state = createStateWithBulletMock();
+        LevelTwoSpace space = state.getLevelTwoSpace();
+
+        state.update(graphics);
+
+        verify(bulletControllerMock).update(space);
+        verify(view).draw(eq(graphics), eq(128), eq(96), eq(scoreManager), eq(space));
+    }
+
+    @Test
+    void update_enemyReachesShip_triggersGameOver() throws Exception {
+        LevelTwoState state = createStateWithBulletMock();
+        LevelTwoSpace space = state.getLevelTwoSpace();
+
+        int shipY = space.getShip().getPosition().y();
+        TestEnemy enemy = new TestEnemy(0, shipY);
+        space.getEnemies().add(enemy);
+
+        state.update(graphics);
+
+        verify(game).changeState(StateType.GAMEOVER, false);
+    }
+
+    @Test
+    void resetExtraState_callsWaveManagerReset() throws Exception {
+        LevelTwoState state = createStateWithBulletMock();
+
+        Field waveField = LevelTwoState.class.getDeclaredField("waveManager");
+        waveField.setAccessible(true);
+        Object waveManager = waveField.get(state);
+
+        Object waveManagerSpy = spy(waveManager);
+        waveField.set(state, waveManagerSpy);
+
+        state.resetExtraState();
+        verify((EnemyWaveManager) waveManagerSpy).reset();
+    }
+
+    @Test
+    void update_allWavesFinished_triggersInBetweenOneTwo() throws Exception {
+        LevelTwoState state = createStateWithBulletMock();
+        LevelTwoSpace space = state.getLevelTwoSpace();
+
+        Field lineTypesField = LevelTwoSpace.class.getDeclaredField("lineTypes");
+        lineTypesField.setAccessible(true);
+        lineTypesField.set(space, new EnemyType[0]);
 
         space.getEnemies().clear();
 
-        levelTwoState.update(graphics);
+        state.update(graphics);
 
-        verify(game, atLeastOnce()).changeState(eq(StateType.INBETWEENTWOTHREE), eq(false));
-    }
-
-    @Test
-    void updateEnemies_decrementsCurrentYWhenEnemyMovesUp() {
-        LevelTwoSpace space = levelTwoState.getLevelTwoSpace();
-
-        levelTwoState.update(graphics);
-
-        Enemy enemy = space.getEnemies().getFirst();
-        int originalY = enemy.getPosition().y();
-
-        enemy.setPosition(new Position(enemy.getPosition().x(), originalY - 5));
-
-        levelTwoState.update(graphics);
-
-        assertTrue(enemy.getPosition().y() < originalY);
+        verify(game).changeState(StateType.INBETWEENTWOTHREE, false);
     }
 }

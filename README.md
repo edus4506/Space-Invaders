@@ -20,37 +20,63 @@ For a more detailed version of this description, see [this file](./docs/README.m
 
 ### Gameplay
 
-![Gameplay](docs/Images/Screenshots/Gameplay.png)
+![Gameplay](docs/Images/Screenshots/Level1.png)
 
-**Fig 2. Gameplay**
+**Fig 2. Gameplay - Level 1**
+
+![Gameplay](docs/Images/Screenshots/Level2.png)
+
+**Fig 3. Gameplay - Level 2**
+
+![Gameplay](docs/Images/Screenshots/Level3.png)
+
+**Fig 4. Gameplay - Level 3**
+
+![Gameplay](docs/Images/Screenshots/BossLevel.png)
+
+**Fig 5. Gameplay - Boss Level**
+
+### Upgrades
+
+![PauseScreen](docs/Images/Screenshots/UpgradeScreen.png)
+
+**Fig 6. Upgrade Menu**
 
 ### Pause Screen
 
 ![PauseScreen](docs/Images/Screenshots/PauseScreen.png)
 
-**Fig 3. PauseScreen**
+**Fig 7. Pause Menu**
+
+### Instructions
+
+![Instructions](docs/Images/Screenshots/Instructions.png)
+
+**Fig 8. Instructions Menu**
+
+### Game Win
+
+![GameWin](docs/Images/Screenshots/GameWin.png)
+
+**Fig 9. Game Win Screen**
+
+### Game Over
+
+![PauseScreen](docs/Images/Screenshots/GameOver.png)
+
+**Fig 10. Game Over Screen**
+
+
 
 --- 
 
 ## Implemented Features
 
-- Player movement in four directions.
-- Player shooting mechanics.
-- Enemy automatic movement patterns.
-- Modular screen management (Menu, Gameplay, Pause).
-- Pause functionality with options to resume or return to Menu.
-
-## Planned Features
-
-- Enemy destruction mechanics for player bullets.
-- Grid formation for enemies and multiple levels.
-- Scoring system.
-- Endgame screens (Victory and Game Over).
-
-## Mockup
-![Mockup](docs/Images/Screenshots/mockup1pag.png)
-![Mockup](docs/Images/Screenshots/mockup2pag.png)
-![Mockup](docs/Images/Screenshots/mockup3pag.png)
-
-## Design
-![UML](docs/Images/Screenshots/UML.png)
+- **Main Menu + Instructions**: Main Menu with an Instructions screen (press **Esc** to view). Press Enter to start the game, and return to the menu when exiting gameplay.
+- **Player Controls & Combat**: Player moves **left/right**, shoots bullets, and is limited by a **lives** system.
+- **Score System**: Score increases when enemies are defeated.
+- **Multiple Levels + Boss**: **3 different levels** plus a **Boss level** with its own mechanics and higher difficulty.
+- **Enemy Variety**: Three enemy types: **Normal**, **Tank** (double HP), and **Shooter** (fires at the player), plus a **Boss** with more health and ranged attacks.
+- **Between-Level Upgrade Screen**: Between levels, the player chooses between **two upgrades**, such as **+1 life**, **faster shooting**, **multi-shot**, or **slower enemies**.
+- **Pause Menu**: In-game pause menu with options to resume or return/exit.
+- **Game End Screens**: Dedicated **Game Win** and **Game Lose** screens.

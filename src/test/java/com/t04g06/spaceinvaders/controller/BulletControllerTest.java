@@ -111,7 +111,7 @@ class BulletControllerTest {
     @Test
     void inactiveBulletExecutesEarlyReturnInMove() {
         Bullet bullet = new Bullet(10, 10);
-        bullet.setActive();
+        bullet.deactivate();
         space.getBullets().add(bullet);
 
         controller.update(space);
@@ -142,7 +142,7 @@ class BulletControllerTest {
 
         space.getEnemies().add(enemy);
 
-        int bulletSpeed = new Bullet(0, 0).getBullet_speed();
+        int bulletSpeed = new Bullet(0, 0).getSpeed();
 
         Bullet bullet = new Bullet(10, 10 + bulletSpeed);
         space.getBullets().add(bullet);

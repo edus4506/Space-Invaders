@@ -6,29 +6,24 @@ import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.controller.BulletController;
-import com.t04g06.spaceinvaders.controller.ShipController;
-import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 import com.t04g06.spaceinvaders.controller.command.Command;
 import com.t04g06.spaceinvaders.controller.command.InputHandler;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
+import com.t04g06.spaceinvaders.model.LevelSpace;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 
-public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements GameState, LevelState {
+public abstract class AbstractLevelState<T extends LevelSpace> implements GameState, LevelState {
 
     protected final Game game;
     protected final T levelSpace;
-    protected final ShipController shipController = new ShipController();
     protected final BulletController bulletController;
     protected final InputHandler input = new InputHandler();
-    protected final ScoreManager scoreManager = new ScoreManager();
-
-    protected int wave = 0;
-    protected boolean direction = true;
-    protected int currentY = 10;
-    protected boolean newLine = true;
+    protected final ScoreManager scoreManager;
 
     protected AbstractLevelState(Game game, T levelSpace, ScoreManager scoreManager) {
         this.game = game;
         this.levelSpace = levelSpace;
+        this.scoreManager = scoreManager;
         this.bulletController = new BulletController(scoreManager);
 
         bindCommonInputs();
@@ -39,8 +34,8 @@ public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements G
         input.bind(KeyType.ArrowLeft, CommandFactory.moveLeft(levelSpace));
         input.bind(KeyType.ArrowRight, CommandFactory.moveRight(levelSpace));
         input.bind('a', CommandFactory.moveLeft(levelSpace));
-        input.bind('d', CommandFactory.moveRight(levelSpace));
         input.bind('A', CommandFactory.moveLeft(levelSpace));
+        input.bind('d', CommandFactory.moveRight(levelSpace));
         input.bind('D', CommandFactory.moveRight(levelSpace));
         input.bind(KeyType.Escape, CommandFactory.pausegame(game));
     }
@@ -48,32 +43,24 @@ public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements G
     @Override
     public void handleInput(KeyStroke key) {
         Command command = input.handle(key);
-        if (command != null) {
-            command.execute();
-        }
+        if (command != null) command.execute();
     }
 
     @Override
     public void restartLevel() {
-        levelSpace.getShip().reset();
-        levelSpace.getBullets().clear();
-        if (levelSpace instanceof EnemyLevelSpace enemySpace)
-            enemySpace.getEnemies().clear();
-
-        wave = 0;
-        direction = true;
-        currentY = 10;
-        newLine = true;
-        levelSpace.setLastShotTime(0);
-        levelSpace.setCooldownPercent(0.0);
+        levelSpace.resetLevel();
+        resetExtraState();
     }
 
-    protected void updateBulletsAndEnemies() {
-        bulletController.update(levelSpace);
-        updateEnemies();
-    }
+    protected abstract void resetExtraState();
+
+    public abstract void setupObservers(PowerUpManager powerUpManager);
 
     protected abstract void updateEnemies();
-    public abstract void update(TextGraphics graphics);
-}
 
+    @Override
+    public abstract void update(TextGraphics graphics);
+
+    @Override
+    public abstract StateType getStateType();
+}
