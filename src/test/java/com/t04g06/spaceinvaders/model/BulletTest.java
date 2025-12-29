@@ -23,6 +23,12 @@ class BulletTest {
     }
 
     @Test
+    void constructor_withFromEnemyAndDamage_setsFlag() {
+        Bullet b = new Bullet(1, 2, true, 1);
+        assertEquals(1, b.getDamage());
+    }
+
+    @Test
     void setPosition_updatesPosition() {
         Bullet b = new Bullet(0, 0);
         b.setPosition(new Position(10, 20));
@@ -35,6 +41,13 @@ class BulletTest {
         Bullet b = new Bullet(0, 0);
         b.setSpeed(9);
         assertEquals(9, b.getSpeed());
+    }
+
+    @Test
+    void setDamage_updatesDamage() {
+        Bullet b = new Bullet(0, 0, false, 1);
+        b.setDamage(9);
+        assertEquals(9, b.getDamage());
     }
 
     @Test
