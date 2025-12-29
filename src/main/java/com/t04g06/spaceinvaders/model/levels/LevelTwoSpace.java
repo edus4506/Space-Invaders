@@ -1,12 +1,18 @@
 package com.t04g06.spaceinvaders.model.levels;
 
-import java.util.ArrayList;
-import java.util.List;
 import com.t04g06.spaceinvaders.factory.EnemyFactory;
-import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 
 public class LevelTwoSpace extends AbstractLevelSpace {
+
+    private static final int ENEMY_COUNT = 7;
+    private static final int SHOT_COOLDOWN = 1000;
+    private static final int SHIP_LIVES = 3;
+    private static final int ENEMY_Y_POSITION = 10;
+    private static final int ENEMY_SPACING = 12;
+    private static final int LEFT_START_X = 5;
+    private static final int RIGHT_MARGIN = 10;
+    private static final int ENEMY_MOVE_DELAY = 85;
 
     private final EnemyType[] lineTypes = {
             EnemyType.TANK,
@@ -15,30 +21,30 @@ public class LevelTwoSpace extends AbstractLevelSpace {
             EnemyType.SHOOTER
     };
 
-    private final int enemyCount = 7;
+
 
     public LevelTwoSpace(int width, int height){
-        super(width, height, width / 2, height - 7, 3);
-        ship.setDefaultShotCooldown(1000);
-        ship.setShotCooldown(1000);
+        super(width, height, width / 2, height - 7, SHIP_LIVES);
+        ship.setDefaultShotCooldown(SHOT_COOLDOWN);
+        ship.setShotCooldown(SHOT_COOLDOWN);
     }
 
     @Override
     public EnemyType[] getLineTypes() { return lineTypes; }
 
     @Override
-    public int getEnemyCount(int lineIndex) { return enemyCount; }
+    public int getEnemyCount(int lineIndex) { return ENEMY_COUNT; }
 
     @Override
     public void createEnemyLine(int linesAdded){
         int startX = (linesAdded % 2 == 0)
-                ? width - 10 - ((enemyCount - 1) * 12)
-                : 5;
+                ? width - RIGHT_MARGIN - ((ENEMY_COUNT - 1) * ENEMY_SPACING)
+                : LEFT_START_X;
 
         EnemyType type = lineTypes[linesAdded];
 
-        for (int i = 0; i < enemyCount; i++) {
-            enemies.add(EnemyFactory.createEnemy(type, startX + i * 12, 10, 85));
+        for (int i = 0; i < ENEMY_COUNT; i++) {
+            enemies.add(EnemyFactory.createEnemy(type, startX + i * ENEMY_SPACING, ENEMY_Y_POSITION, ENEMY_MOVE_DELAY));
         }
     }
 }
