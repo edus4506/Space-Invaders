@@ -5,39 +5,36 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.ScoreManager;
-import com.t04g06.spaceinvaders.controller.BulletController;
-import com.t04g06.spaceinvaders.controller.command.Command;
-import com.t04g06.spaceinvaders.model.Enemy;
-import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
-import com.t04g06.spaceinvaders.model.Ship;
+import com.t04g06.spaceinvaders.model.LevelSpace;
+import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import org.junit.jupiter.api.Test;
-
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class AbstractLevelStateTest {
 
-    static class TestLevelState extends AbstractLevelState<EnemyLevelSpace> {
+    static class TestLevelState extends AbstractLevelState<LevelSpace> {
 
-        boolean enemiesUpdated = false;
+        boolean resetExtraCalled = false;
 
-        TestLevelState(Game game, EnemyLevelSpace levelSpace, ScoreManager scoreManager) {
+        TestLevelState(Game game, LevelSpace levelSpace, ScoreManager scoreManager) {
             super(game, levelSpace, scoreManager);
         }
 
         @Override
-        protected void updateEnemies() {
-            enemiesUpdated = true;
+        protected void resetExtraState() {
+            resetExtraCalled = true;
         }
 
         @Override
-        public void update(TextGraphics graphics) {
-            updateBulletsAndEnemies();
-        }
+        public void setupObservers(PowerUpManager powerUpManager) {}
+
+        @Override
+        protected void updateEnemies() {}
+
+        @Override
+        public void update(TextGraphics graphics) {}
 
         @Override
         public StateType getStateType() {
@@ -46,98 +43,70 @@ class AbstractLevelStateTest {
     }
 
     @Test
-    void handleInput_executesBoundCommand() {
+    void constructor_initializesFields() {
         Game game = mock(Game.class);
-        EnemyLevelSpace space = mock(EnemyLevelSpace.class);
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        ScoreManager scoreManager = mock(ScoreManager.class);
 
-        TestLevelState state = new TestLevelState(game, space, mock(ScoreManager.class));
+        TestLevelState state = new TestLevelState(game, levelSpace, scoreManager);
 
-        Command cmd = mock(Command.class);
-        state.input.bind(KeyType.F1, cmd);
-
-        state.handleInput(new KeyStroke(KeyType.F1));
-
-        verify(cmd).execute();
+        assertNotNull(state);
+        assertNotNull(state.bulletController);
+        assertEquals(game, state.game);
+        assertEquals(levelSpace, state.levelSpace);
+        assertEquals(scoreManager, state.scoreManager);
     }
 
     @Test
-    void handleInput_unboundKeyDoesNothing() {
+    void handleInput_withBoundKey_executesCommand() {
         Game game = mock(Game.class);
-        EnemyLevelSpace space = mock(EnemyLevelSpace.class);
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        ScoreManager scoreManager = mock(ScoreManager.class);
 
-        TestLevelState state = new TestLevelState(game, space, mock(ScoreManager.class));
+        TestLevelState state = new TestLevelState(game, levelSpace, scoreManager);
 
-        state.handleInput(new KeyStroke(KeyType.F2));
+        state.handleInput(new KeyStroke(KeyType.Escape));
+
+        verify(game).changeState(StateType.PAUSE, false);
+    }
+
+    @Test
+    void handleInput_withUnboundKey_doesNothing() {
+        Game game = mock(Game.class);
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        ScoreManager scoreManager = mock(ScoreManager.class);
+
+        TestLevelState state = new TestLevelState(game, levelSpace, scoreManager);
+
+        state.handleInput(new KeyStroke('x', false, false));
 
         verifyNoInteractions(game);
     }
 
     @Test
-    void restartLevel_resetsAllFieldsExactly() {
+    void handleInput_escapeChangesStateToPause() {
         Game game = mock(Game.class);
-        EnemyLevelSpace space = mock(EnemyLevelSpace.class);
-        Ship ship = mock(Ship.class);
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        ScoreManager scoreManager = mock(ScoreManager.class);
 
-        List bullets = new ArrayList();
-        bullets.add(new Object());
+        TestLevelState state = new TestLevelState(game, levelSpace, scoreManager);
 
-        List<Enemy> enemies = new ArrayList<>();
-        enemies.add(mock(Enemy.class));
+        state.handleInput(new KeyStroke(KeyType.Escape));
 
-        when(space.getShip()).thenReturn(ship);
-        when(space.getBullets()).thenReturn(bullets);
-        when(space.getEnemies()).thenReturn(enemies);
+        verify(game).changeState(eq(StateType.PAUSE), eq(false));
+    }
 
-        TestLevelState state = new TestLevelState(game, space, mock(ScoreManager.class));
+    @Test
+    void restartLevel_resetsLevelAndExtraState() {
+        Game game = mock(Game.class);
+        LevelSpace levelSpace = mock(LevelSpace.class);
+        ScoreManager scoreManager = mock(ScoreManager.class);
 
-        state.wave = 99;
-        state.direction = false;
-        state.currentY = 99;
-        state.newLine = false;
+        TestLevelState state = new TestLevelState(game, levelSpace, scoreManager);
 
         state.restartLevel();
 
-        verify(ship).reset();
-
-        assertAll(
-                () -> assertEquals(0, state.wave),
-                () -> assertTrue(state.direction),
-                () -> assertEquals(10, state.currentY),
-                () -> assertTrue(state.newLine),
-                () -> assertTrue(bullets.isEmpty()),
-                () -> assertTrue(enemies.isEmpty())
-        );
-    }
-
-    @Test
-    void updateBulletsAndEnemies_callsBothOperations() throws Exception {
-        Game game = mock(Game.class);
-        EnemyLevelSpace space = mock(EnemyLevelSpace.class);
-
-        ScoreManager score = mock(ScoreManager.class);
-        TestLevelState state = new TestLevelState(game, space, score);
-
-        BulletController bulletController = mock(BulletController.class);
-
-        Field field = AbstractLevelState.class.getDeclaredField("bulletController");
-        field.setAccessible(true);
-        field.set(state, bulletController);
-
-        state.updateBulletsAndEnemies();
-
-        verify(bulletController).update(space);
-        assertTrue(state.enemiesUpdated);
-    }
-
-    @Test
-    void update_callsUpdateBulletsAndEnemies() {
-        Game game = mock(Game.class);
-        EnemyLevelSpace space = mock(EnemyLevelSpace.class);
-
-        TestLevelState state = spy(new TestLevelState(game, space, mock(ScoreManager.class)));
-
-        state.update(mock(TextGraphics.class));
-
-        assertTrue(state.enemiesUpdated);
+        verify(levelSpace).resetLevel();
+        assertTrue(state.resetExtraCalled);
     }
 }

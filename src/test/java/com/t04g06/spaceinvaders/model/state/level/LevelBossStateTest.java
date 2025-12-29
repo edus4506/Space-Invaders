@@ -1,163 +1,111 @@
 package com.t04g06.spaceinvaders.model.state.level;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.ScoreManager;
-import com.t04g06.spaceinvaders.controller.BulletController;
-import com.t04g06.spaceinvaders.controller.EnemyLineController;
-import com.t04g06.spaceinvaders.controller.command.Command;
-import com.t04g06.spaceinvaders.controller.command.InputHandler;
-import com.t04g06.spaceinvaders.model.Enemy;
-import com.t04g06.spaceinvaders.model.Position;
-import com.t04g06.spaceinvaders.model.Ship;
+import com.t04g06.spaceinvaders.model.levels.EnemyWaveManager;
 import com.t04g06.spaceinvaders.model.levels.LevelBossSpace;
+import com.t04g06.spaceinvaders.model.observer.EnemySlowDownObserver;
+import com.t04g06.spaceinvaders.model.observer.ShipPowerUpObserver;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.model.state.StateType;
 import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 
-import java.util.LinkedList;
+import java.lang.reflect.Field;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 class LevelBossStateTest {
 
     private Game game;
-    private ScoreManager scoreManager;
+    private ScreenViewLevel<LevelBossSpace> view;
     private PowerUpManager powerUpManager;
-    private ScreenViewLevel<LevelBossSpace> screen;
-    private EnemyLineController enemyController;
-    private BulletController bulletController;
-    private InputHandler input;
-    private LevelBossSpace space;
-    private Ship ship;
+    private ScoreManager scoreManager;
 
     @BeforeEach
     void setUp() {
         game = mock(Game.class);
-        scoreManager = new ScoreManager();
+        view = mock(ScreenViewLevel.class);
         powerUpManager = mock(PowerUpManager.class);
-        screen = mock(ScreenViewLevel.class);
-        enemyController = mock(EnemyLineController.class);
-        bulletController = mock(BulletController.class);
-        input = mock(InputHandler.class);
-
+        scoreManager = new ScoreManager();
         when(game.getTerminalWidth()).thenReturn(128);
         when(game.getTerminalHeight()).thenReturn(96);
+    }
 
-        space = mock(LevelBossSpace.class);
-        ship = mock(Ship.class);
+    private static Object getPrivateField(Object target, String fieldName) {
+        try {
+            Field f = target.getClass().getDeclaredField(fieldName);
+            f.setAccessible(true);
+            return f.get(target);
+        } catch (Exception e) {
+            fail("Failed to read field '" + fieldName + "': " + e.getMessage());
+            return null;
+        }
+    }
 
-        when(ship.getShotCooldown()).thenReturn(1000);
-        when(ship.getPosition()).thenReturn(new Position(0, 100));
-        when(space.getShip()).thenReturn(ship);
-        when(space.getBullets()).thenReturn(new LinkedList<>());
-        when(space.getEnemies()).thenReturn(new LinkedList<>());
-        when(space.getEnemyLineCount()).thenReturn(1);
+    private static void setPrivateField(Object target, String fieldName, Object value) {
+        try {
+            Field f = target.getClass().getDeclaredField(fieldName);
+            f.setAccessible(true);
+            f.set(target, value);
+        } catch (Exception e) {
+            fail("Failed to write field '" + fieldName + "': " + e.getMessage());
+        }
     }
 
     @Test
-    void getStateType_isLevelBoss() {
-        LevelBossState state = new LevelBossState(
-                game, screen, powerUpManager, scoreManager,
-                space, enemyController, bulletController, input, () -> 0L
-        );
-
+    void getStateType_returnsLEVELBOSS() {
+        LevelBossState state = new LevelBossState(game, view, powerUpManager, scoreManager);
         assertEquals(StateType.LEVELBOSS, state.getStateType());
     }
 
     @Test
-    void restartLevel_resetsState_and_replaysPowerUps() {
-        LevelBossState state = new LevelBossState(
-                game, screen, powerUpManager, scoreManager,
-                space, enemyController, bulletController, input, () -> 0L
-        );
-
-        state.restartLevel();
-
-        verify(ship).reset();
-        verify(powerUpManager).replayUnlockedPowerUps();
-        verify(space).setLastShotTime(0);
-        verify(space).setCooldownPercent(0.0);
-        assertTrue(space.getEnemies().isEmpty());
-        assertTrue(space.getBullets().isEmpty());
+    void getLevelBossSpace_isNotNull() {
+        LevelBossState state = new LevelBossState(game, view, powerUpManager, scoreManager);
+        assertNotNull(state.getLevelBossSpace());
     }
 
     @Test
-    void update_setsCooldown_and_drawsScreen() {
-        when(space.getLastShotTime()).thenReturn(0L);
+    void setupObservers_addsPowerUpObservers_andReplaysUnlockedPowerUps() {
+        LevelBossState state = new LevelBossState(game, view, powerUpManager, scoreManager);
+        clearInvocations(powerUpManager);
+        state.setupObservers(powerUpManager);
+        verify(powerUpManager).addObserver(any(ShipPowerUpObserver.class));
+        verify(powerUpManager).addObserver(any(EnemySlowDownObserver.class));
+        verify(powerUpManager).replayUnlockedPowerUps();
+        verifyNoMoreInteractions(powerUpManager);
+    }
 
-        Enemy enemy = mock(Enemy.class);
-        when(enemy.getPosition()).thenReturn(new Position(0, 0));
-        space.getEnemies().add(enemy);
-
-        LevelBossState state = new LevelBossState(
-                game, screen, powerUpManager, scoreManager,
-                space, enemyController, bulletController, input, () -> 500L
-        );
-
+    @Test
+    void update_drawsView_withCorrectDimensionsAndScoreManager() {
+        LevelBossState state = new LevelBossState(game, view, powerUpManager, scoreManager);
         TextGraphics graphics = mock(TextGraphics.class);
         state.update(graphics);
-
-        ArgumentCaptor<Double> cap = ArgumentCaptor.forClass(Double.class);
-        verify(space, atLeastOnce()).setCooldownPercent(cap.capture());
-
-        double value = cap.getValue();
-        assertTrue(value >= 0.0 && value <= 1.0);
-
-        verify(enemyController).update(eq(space), anyBoolean());
-        verify(bulletController).update(space);
-        verify(screen).draw(eq(graphics), eq(128), eq(96), eq(scoreManager), eq(space));
+        verify(view).draw(eq(graphics), eq(128), eq(96), eq(scoreManager), any(LevelBossSpace.class));
     }
 
     @Test
-    void update_whenEnemyReachesShip_triggersGameOver() {
-        Enemy enemy = mock(Enemy.class);
-        when(enemy.getPosition()).thenReturn(new Position(0, 95));
-
-        space.getEnemies().add(enemy);
-
-        LevelBossState state = new LevelBossState(
-                game, screen, powerUpManager, scoreManager,
-                space, enemyController, bulletController, input, () -> 0L
-        );
-
+    void update_delegatesToWaveManagerUpdate() {
+        LevelBossState state = new LevelBossState(game, view, powerUpManager, scoreManager);
+        EnemyWaveManager original = (EnemyWaveManager) getPrivateField(state, "waveManager");
+        EnemyWaveManager spyWaveManager = spy(original);
+        setPrivateField(state, "waveManager", spyWaveManager);
         state.update(mock(TextGraphics.class));
-
-        verify(game).changeState(StateType.GAMEOVER, false);
+        verify(spyWaveManager).update(any(LevelBossSpace.class), eq(game));
     }
 
     @Test
-    void update_whenNoMoreWaves_triggersGameWin() {
-        when(space.getEnemyLineCount()).thenReturn(0);
-
-        LevelBossState state = new LevelBossState(
-                game, screen, powerUpManager, scoreManager,
-                space, enemyController, bulletController, input, () -> 0L
-        );
-
-        state.update(mock(TextGraphics.class));
-
-        verify(game).changeState(StateType.GAMEWIN, false);
-    }
-
-    @Test
-    void handleInput_executesCommand() {
-        Command command = mock(Command.class);
-        when(input.handle(any())).thenReturn(command);
-
-        LevelBossState state = new LevelBossState(
-                game, screen, powerUpManager, scoreManager,
-                space, enemyController, bulletController, input, () -> 0L
-        );
-
-        state.handleInput(new KeyStroke(KeyType.ArrowLeft));
-
-        verify(command).execute();
+    void resetExtraState_callsWaveManagerReset() {
+        LevelBossState state = new LevelBossState(game, view, powerUpManager, scoreManager);
+        EnemyWaveManager original = (EnemyWaveManager) getPrivateField(state, "waveManager");
+        EnemyWaveManager spyWaveManager = spy(original);
+        setPrivateField(state, "waveManager", spyWaveManager);
+        state.resetExtraState();
+        verify(spyWaveManager).reset();
     }
 }

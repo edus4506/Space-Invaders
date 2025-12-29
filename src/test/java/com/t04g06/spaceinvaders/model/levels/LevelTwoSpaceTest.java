@@ -1,86 +1,107 @@
 package com.t04g06.spaceinvaders.model.levels;
 
+import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.Position;
-import com.t04g06.spaceinvaders.model.Ship;
 import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
 
-class LevelTwoSpaceTest {
+public class LevelTwoSpaceTest {
 
-    private LevelTwoSpace level;
+    @Test
+    void constructor_initializesShipAndCooldowns() {
+        int width = 150;
+        int height = 80;
 
-    @BeforeEach
-    void setUp() {
-        level = new LevelTwoSpace(100, 50);
+        LevelTwoSpace level = new LevelTwoSpace(width, height);
+
+        assertNotNull(level.getShip());
+        assertEquals(width / 2, level.getShip().getPosition().x());
+        assertEquals(height - 7, level.getShip().getPosition().y());
+        assertEquals(3, level.getShip().getHealth());
+
+        assertEquals(1000, level.getShip().getDefaultShotCooldown());
+        assertEquals(1000, level.getShip().getShotCooldown());
     }
 
     @Test
-    void testInitialStateFully() {
-        Ship ship = level.getShip();
+    void lineTypesAndEnemyCount_areCorrect() {
+        LevelTwoSpace level = new LevelTwoSpace(120, 60);
 
-        assertAll(
-                () -> assertEquals(50, ship.getPosition().x()),
-                () -> assertEquals(43, ship.getPosition().y()),
-                () -> assertEquals(4, level.getEnemyLineCount()),
-                () -> assertTrue(level.getEnemies().isEmpty()),
-                () -> assertTrue(level.getBullets().isEmpty()),
-                () -> assertFalse(level.isShipHit()),
-                () -> assertEquals(0, level.getLastShotTime()),
-                () -> assertEquals(1.0, level.getCooldownPercent()),
-                () -> assertEquals(0, level.getEnemyMoveDelayModifier())
+        EnemyType[] types = level.getLineTypes();
+        assertArrayEquals(
+                new EnemyType[]{
+                        EnemyType.TANK,
+                        EnemyType.BASIC,
+                        EnemyType.BASIC,
+                        EnemyType.SHOOTER
+                },
+                types
         );
+
+        assertEquals(7, level.getEnemyCount(0));
+        assertEquals(7, level.getEnemyCount(1));
+        assertEquals(7, level.getEnemyCount(2));
+        assertEquals(7, level.getEnemyCount(3));
+        assertEquals(4, level.getEnemyLineCount());
     }
 
     @Test
-    void testWorldBoundsExact() {
-        LevelTwoSpace custom = new LevelTwoSpace(80, 40);
+    void createEnemyLine_evenLine_usesRightAlignedStartX() {
+        int width = 150;
+        LevelTwoSpace level = new LevelTwoSpace(width, 70);
 
-        assertEquals(0, custom.getMinX());
-        assertEquals(75, custom.getMaxX());
-        assertEquals(0, custom.getMinY());
-        assertEquals(39, custom.getMaxY());
-    }
-
-    @Test
-    void testCreateEnemyLineEvenIndexExactPositions() {
         level.createEnemyLine(0);
-        List<Enemy> enemies = level.getEnemies();
 
+        List<Enemy> enemies = level.getEnemies();
         assertEquals(7, enemies.size());
 
-        int expectedStartX = 100 - 10 - ((7 - 1) * 12);
+        int startX = width - 10 - ((7 - 1) * 12);
 
-        for (int i = 0; i < enemies.size(); i++) {
-            Enemy e = enemies.get(i);
-            assertEquals(EnemyType.TANK, e.getType());
-            assertEquals(expectedStartX + i * 12, e.getPosition().x());
-            assertEquals(10, e.getPosition().y());
+        for (int i = 0; i < 7; i++) {
+            assertEquals(startX + i * 12, enemies.get(i).getPosition().x());
+            assertEquals(10, enemies.get(i).getPosition().y());
         }
     }
 
     @Test
-    void testCreateEnemyLineOddIndexExactPositions() {
+    void createEnemyLine_oddLine_usesLeftAlignedStartX() {
+        LevelTwoSpace level = new LevelTwoSpace(150, 70);
+
         level.createEnemyLine(1);
-        List<Enemy> enemies = level.getEnemies();
 
+        List<Enemy> enemies = level.getEnemies();
         assertEquals(7, enemies.size());
 
-        for (int i = 0; i < enemies.size(); i++) {
-            Enemy e = enemies.get(i);
-            assertEquals(EnemyType.BASIC, e.getType());
-            assertEquals(5 + i * 12, e.getPosition().x());
-            assertEquals(10, e.getPosition().y());
+        int startX = 5;
+
+        for (int i = 0; i < 7; i++) {
+            assertEquals(startX + i * 12, enemies.get(i).getPosition().x());
+            assertEquals(10, enemies.get(i).getPosition().y());
         }
     }
 
     @Test
-    void testAllEnemyLineTypesCorrect() {
+    void multipleEnemyLines_accumulateEnemiesCorrectly() {
+        LevelTwoSpace level = new LevelTwoSpace(150, 70);
+
+        level.createEnemyLine(0);
+        level.createEnemyLine(1);
+        level.createEnemyLine(2);
+        level.createEnemyLine(3);
+
+        assertEquals(28, level.getEnemies().size());
+    }
+
+    @Test
+    void enemyTypes_matchLineDefinition() {
+        LevelTwoSpace level = new LevelTwoSpace(150, 70);
+
         level.createEnemyLine(0);
         level.createEnemyLine(1);
         level.createEnemyLine(2);
@@ -88,83 +109,60 @@ class LevelTwoSpaceTest {
 
         List<Enemy> enemies = level.getEnemies();
 
-        assertEquals(28, enemies.size());
+        for (int i = 0; i < 7; i++)
+            assertEquals(EnemyType.TANK, enemies.get(i).getType());
 
-        assertEquals(EnemyType.TANK, enemies.get(0).getType());
-        assertEquals(EnemyType.BASIC, enemies.get(7).getType());
-        assertEquals(EnemyType.BASIC, enemies.get(14).getType());
-        assertEquals(EnemyType.SHOOTER, enemies.get(21).getType());
+        for (int i = 7; i < 21; i++)
+            assertEquals(EnemyType.BASIC, enemies.get(i).getType());
+
+        for (int i = 21; i < 28; i++)
+            assertEquals(EnemyType.SHOOTER, enemies.get(i).getType());
     }
 
     @Test
-    void testEvenAndOddLinesStartDifferently() {
+    void resetLevel_clearsStateAndResetsFlags() {
+        LevelTwoSpace level = new LevelTwoSpace(150, 70);
+
         level.createEnemyLine(0);
-        int evenX = level.getEnemies().getFirst().getPosition().x();
+        level.getBullets().add(mock(Bullet.class));
 
-        level.getEnemies().clear();
-
-        level.createEnemyLine(1);
-        int oddX = level.getEnemies().getFirst().getPosition().x();
-
-        assertNotEquals(evenX, oddX);
-    }
-
-    @Test
-    void testCollisionIdentity() {
-        Position p1 = new Position(1, 2);
-        Position p2 = new Position(3, 4);
-
-        level.setCollision(p1);
-        assertSame(p1, level.getCollisions());
-
-        level.setCollision(p2);
-        assertSame(p2, level.getCollisions());
-    }
-
-    @Test
-    void testShipCollisionIdentity() {
-        Position p = new Position(5, 6);
-        level.setShipCollision(p);
-
-        assertSame(p, level.getShipCollision());
-    }
-
-    @Test
-    void testLastShotTimeMutationKill() {
-        level.setLastShotTime(100);
-        assertEquals(100, level.getLastShotTime());
-
-        level.setLastShotTime(101);
-        assertNotEquals(100, level.getLastShotTime());
-    }
-
-    @Test
-    void testCooldownPercentBoundaries() {
-        level.setCooldownPercent(0.0);
-        assertEquals(0.0, level.getCooldownPercent());
-
-        level.setCooldownPercent(0.75);
-        assertEquals(0.75, level.getCooldownPercent());
-
-        level.setCooldownPercent(1.0);
-        assertEquals(1.0, level.getCooldownPercent());
-    }
-
-    @Test
-    void testShipHitToggle() {
+        level.setCollision(new Position(2, 3));
+        level.setShipCollision(new Position(4, 5));
         level.setShipHit(true);
-        assertTrue(level.isShipHit());
+        level.setEnemyMoveDelayModifier(400);
 
-        level.setShipHit(false);
+        level.resetLevel();
+
+        assertEquals(0, level.getEnemies().size());
+        assertEquals(0, level.getBullets().size());
+
+        assertEquals(0, level.getCollisions().x());
+        assertEquals(0, level.getCollisions().y());
+
+        assertEquals(0, level.getShipCollision().x());
+        assertEquals(0, level.getShipCollision().y());
+
         assertFalse(level.isShipHit());
+
+        assertEquals(1000, level.getShip().getDefaultShotCooldown());
+        assertEquals(1000, level.getShip().getShotCooldown());
+        assertEquals(3, level.getShip().getHealth());
     }
 
     @Test
-    void testEnemyMoveDelayModifierMutationKill() {
-        level.setEnemyMoveDelayModifier(200);
-        assertEquals(200, level.getEnemyMoveDelayModifier());
+    void boundsAndCooldownPercent_areValid() {
+        int width = 150;
+        int height = 80;
 
-        level.setEnemyMoveDelayModifier(0);
-        assertEquals(0, level.getEnemyMoveDelayModifier());
+        LevelTwoSpace level = new LevelTwoSpace(width, height);
+
+        assertEquals(0, level.getMinX());
+        assertEquals(width - 5, level.getMaxX());
+        assertEquals(0, level.getMinY());
+        assertEquals(height - 1, level.getMaxY());
+
+        double percent = level.getCooldownPercent();
+        assertTrue(percent >= 0.0);
+        assertTrue(percent <= 1.0);
     }
 }
