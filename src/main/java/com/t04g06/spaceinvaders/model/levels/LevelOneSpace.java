@@ -59,10 +59,6 @@ public class LevelOneSpace implements EnemyLevelSpace {
         ship.setShotCooldown(1000);
     }
 
-    public void updateShipCooldown() {
-        ship.updateCooldown();
-    }
-
     public Ship getShip(){
         return ship;
     }

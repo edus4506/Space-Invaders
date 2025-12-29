@@ -57,10 +57,6 @@ public class LevelTwoSpace implements EnemyLevelSpace {
         shipHit = false;
     }
 
-    public void updateShipCooldown() {
-        ship.updateCooldown();
-    }
-
     public Ship getShip(){
         return ship;
     }

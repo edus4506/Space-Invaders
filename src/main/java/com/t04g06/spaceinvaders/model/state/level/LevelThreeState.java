@@ -72,7 +72,7 @@ public class LevelThreeState implements GameState, LevelState {
 
     @Override
     public void update(TextGraphics graphics) {
-        space.updateShipCooldown();
+        space.getShip().updateCooldown();
         waveManager.update(space, game);
         bulletController.update(space);
         view.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), scoreManager, space);
