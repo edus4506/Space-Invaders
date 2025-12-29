@@ -17,8 +17,6 @@ public class LevelThreeSpace implements EnemyLevelSpace {
     private Position collision = new Position(0,0);
     private Position shipCollision = new Position(0, 0);
 
-    private long lastShotTime = 0;
-    private double cooldownPercent = 1.0;
     private long enemyMoveDelayModifier = 0;
 
     private final EnemyType[] lineTypes = {
@@ -51,6 +49,18 @@ public class LevelThreeSpace implements EnemyLevelSpace {
         }
     }
 
+    public void resetLevel() {
+        ship.reset();
+        bullets.clear();
+        enemies.clear();
+        collision = new Position(0,0);
+        shipCollision = new Position(0,0);
+        shipHit = false;
+    }
+
+    public void updateShipCooldown() {
+        ship.updateCooldown();
+    }
 
     public Ship getShip(){
         return ship;
@@ -100,20 +110,8 @@ public class LevelThreeSpace implements EnemyLevelSpace {
         this.shipCollision = shipCollision;
     }
 
-    public long getLastShotTime() {
-        return lastShotTime;
-    }
-
-    public void setLastShotTime(long lastShotTime) {
-        this.lastShotTime = lastShotTime;
-    }
-
     public double getCooldownPercent() {
-        return cooldownPercent;
-    }
-
-    public void setCooldownPercent(double cooldownPercent) {
-        this.cooldownPercent = cooldownPercent;
+        return ship.getCooldownPercent();
     }
 
     public boolean isShipHit() {

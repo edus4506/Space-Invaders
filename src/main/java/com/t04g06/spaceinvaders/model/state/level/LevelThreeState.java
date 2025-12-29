@@ -72,16 +72,10 @@ public class LevelThreeState implements GameState, LevelState {
 
     @Override
     public void update(TextGraphics graphics) {
-        updateCooldown();
+        space.updateShipCooldown();
         waveManager.update(space, game);
         bulletController.update(space);
         view.draw(graphics, game.getTerminalWidth(), game.getTerminalHeight(), scoreManager, space);
-    }
-
-    private void updateCooldown() {
-        long elapsed = System.currentTimeMillis() - space.getLastShotTime();
-        double percent = Math.min(1.0, (double) elapsed / space.getShip().getShotCooldown());
-        space.setCooldownPercent(percent);
     }
 
     @Override
@@ -92,11 +86,7 @@ public class LevelThreeState implements GameState, LevelState {
 
     @Override
     public void restartLevel() {
-        space.getShip().reset();
-        space.getBullets().clear();
-        space.getEnemies().clear();
-        space.setLastShotTime(0);
-        space.setCooldownPercent(0.0);
+        space.resetLevel();
         waveManager.reset();
     }
 

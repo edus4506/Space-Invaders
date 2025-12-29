@@ -64,8 +64,6 @@ public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements G
         direction = true;
         currentY = 10;
         newLine = true;
-        levelSpace.setLastShotTime(0);
-        levelSpace.setCooldownPercent(0.0);
     }
 
     protected void updateBulletsAndEnemies() {

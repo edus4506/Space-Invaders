@@ -7,9 +7,5 @@ public interface LevelSpace {
     List<Bullet> getBullets();
     int getMinX();
     int getMaxX();
-    long getLastShotTime();
-    void setLastShotTime(long time);
 
-    double getCooldownPercent();
-    void setCooldownPercent(double cooldownPercent);
 }

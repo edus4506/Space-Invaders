@@ -3,6 +3,7 @@ package com.t04g06.spaceinvaders.controller.command.enemy;
 import com.t04g06.spaceinvaders.controller.command.Command;
 import com.t04g06.spaceinvaders.controller.ShipController;
 import com.t04g06.spaceinvaders.model.LevelSpace;
+import com.t04g06.spaceinvaders.model.Ship;
 
 public class ShootCommand implements Command {
 
@@ -16,10 +17,10 @@ public class ShootCommand implements Command {
 
     @Override
     public void execute() {
-        long now = System.currentTimeMillis();
-        if (now - space.getLastShotTime() >= space.getShip().getShotCooldown()) {
+        Ship ship = space.getShip();
+        if (ship.canShoot()) {
             controller.shoot(space);
-            space.setLastShotTime(now);
+            ship.shoot();
         }
     }
 }
