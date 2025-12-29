@@ -16,10 +16,14 @@ public class Ship implements Subject<ShipEvent> {
     private final Position initialPosition;
     private int health;
     private int maxHealth;
-    private final int defaultShotCooldown = 1000;
+    private int defaultShotCooldown = 1000;
     private int shotCooldown;
+    private long lastShotTime = 0;
     private ShipShootingStrategy shootingStrategy;
     private final List<Observer<ShipEvent>> observers = new ArrayList<>();
+
+    private final int hitWidth = 6;
+    private final int hitHeight = 3;
 
     public Ship(int x, int y, int health) {
         this.position = new Position(x, y);
@@ -29,6 +33,9 @@ public class Ship implements Subject<ShipEvent> {
         this.shotCooldown = defaultShotCooldown;
         this.shootingStrategy = new SingleShotStrategy();
     }
+
+    public int getHitWidth() { return hitWidth; }
+    public int getHitHeight() { return hitHeight; }
 
     public Position getPosition() {
         return position;
@@ -80,11 +87,32 @@ public class Ship implements Subject<ShipEvent> {
 
     public void setShotCooldown(int cooldown) {
         this.shotCooldown = cooldown;
-        notifyObservers(new ShipEvent(ShipEventType.SHOT_COOLDOWN_CHANGED, cooldown));
+        notifyObservers(new ShipEvent(ShipEventType.SHOT_COOLDOWN_CHANGED, (int)(getCooldownPercent() * 100)));
     }
 
     public int getDefaultShotCooldown() {
         return defaultShotCooldown;
+    }
+
+    public void setDefaultShotCooldown(int cooldown) {
+        this.defaultShotCooldown = cooldown;
+    }
+
+    public double getCooldownPercent() {
+        long elapsed = System.currentTimeMillis() - lastShotTime;
+        return Math.min(1.0, (double) elapsed / shotCooldown);
+    }
+
+    public boolean canShoot() {
+        return getCooldownPercent() >= 1.0;
+    }
+
+    public void shoot() {
+        lastShotTime = System.currentTimeMillis();
+    }
+
+    public void updateCooldown() {
+        notifyObservers(new ShipEvent(ShipEventType.SHOT_COOLDOWN_CHANGED, (int)(getCooldownPercent() * 100)));
     }
 
     public void setShootingStrategy(ShipShootingStrategy strategy) {
@@ -99,6 +127,7 @@ public class Ship implements Subject<ShipEvent> {
         this.position = new Position(initialPosition.x(), initialPosition.y());
         this.health = maxHealth;
         this.shotCooldown = defaultShotCooldown;
+        this.lastShotTime = System.currentTimeMillis();
 
         notifyObservers(new ShipEvent(ShipEventType.HEALTH_CHANGED, health));
         notifyObservers(new ShipEvent(ShipEventType.SHOT_COOLDOWN_CHANGED, shotCooldown));

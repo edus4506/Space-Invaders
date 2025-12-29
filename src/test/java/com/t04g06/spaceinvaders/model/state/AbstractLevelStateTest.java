@@ -98,8 +98,6 @@ class AbstractLevelStateTest {
         state.restartLevel();
 
         verify(ship).reset();
-        verify(space).setLastShotTime(0);
-        verify(space).setCooldownPercent(0.0);
 
         assertAll(
                 () -> assertEquals(0, state.wave),

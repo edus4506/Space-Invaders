@@ -12,7 +12,7 @@ class BulletTest {
         assertEquals(1, b.getPosition().x());
         assertEquals(2, b.getPosition().y());
         assertTrue(b.isActive());
-        assertEquals(2, b.getBullet_speed());
+        assertEquals(2, b.getSpeed());
         assertFalse(b.isFromEnemy());
     }
 
@@ -34,13 +34,13 @@ class BulletTest {
     void setSpeed_updatesSpeed() {
         Bullet b = new Bullet(0, 0);
         b.setSpeed(9);
-        assertEquals(9, b.getBullet_speed());
+        assertEquals(9, b.getSpeed());
     }
 
     @Test
     void setActive_deactivatesBullet() {
         Bullet b = new Bullet(0, 0);
-        b.setActive();
+        b.deactivate();
         assertFalse(b.isActive());
     }
 }

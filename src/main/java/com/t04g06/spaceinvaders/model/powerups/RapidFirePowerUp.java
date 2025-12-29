@@ -4,8 +4,6 @@ import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
 import com.t04g06.spaceinvaders.model.Ship;
 
-import java.util.List;
-
 public class RapidFirePowerUp implements PowerUp {
 
     private final double cooldownMultiplier;
@@ -16,8 +14,9 @@ public class RapidFirePowerUp implements PowerUp {
 
     @Override
     public void apply(Ship ship, EnemyLevelSpace space) {
-        int newCooldown = (int) (ship.getShotCooldown() * cooldownMultiplier);
+        int newCooldown = (int) (ship.getDefaultShotCooldown() * cooldownMultiplier);
         ship.setShotCooldown(newCooldown);
+        ship.setDefaultShotCooldown(newCooldown);
     }
 }
 

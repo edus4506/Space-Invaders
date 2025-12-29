@@ -22,6 +22,21 @@ class LevelBossSpaceTest {
     }
 
     @Test
+    void testResetLevel() {
+        level.setShipHit(true);
+        level.setCollision(new Position(5,5));
+        level.setShipCollision(new Position(6,6));
+
+        level.resetLevel();
+
+        assertFalse(level.isShipHit());
+        assertEquals(new Position(0, 0), level.getCollisions());
+        assertEquals(new Position(0, 0), level.getShipCollision());
+        assertTrue(level.getEnemies().isEmpty());
+        assertTrue(level.getBullets().isEmpty());
+    }
+
+    @Test
     void testInitialStateFully() {
         Ship ship = level.getShip();
 
@@ -118,6 +133,13 @@ class LevelBossSpaceTest {
         level.createEnemyLine(0);
         int evenX = level.getEnemies().getFirst().getPosition().x();
 
+    @Test
+    void testBounds() {
+        assertEquals(0, level.getMinX());
+        assertEquals(95, level.getMaxX());
+        assertEquals(0, level.getMinY());
+        assertEquals(49, level.getMaxY());
+    }
         level.getEnemies().clear();
 
         level.createEnemyLine(1);
@@ -183,5 +205,20 @@ class LevelBossSpaceTest {
 
         level.setEnemyMoveDelayModifier(0);
         assertEquals(0, level.getEnemyMoveDelayModifier());
+    }
+
+    @Test
+    void testShipExists() {
+        assertNotNull(level.getShip());
+    }
+
+    @Test
+    void testGetCooldownPercentDelegatesToShip() throws InterruptedException {
+        assertTrue(level.getCooldownPercent() >= 1.0);
+
+        level.getShip().shoot();
+        assertTrue(level.getCooldownPercent() < 1.0);
+        Thread.sleep(level.getShip().getShotCooldown() + 10);
+        assertTrue(level.getCooldownPercent() >= 1.0);
     }
 }

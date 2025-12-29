@@ -88,6 +88,18 @@ class ScreenFactoryTest {
         assertThrows(IllegalArgumentException.class, () ->
                 ScreenFactory.create(StateType.LEVELONE, mock(Game.class))
         );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                ScreenFactory.create(StateType.LEVELTWO, mock(Game.class))
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                ScreenFactory.create(StateType.LEVELTHREE, mock(Game.class))
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                ScreenFactory.create(StateType.LEVELBOSS, mock(Game.class))
+        );
     }
 
     @Test
