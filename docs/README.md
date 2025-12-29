@@ -170,7 +170,11 @@ This reduces coupling between systems (ship, power-ups, enemy behavior) and keep
 ## Testing
 ![Test Coverage](Images/Screenshots/TestCoverage.png)
 
-**Fig 4. Test Coverage**
+**Fig 11. Test Coverage**
+
+![PIT Report](Images/Screenshots/PitReport.png)
+
+**Fig 12. PIT Test Coverage Report**
 
 ---
 
