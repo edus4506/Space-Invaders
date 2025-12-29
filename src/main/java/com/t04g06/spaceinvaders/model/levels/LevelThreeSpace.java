@@ -22,8 +22,6 @@ public class LevelThreeSpace extends AbstractLevelSpace {
             EnemyType.SHOOTER
     };
 
-    private final int enemyCount = ENEMY_COUNT;
-
     public LevelThreeSpace(int width, int height){
         super(width, height, width / 2, height - 7, SHIP_LIVES);
         ship.setDefaultShotCooldown(SHOT_COOLDOWN);
@@ -34,17 +32,17 @@ public class LevelThreeSpace extends AbstractLevelSpace {
     public EnemyType[] getLineTypes() { return lineTypes; }
 
     @Override
-    public int getEnemyCount(int lineIndex) { return enemyCount; }
+    public int getEnemyCount(int lineIndex) { return ENEMY_COUNT; }
 
     @Override
     public void createEnemyLine(int linesAdded){
         int startX = (linesAdded % 2 == 0)
-                ? width - RIGHT_MARGIN - ((enemyCount - 1) * ENEMY_SPACING)
+                ? width - RIGHT_MARGIN - ((ENEMY_COUNT - 1) * ENEMY_SPACING)
                 : LEFT_START_X;
 
         EnemyType type = lineTypes[linesAdded];
 
-        for (int i = 0; i < enemyCount; i++) {
+        for (int i = 0; i < ENEMY_COUNT; i++) {
             enemies.add(EnemyFactory.createEnemy(type, startX + i * ENEMY_SPACING, ENEMY_Y_POSISTION, ENEMY_MOVE_DELAY));
         }
     }
