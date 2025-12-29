@@ -7,5 +7,5 @@ public interface LevelSpace {
     List<Bullet> getBullets();
     int getMinX();
     int getMaxX();
-
+    void resetLevel();
 }
