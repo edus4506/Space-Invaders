@@ -5,7 +5,7 @@ import com.t04g06.spaceinvaders.factory.EnemyFactory;
 
 public class LevelOneSpace extends AbstractLevelSpace {
 
-    private static final int ENEMY_COUNT = 1;
+    private static final int ENEMY_COUNT = 7;
     private static final int SHOT_COOLDOWN = 1000;
     private static final int SHIP_LIVES = 3;
     private static final int ENEMY_Y_POSITION = 10;

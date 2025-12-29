@@ -5,7 +5,7 @@ public class Bullet {
     private Position position;
     private boolean active;
     private int speed = 2;
-    private int damage = 1;
+    private int damage;
     private final boolean fromEnemy;
 
     public Bullet(int x, int y) {
