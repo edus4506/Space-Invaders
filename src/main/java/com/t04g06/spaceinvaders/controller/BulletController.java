@@ -24,48 +24,35 @@ public class BulletController {
                 continue;
             }
 
-            if (bullet.isFromEnemy()) {
-                handleShipCollision(bullet, space, i);
-            } else {
-                handleEnemyCollision(bullet, space, i);
-            }
+            handleCollision(bullet, space, i);
         }
     }
 
-    private void handleEnemyCollision(Bullet bullet, EnemyLevelSpace space, int index) {
-        for (Enemy enemy : space.getEnemies()) {
-            if (hits(bullet.getPosition(), enemy.getPosition(),
-                    enemy.getHitWidth(), enemy.getHitHeight())) {
+    private void handleCollision(Bullet bullet, EnemyLevelSpace space, int index) {
+        if (bullet.isFromEnemy()) {
+            Ship ship = space.getShip();
 
-                enemy.takeDamage(1);
+            if (ship.isHitBy(bullet.getPosition())) {
+                ship.takeDamage(bullet.getDamage());
                 bullet.deactivate();
                 space.getBullets().remove(index);
+                space.setShipCollision(ship.getPosition());
+            }
+        } else {
+            for (Enemy enemy : space.getEnemies()) {
+                if (enemy.isHitBy(bullet.getPosition())) {
+                    enemy.takeDamage(bullet.getDamage());
+                    bullet.deactivate();
+                    space.getBullets().remove(index);
 
-                if (enemy.isDead()) {
-                    space.getEnemies().remove(enemy);
-                    scoreManager.addScore(enemy.getType().getScore());
-                    space.setCollision(enemy.getPosition());
+                    if (enemy.isDead()) {
+                        space.getEnemies().remove(enemy);
+                        scoreManager.addScore(enemy.getType().getScore());
+                        space.setCollision(enemy.getPosition());
+                    }
+                    return;
                 }
-                return;
             }
         }
-    }
-
-    private void handleShipCollision(Bullet bullet, EnemyLevelSpace space, int index) {
-        Ship ship = space.getShip();
-
-        if (hits(bullet.getPosition(), ship.getPosition(), ship.getHitWidth(), ship.getHitHeight())) {
-            ship.takeDamage(1);
-            bullet.deactivate();
-            space.getBullets().remove(index);
-            space.setShipCollision(ship.getPosition());
-        }
-    }
-
-    private boolean hits(Position b, Position t, int w, int h) {
-        return b.x() >= t.x()
-                && b.x() <= t.x() + w
-                && b.y() >= t.y()
-                && b.y() <= t.y() + h;
     }
 }
