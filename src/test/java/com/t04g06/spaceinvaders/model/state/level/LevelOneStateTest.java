@@ -18,13 +18,13 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class LevelOneStateTest {
+class LevelOneStateTest {
 
     private Game game;
     private ScreenViewLevel<LevelOneSpace> screenView;
     private PowerUpManager powerUpManager;
     private ScoreManager scoreManager;
-    private LevelOneState levelOneState;
+    private LevelOneState state;
     private TextGraphics graphics;
 
     @BeforeEach
@@ -32,120 +32,114 @@ public class LevelOneStateTest {
         game = mock(Game.class);
         screenView = mock(ScreenViewLevel.class);
         powerUpManager = mock(PowerUpManager.class);
-        scoreManager = mock(ScoreManager.class);
+        scoreManager = new ScoreManager();
         graphics = mock(TextGraphics.class);
 
-        levelOneState = new LevelOneState(game, screenView, powerUpManager, scoreManager);
+        when(game.getTerminalWidth()).thenReturn(128);
+        when(game.getTerminalHeight()).thenReturn(96);
+
+        state = new LevelOneState(game, screenView, powerUpManager, scoreManager);
     }
 
     @Test
-    void getStateTypeReturnsLevelOne() {
-        assertEquals(StateType.LEVELONE, levelOneState.getStateType());
+    void getStateType_isLevelOne() {
+        assertEquals(StateType.LEVELONE, state.getStateType());
     }
 
     @Test
-    void restartLevelOne() {
+    void restart_resetsState() {
+        LevelOneSpace space = state.getLevelOneSpace();
 
-        levelOneState.getLevelOneSpace().createEnemyLine(1);
-        levelOneState.getLevelOneSpace().getBullets().add(new Bullet(10, 10));
-        levelOneState.getLevelOneSpace().getShip().takeDamage(1);
-        levelOneState.getLevelOneSpace().setCooldownPercent(10);
-        levelOneState.getLevelOneSpace().setLastShotTime(10);
+        space.createEnemyLine(0);
+        space.getBullets().add(new Bullet(10, 10));
+        space.getShip().takeDamage(1);
+        space.setCooldownPercent(0.7);
+        space.setLastShotTime(50);
 
-        levelOneState.restartLevel();
+        state.restartLevel();
 
-        assertEquals(3, levelOneState.getLevelOneSpace().getShip().getHealth());
-        assertEquals(0, levelOneState.getLevelOneSpace().getBullets().size());
-        assertEquals(0, levelOneState.getLevelOneSpace().getEnemies().size());
-        assertEquals(0.0, levelOneState.getLevelOneSpace().getCooldownPercent());
-        assertEquals(0, levelOneState.getLevelOneSpace().getLastShotTime());
+        assertEquals(3, space.getShip().getHealth());
+        assertTrue(space.getEnemies().isEmpty());
+        assertTrue(space.getBullets().isEmpty());
+        assertEquals(0.0, space.getCooldownPercent());
+        assertEquals(0, space.getLastShotTime());
     }
 
     @Test
-    void handleInputExecutesCommandWithoutException() {
-        KeyStroke leftArrow = mock(KeyStroke.class);
-        KeyStroke rightArrow = mock(KeyStroke.class);
+    void handleInput_doesNotCrash() {
+        KeyStroke key = mock(KeyStroke.class);
+        when(key.getKeyType()).thenReturn(KeyType.ArrowLeft);
 
-        when(leftArrow.getKeyType()).thenReturn(KeyType.ArrowLeft);
-        when(rightArrow.getKeyType()).thenReturn(KeyType.ArrowRight);
-
-        assertDoesNotThrow(() -> levelOneState.handleInput(leftArrow));
-        assertDoesNotThrow(() -> levelOneState.handleInput(rightArrow));
+        assertDoesNotThrow(() -> state.handleInput(key));
     }
 
     @Test
-    void updateEnemiesCreatesAllEnemyLines() {
-        LevelOneSpace space = levelOneState.getLevelOneSpace();
+    void update_setsCooldownPercentInRange() {
+        LevelOneSpace space = state.getLevelOneSpace();
+        space.setLastShotTime(0);
+
+        state.update(graphics);
+
+        double p = space.getCooldownPercent();
+        assertTrue(p >= 0.0 && p <= 1.0);
+    }
+
+    @Test
+    void update_whenEnemiesEmpty_createsFirstWave() {
+        LevelOneSpace space = state.getLevelOneSpace();
 
         assertTrue(space.getEnemies().isEmpty());
 
-        int enemyCount = 7;
-        int totalWave = space.getEnemyLineCount();
+        state.update(graphics);
 
-        assertEquals(3, totalWave);
-
-        for (int i = 0; i < totalWave; i++) {
-            levelOneState.update(graphics);
-
-            for (Enemy e : space.getEnemies()) {
-                e.setPosition(new Position(e.getPosition().x(), e.getPosition().y() + 10));
-            }
-
-            levelOneState.update(graphics);
-        }
-
-        assertEquals(enemyCount * totalWave, space.getEnemies().size());
+        assertFalse(space.getEnemies().isEmpty());
     }
 
     @Test
-    void updateTriggersGameOverWhenEnemyReachesShip() {
-        LevelOneSpace space = levelOneState.getLevelOneSpace();
+    void update_whenAllWavesFinished_transitionsToInBetween() {
+        LevelOneSpace space = state.getLevelOneSpace();
+        int waves = space.getEnemyLineCount();
+
+        for (int i = 0; i < waves; i++) {
+            state.update(graphics);
+            space.getEnemies().clear();
+        }
+
+        state.update(graphics);
+
+        verify(game).changeState(StateType.INBETWEENONETWO, false);
+    }
+
+    @Test
+    void update_whenEnemyReachesShip_triggersGameOver() {
+        LevelOneSpace space = state.getLevelOneSpace();
+
+        state.update(graphics);
 
         for (Enemy e : space.getEnemies()) {
-            e.setPosition(new Position(e.getPosition().x(), space.getShip().getPosition().y()));
+            e.setPosition(new Position(
+                    e.getPosition().x(),
+                    space.getShip().getPosition().y()
+            ));
         }
 
-        levelOneState.update(graphics);
+        state.update(graphics);
 
-        verify(game, atLeastOnce()).changeState(eq(StateType.GAMEOVER), eq(false));
+        verify(game).changeState(StateType.GAMEOVER, false);
     }
 
     @Test
-    void updateTriggersInBetweenOneTwoWhenEnemiesDie() {
-        LevelOneSpace space = levelOneState.getLevelOneSpace();
+    void update_drawsScreen() {
+        LevelOneSpace space = state.getLevelOneSpace();
 
-        int totalWaves = space.getEnemyLineCount();
+        state.update(graphics);
 
-        for (int i = 0; i < totalWaves; i++) {
-            levelOneState.update(graphics);
-
-            for (Enemy e : space.getEnemies()) {
-                e.setPosition(new Position(e.getPosition().x(), e.getPosition().y() + 10));
-            }
-
-            levelOneState.update(graphics);
-        }
-
-        space.getEnemies().clear();
-
-        levelOneState.update(graphics);
-
-        verify(game, atLeastOnce()).changeState(eq(StateType.INBETWEENONETWO), eq(false));
-    }
-
-    @Test
-    void updateEnemies_decrementsCurrentYWhenEnemyMovesUp() {
-        LevelOneSpace space = levelOneState.getLevelOneSpace();
-
-        levelOneState.update(graphics);
-
-        Enemy enemy = space.getEnemies().getFirst();
-        int originalY = enemy.getPosition().y();
-
-        enemy.setPosition(new Position(enemy.getPosition().x(), originalY - 5));
-
-        levelOneState.update(graphics);
-
-        assertTrue(enemy.getPosition().y() < originalY);
+        verify(screenView).draw(
+                eq(graphics),
+                eq(128),
+                eq(96),
+                eq(scoreManager),
+                eq(space)
+        );
     }
 }

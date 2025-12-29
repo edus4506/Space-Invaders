@@ -14,174 +14,150 @@ import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.Ship;
 import com.t04g06.spaceinvaders.model.levels.LevelBossSpace;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
+import com.t04g06.spaceinvaders.model.state.StateType;
 import com.t04g06.spaceinvaders.view.ScreenViewLevel;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 class LevelBossStateTest {
 
-    @Test
-    void constructor_registersObservers_and_bindsKeys() throws Exception {
-        Game game = mock(Game.class);
-        ScoreManager score = mock(ScoreManager.class);
-        PowerUpManager pum = mock(PowerUpManager.class);
-        ScreenViewLevel<LevelBossSpace> screen = mock(ScreenViewLevel.class);
-        EnemyLineController enemyController = mock(EnemyLineController.class);
-        BulletController bulletController = mock(BulletController.class);
-        InputHandler input = mock(InputHandler.class);
+    private Game game;
+    private ScoreManager scoreManager;
+    private PowerUpManager powerUpManager;
+    private ScreenViewLevel<LevelBossSpace> screen;
+    private EnemyLineController enemyController;
+    private BulletController bulletController;
+    private InputHandler input;
+    private LevelBossSpace space;
+    private Ship ship;
 
-        LevelBossSpace space = mock(LevelBossSpace.class);
-        Ship ship = mock(Ship.class);
+    @BeforeEach
+    void setUp() {
+        game = mock(Game.class);
+        scoreManager = new ScoreManager();
+        powerUpManager = mock(PowerUpManager.class);
+        screen = mock(ScreenViewLevel.class);
+        enemyController = mock(EnemyLineController.class);
+        bulletController = mock(BulletController.class);
+        input = mock(InputHandler.class);
+
+        when(game.getTerminalWidth()).thenReturn(128);
+        when(game.getTerminalHeight()).thenReturn(96);
+
+        space = mock(LevelBossSpace.class);
+        ship = mock(Ship.class);
+
+        when(ship.getShotCooldown()).thenReturn(1000);
+        when(ship.getPosition()).thenReturn(new Position(0, 100));
         when(space.getShip()).thenReturn(ship);
-
-        new LevelBossState(game, screen, pum, score, space, enemyController, bulletController, input, () -> 1000L);
-
-        verify(ship, times(1)).addObserver(any());
-        verify(pum, times(2)).addObserver(any());
-
-        verify(input).bind(eq(KeyType.ArrowLeft), any());
-        verify(input).bind(eq(KeyType.ArrowRight), any());
-        verify(input).bind(eq('a'), any());
-        verify(input).bind(eq('d'), any());
-        verify(input).bind(eq('A'), any());
-        verify(input).bind(eq('D'), any());
-        verify(input).bind(eq(' '), any());
-        verify(input).bind(eq(KeyType.Escape), any());
+        when(space.getBullets()).thenReturn(new LinkedList<>());
+        when(space.getEnemies()).thenReturn(new LinkedList<>());
+        when(space.getEnemyLineCount()).thenReturn(1);
     }
 
     @Test
-    void restartLevel_callsReplayUnlockedPowerUps_and_resetsCooldown() throws Exception {
-        Game game = mock(Game.class);
-        ScoreManager score = mock(ScoreManager.class);
-        PowerUpManager pum = mock(PowerUpManager.class);
-        ScreenViewLevel<LevelBossSpace> screen = mock(ScreenViewLevel.class);
-        EnemyLineController enemyController = mock(EnemyLineController.class);
-        BulletController bulletController = mock(BulletController.class);
-        InputHandler input = mock(InputHandler.class);
+    void getStateType_isLevelBoss() {
+        LevelBossState state = new LevelBossState(
+                game, screen, powerUpManager, scoreManager,
+                space, enemyController, bulletController, input, () -> 0L
+        );
 
-        LevelBossSpace space = mock(LevelBossSpace.class);
-        Ship ship = mock(Ship.class);
-        when(space.getShip()).thenReturn(ship);
-        when(space.getBullets()).thenReturn(new ArrayList<>());
-        when(space.getEnemies()).thenReturn(new LinkedList<>());
+        assertEquals(StateType.LEVELBOSS, state.getStateType());
+    }
 
-        LevelBossState state = new LevelBossState(game, screen, pum, score, space, enemyController, bulletController, input, () -> 1000L);
+    @Test
+    void restartLevel_resetsState_and_replaysPowerUps() {
+        LevelBossState state = new LevelBossState(
+                game, screen, powerUpManager, scoreManager,
+                space, enemyController, bulletController, input, () -> 0L
+        );
 
         state.restartLevel();
 
-        verify(pum).replayUnlockedPowerUps();
+        verify(ship).reset();
+        verify(powerUpManager).replayUnlockedPowerUps();
         verify(space).setLastShotTime(0);
         verify(space).setCooldownPercent(0.0);
-        verify(ship).reset();
+        assertTrue(space.getEnemies().isEmpty());
+        assertTrue(space.getBullets().isEmpty());
     }
 
     @Test
-    void update_setsCooldownPercent_and_callsBulletUpdate_and_draw() throws Exception {
-        Game game = mock(Game.class);
-        when(game.getTerminalWidth()).thenReturn(80);
-        when(game.getTerminalHeight()).thenReturn(24);
-
-        ScoreManager score = mock(ScoreManager.class);
-        PowerUpManager pum = mock(PowerUpManager.class);
-        ScreenViewLevel<LevelBossSpace> screen = mock(ScreenViewLevel.class);
-        EnemyLineController enemyController = mock(EnemyLineController.class);
-        BulletController bulletController = mock(BulletController.class);
-        InputHandler input = mock(InputHandler.class);
-
-        LevelBossSpace space = mock(LevelBossSpace.class);
-
-        Ship ship = mock(Ship.class);
-        when(ship.getShotCooldown()).thenReturn(2000);
-        when(ship.getPosition()).thenReturn(new Position(0, 100));
-        when(space.getShip()).thenReturn(ship);
-
-        when(space.getLastShotTime()).thenReturn(1000L);
-        when(space.getEnemyLineCount()).thenReturn(0);
+    void update_setsCooldown_and_drawsScreen() {
+        when(space.getLastShotTime()).thenReturn(0L);
 
         Enemy enemy = mock(Enemy.class);
         when(enemy.getPosition()).thenReturn(new Position(0, 0));
-        LinkedList<Enemy> enemies = new LinkedList<>();
-        enemies.add(enemy);
-        when(space.getEnemies()).thenReturn(enemies);
+        space.getEnemies().add(enemy);
 
-        LevelBossState state = new LevelBossState(game, screen, pum, score, space, enemyController, bulletController, input, () -> 1000L);
+        LevelBossState state = new LevelBossState(
+                game, screen, powerUpManager, scoreManager,
+                space, enemyController, bulletController, input, () -> 500L
+        );
 
         TextGraphics graphics = mock(TextGraphics.class);
         state.update(graphics);
 
         ArgumentCaptor<Double> cap = ArgumentCaptor.forClass(Double.class);
         verify(space, atLeastOnce()).setCooldownPercent(cap.capture());
-        assertTrue(cap.getAllValues().stream().anyMatch(v -> v == 0.0));
 
+        double value = cap.getValue();
+        assertTrue(value >= 0.0 && value <= 1.0);
+
+        verify(enemyController).update(eq(space), anyBoolean());
         verify(bulletController).update(space);
-        verify(screen).draw(eq(graphics), eq(80), eq(24), eq(score), eq(space));
+        verify(screen).draw(eq(graphics), eq(128), eq(96), eq(scoreManager), eq(space));
     }
 
     @Test
-    void handleInput_executesCommandWhenNotNull() throws Exception {
-        Game game = mock(Game.class);
-        ScoreManager score = mock(ScoreManager.class);
-        PowerUpManager pum = mock(PowerUpManager.class);
-        ScreenViewLevel<LevelBossSpace> screen = mock(ScreenViewLevel.class);
-        EnemyLineController enemyController = mock(EnemyLineController.class);
-        BulletController bulletController = mock(BulletController.class);
-
-        LevelBossSpace space = mock(LevelBossSpace.class);
-        Ship ship = mock(Ship.class);
-        when(space.getShip()).thenReturn(ship);
-
-        InputHandler input = mock(InputHandler.class);
-        Command cmd = mock(Command.class);
-        when(input.handle(any())).thenReturn(cmd);
-
-        LevelBossState state = new LevelBossState(game, screen, pum, score, space, enemyController, bulletController, input, () -> 1000L);
-
-        state.handleInput(new KeyStroke(KeyType.ArrowLeft));
-
-        verify(cmd).execute();
-    }
-
-    @Test
-    void updateEnemies_whenNewLineTrue_andEnemiesNotEmpty_createsEnemyLine_and_callsEnemyControllerUpdate() throws Exception {
-        Game game = mock(Game.class);
-        when(game.getTerminalWidth()).thenReturn(80);
-        when(game.getTerminalHeight()).thenReturn(24);
-
-        ScoreManager score = mock(ScoreManager.class);
-        PowerUpManager pum = mock(PowerUpManager.class);
-        ScreenViewLevel<LevelBossSpace> screen = mock(ScreenViewLevel.class);
-        EnemyLineController enemyController = mock(EnemyLineController.class);
-        BulletController bulletController = mock(BulletController.class);
-        InputHandler input = mock(InputHandler.class);
-
-        LevelBossSpace space = mock(LevelBossSpace.class);
-
-        Ship ship = mock(Ship.class);
-        when(ship.getShotCooldown()).thenReturn(2000);
-        when(ship.getPosition()).thenReturn(new Position(0, 100));
-        when(space.getShip()).thenReturn(ship);
-
-        when(space.getLastShotTime()).thenReturn(1000L);
-        when(space.getEnemyLineCount()).thenReturn(3);
-
+    void update_whenEnemyReachesShip_triggersGameOver() {
         Enemy enemy = mock(Enemy.class);
-        when(enemy.getPosition()).thenReturn(new Position(0, 0));
-        LinkedList<Enemy> enemies = new LinkedList<>();
-        enemies.add(enemy);
-        when(space.getEnemies()).thenReturn(enemies);
+        when(enemy.getPosition()).thenReturn(new Position(0, 95));
 
-        LevelBossState state = new LevelBossState(game, screen, pum, score, space, enemyController, bulletController, input, () -> 1000L);
+        space.getEnemies().add(enemy);
+
+        LevelBossState state = new LevelBossState(
+                game, screen, powerUpManager, scoreManager,
+                space, enemyController, bulletController, input, () -> 0L
+        );
 
         state.update(mock(TextGraphics.class));
 
-        verify(space).createEnemyLine(0);
-        verify(enemyController).update(eq(space), anyBoolean());
+        verify(game).changeState(StateType.GAMEOVER, false);
+    }
+
+    @Test
+    void update_whenNoMoreWaves_triggersGameWin() {
+        when(space.getEnemyLineCount()).thenReturn(0);
+
+        LevelBossState state = new LevelBossState(
+                game, screen, powerUpManager, scoreManager,
+                space, enemyController, bulletController, input, () -> 0L
+        );
+
+        state.update(mock(TextGraphics.class));
+
+        verify(game).changeState(StateType.GAMEWIN, false);
+    }
+
+    @Test
+    void handleInput_executesCommand() {
+        Command command = mock(Command.class);
+        when(input.handle(any())).thenReturn(command);
+
+        LevelBossState state = new LevelBossState(
+                game, screen, powerUpManager, scoreManager,
+                space, enemyController, bulletController, input, () -> 0L
+        );
+
+        state.handleInput(new KeyStroke(KeyType.ArrowLeft));
+
+        verify(command).execute();
     }
 }

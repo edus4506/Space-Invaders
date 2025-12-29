@@ -22,92 +22,166 @@ class LevelBossSpaceTest {
     }
 
     @Test
-    void testShipIsCreatedInCorrectPosition() {
+    void testInitialStateFully() {
         Ship ship = level.getShip();
-        assertNotNull(ship);
-        assertEquals(50, ship.getPosition().x());
-        assertEquals(43, ship.getPosition().y());
+
+        assertAll(
+                () -> assertEquals(50, ship.getPosition().x()),
+                () -> assertEquals(43, ship.getPosition().y()),
+                () -> assertEquals(3, level.getEnemyLineCount()),
+                () -> assertTrue(level.getEnemies().isEmpty()),
+                () -> assertTrue(level.getBullets().isEmpty()),
+                () -> assertFalse(level.isShipHit()),
+                () -> assertEquals(0, level.getLastShotTime()),
+                () -> assertEquals(1.0, level.getCooldownPercent()),
+                () -> assertEquals(0, level.getEnemyMoveDelayModifier())
+        );
     }
 
     @Test
-    void testEnemyLineCount() {
-        assertEquals(3, level.getEnemyLineCount());
+    void testWorldBoundsExact() {
+        LevelBossSpace custom = new LevelBossSpace(80, 40);
+
+        assertEquals(0, custom.getMinX());
+        assertEquals(75, custom.getMaxX());
+        assertEquals(0, custom.getMinY());
+        assertEquals(39, custom.getMaxY());
     }
 
     @Test
-    void testCreateEnemyLineFirstLine() {
+    void testFirstLineTankExactPositions() {
         level.createEnemyLine(0);
         List<Enemy> enemies = level.getEnemies();
+
         assertEquals(3, enemies.size());
-        assertEquals(EnemyType.TANK, enemies.getFirst().getType());
+
+        int startX = 100 - 10 - ((3 - 1) * 12);
+
+        for (int i = 0; i < enemies.size(); i++) {
+            Enemy e = enemies.get(i);
+            assertEquals(EnemyType.TANK, e.getType());
+            assertEquals(startX + i * 12 + 12, e.getPosition().x());
+            assertEquals(22, e.getPosition().y());
+        }
     }
 
     @Test
-    void testCreateEnemyLineBossLine() {
+    void testBossLineCreatesSingleBossWithExactPosition() {
         level.createEnemyLine(0);
         level.createEnemyLine(1);
 
         List<Enemy> enemies = level.getEnemies();
+
         assertEquals(4, enemies.size());
-        assertTrue(enemies.stream().anyMatch(e -> e instanceof BossEnemy));
+
+        Enemy boss = enemies.stream()
+                .filter(e -> e instanceof BossEnemy)
+                .findFirst()
+                .orElseThrow();
+
+        assertEquals(EnemyType.BOSS, boss.getType());
+        assertEquals(20, boss.getPosition().y());
+
+        int startX = 5;
+        int expectedX = startX + (enemies.size() - 2) * 6;
+
+        assertEquals(expectedX, boss.getPosition().x());
     }
 
     @Test
-    void testCreateEnemyLineLastLineRelativeToBoss() {
+    void testShooterLinePositionedRelativeToBoss() {
         level.createEnemyLine(0);
         level.createEnemyLine(1);
+
+        Enemy boss = level.getEnemies().stream()
+                .filter(e -> e instanceof BossEnemy)
+                .findFirst()
+                .orElseThrow();
+
+        int bossX = boss.getPosition().x();
+
         level.createEnemyLine(2);
-
         List<Enemy> enemies = level.getEnemies();
+
         assertEquals(9, enemies.size());
-        assertEquals(EnemyType.SHOOTER, enemies.getLast().getType());
+
+        for (int i = 4; i < enemies.size(); i++) {
+            Enemy e = enemies.get(i);
+            assertEquals(EnemyType.SHOOTER, e.getType());
+            assertEquals(bossX - 21 + (i - 4) * 12, e.getPosition().x());
+            assertEquals(20, e.getPosition().y());
+        }
     }
 
     @Test
-    void testShipHitFlag() {
-        assertFalse(level.isShipHit());
-        level.setShipHit(true);
-        assertTrue(level.isShipHit());
+    void testEvenAndOddStartXAreDifferent() {
+        level.createEnemyLine(0);
+        int evenX = level.getEnemies().getFirst().getPosition().x();
+
+        level.getEnemies().clear();
+
+        level.createEnemyLine(1);
+        int oddX = level.getEnemies().getFirst().getPosition().x();
+
+        assertNotEquals(evenX, oddX);
     }
 
     @Test
-    void testCooldownPercent() {
-        level.setCooldownPercent(0.6);
-        assertEquals(0.6, level.getCooldownPercent());
-    }
-
-    @Test
-    void testBounds() {
-        assertEquals(0, level.getMinX());
-        assertEquals(95, level.getMaxX());
-        assertEquals(0, level.getMinY());
-        assertEquals(49, level.getMaxY());
-    }
-
-    @Test
-    void testBulletsListStartsEmpty() {
-        assertTrue(level.getBullets().isEmpty());
-    }
-
-    @Test
-    void testCollisionAndShipCollision() {
+    void testCollisionIdentity() {
         Position p1 = new Position(3, 4);
         Position p2 = new Position(5, 6);
+
         level.setCollision(p1);
-        level.setShipCollision(p2);
-        assertEquals(p1, level.getCollisions());
-        assertEquals(p2, level.getShipCollision());
+        assertSame(p1, level.getCollisions());
+
+        level.setCollision(p2);
+        assertSame(p2, level.getCollisions());
     }
 
     @Test
-    void testLastShotTime() {
-        level.setLastShotTime(777L);
-        assertEquals(777L, level.getLastShotTime());
+    void testShipCollisionIdentity() {
+        Position p = new Position(7, 8);
+        level.setShipCollision(p);
+
+        assertSame(p, level.getShipCollision());
     }
 
     @Test
-    void testEnemyMoveDelayModifier() {
+    void testLastShotTimeMutationKill() {
+        level.setLastShotTime(777);
+        assertEquals(777, level.getLastShotTime());
+
+        level.setLastShotTime(778);
+        assertNotEquals(777, level.getLastShotTime());
+    }
+
+    @Test
+    void testCooldownPercentBoundaries() {
+        level.setCooldownPercent(0.0);
+        assertEquals(0.0, level.getCooldownPercent());
+
+        level.setCooldownPercent(0.8);
+        assertEquals(0.8, level.getCooldownPercent());
+
+        level.setCooldownPercent(1.0);
+        assertEquals(1.0, level.getCooldownPercent());
+    }
+
+    @Test
+    void testShipHitToggle() {
+        level.setShipHit(true);
+        assertTrue(level.isShipHit());
+
+        level.setShipHit(false);
+        assertFalse(level.isShipHit());
+    }
+
+    @Test
+    void testEnemyMoveDelayModifierMutationKill() {
         level.setEnemyMoveDelayModifier(900);
         assertEquals(900, level.getEnemyMoveDelayModifier());
+
+        level.setEnemyMoveDelayModifier(0);
+        assertEquals(0, level.getEnemyMoveDelayModifier());
     }
 }

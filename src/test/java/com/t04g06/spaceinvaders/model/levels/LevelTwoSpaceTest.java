@@ -21,76 +21,150 @@ class LevelTwoSpaceTest {
     }
 
     @Test
-    void testShipIsCreatedInCorrectPosition() {
+    void testInitialStateFully() {
         Ship ship = level.getShip();
 
-        assertNotNull(ship);
-        assertEquals(50, ship.getPosition().x());
-        assertEquals(43, ship.getPosition().y());
+        assertAll(
+                () -> assertEquals(50, ship.getPosition().x()),
+                () -> assertEquals(43, ship.getPosition().y()),
+                () -> assertEquals(4, level.getEnemyLineCount()),
+                () -> assertTrue(level.getEnemies().isEmpty()),
+                () -> assertTrue(level.getBullets().isEmpty()),
+                () -> assertFalse(level.isShipHit()),
+                () -> assertEquals(0, level.getLastShotTime()),
+                () -> assertEquals(1.0, level.getCooldownPercent()),
+                () -> assertEquals(0, level.getEnemyMoveDelayModifier())
+        );
     }
 
     @Test
-    void testEnemyLineCount() {
-        assertEquals(4, level.getEnemyLineCount());
+    void testWorldBoundsExact() {
+        LevelTwoSpace custom = new LevelTwoSpace(80, 40);
+
+        assertEquals(0, custom.getMinX());
+        assertEquals(75, custom.getMaxX());
+        assertEquals(0, custom.getMinY());
+        assertEquals(39, custom.getMaxY());
     }
 
     @Test
-    void testCreateEnemyLineCreatesCorrectEnemyType() {
+    void testCreateEnemyLineEvenIndexExactPositions() {
         level.createEnemyLine(0);
+        List<Enemy> enemies = level.getEnemies();
+
+        assertEquals(7, enemies.size());
+
+        int expectedStartX = 100 - 10 - ((7 - 1) * 12);
+
+        for (int i = 0; i < enemies.size(); i++) {
+            Enemy e = enemies.get(i);
+            assertEquals(EnemyType.TANK, e.getType());
+            assertEquals(expectedStartX + i * 12, e.getPosition().x());
+            assertEquals(10, e.getPosition().y());
+        }
+    }
+
+    @Test
+    void testCreateEnemyLineOddIndexExactPositions() {
+        level.createEnemyLine(1);
+        List<Enemy> enemies = level.getEnemies();
+
+        assertEquals(7, enemies.size());
+
+        for (int i = 0; i < enemies.size(); i++) {
+            Enemy e = enemies.get(i);
+            assertEquals(EnemyType.BASIC, e.getType());
+            assertEquals(5 + i * 12, e.getPosition().x());
+            assertEquals(10, e.getPosition().y());
+        }
+    }
+
+    @Test
+    void testAllEnemyLineTypesCorrect() {
+        level.createEnemyLine(0);
+        level.createEnemyLine(1);
+        level.createEnemyLine(2);
+        level.createEnemyLine(3);
 
         List<Enemy> enemies = level.getEnemies();
-        assertEquals(7, enemies.size());
-        assertEquals(EnemyType.TANK, enemies.getFirst().getType());
+
+        assertEquals(28, enemies.size());
+
+        assertEquals(EnemyType.TANK, enemies.get(0).getType());
+        assertEquals(EnemyType.BASIC, enemies.get(7).getType());
+        assertEquals(EnemyType.BASIC, enemies.get(14).getType());
+        assertEquals(EnemyType.SHOOTER, enemies.get(21).getType());
     }
 
     @Test
-    void testShipHitFlag() {
-        assertFalse(level.isShipHit());
+    void testEvenAndOddLinesStartDifferently() {
+        level.createEnemyLine(0);
+        int evenX = level.getEnemies().getFirst().getPosition().x();
 
-        level.setShipHit(true);
-        assertTrue(level.isShipHit());
+        level.getEnemies().clear();
+
+        level.createEnemyLine(1);
+        int oddX = level.getEnemies().getFirst().getPosition().x();
+
+        assertNotEquals(evenX, oddX);
     }
 
     @Test
-    void testCooldownPercentCanChange() {
-        level.setCooldownPercent(0.3);
-        assertEquals(0.3, level.getCooldownPercent());
-    }
-
-    @Test
-    void testBounds() {
-        assertEquals(0, level.getMinX());
-        assertEquals(95, level.getMaxX());
-        assertEquals(0, level.getMinY());
-        assertEquals(49, level.getMaxY());
-    }
-
-    @Test
-    void testBulletsListStartsEmpty() {
-        assertTrue(level.getBullets().isEmpty());
-    }
-
-    @Test
-    void testCollisionAndShipCollision() {
+    void testCollisionIdentity() {
         Position p1 = new Position(1, 2);
         Position p2 = new Position(3, 4);
 
         level.setCollision(p1);
-        level.setShipCollision(p2);
+        assertSame(p1, level.getCollisions());
 
-        assertEquals(p1, level.getCollisions());
-        assertEquals(p2, level.getShipCollision());
+        level.setCollision(p2);
+        assertSame(p2, level.getCollisions());
     }
 
     @Test
-    void testLastShotTime() {
-        level.setLastShotTime(123L);
-        assertEquals(123L, level.getLastShotTime());
+    void testShipCollisionIdentity() {
+        Position p = new Position(5, 6);
+        level.setShipCollision(p);
+
+        assertSame(p, level.getShipCollision());
     }
 
     @Test
-    void testEnemyMoveDelayModifier() {
-        level.setEnemyMoveDelayModifier(500);
-        assertEquals(500, level.getEnemyMoveDelayModifier());
+    void testLastShotTimeMutationKill() {
+        level.setLastShotTime(100);
+        assertEquals(100, level.getLastShotTime());
+
+        level.setLastShotTime(101);
+        assertNotEquals(100, level.getLastShotTime());
+    }
+
+    @Test
+    void testCooldownPercentBoundaries() {
+        level.setCooldownPercent(0.0);
+        assertEquals(0.0, level.getCooldownPercent());
+
+        level.setCooldownPercent(0.75);
+        assertEquals(0.75, level.getCooldownPercent());
+
+        level.setCooldownPercent(1.0);
+        assertEquals(1.0, level.getCooldownPercent());
+    }
+
+    @Test
+    void testShipHitToggle() {
+        level.setShipHit(true);
+        assertTrue(level.isShipHit());
+
+        level.setShipHit(false);
+        assertFalse(level.isShipHit());
+    }
+
+    @Test
+    void testEnemyMoveDelayModifierMutationKill() {
+        level.setEnemyMoveDelayModifier(200);
+        assertEquals(200, level.getEnemyMoveDelayModifier());
+
+        level.setEnemyMoveDelayModifier(0);
+        assertEquals(0, level.getEnemyMoveDelayModifier());
     }
 }
