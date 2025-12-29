@@ -21,6 +21,21 @@ class LevelTwoSpaceTest {
     }
 
     @Test
+    void testResetLevel() {
+        level.setShipHit(true);
+        level.setCollision(new Position(5,5));
+        level.setShipCollision(new Position(6,6));
+
+        level.resetLevel();
+
+        assertFalse(level.isShipHit());
+        assertEquals(new Position(0, 0), level.getCollisions());
+        assertEquals(new Position(0, 0), level.getShipCollision());
+        assertTrue(level.getEnemies().isEmpty());
+        assertTrue(level.getBullets().isEmpty());
+    }
+
+    @Test
     void testShipIsCreatedInCorrectPosition() {
         Ship ship = level.getShip();
 
@@ -41,6 +56,14 @@ class LevelTwoSpaceTest {
         List<Enemy> enemies = level.getEnemies();
         assertEquals(7, enemies.size());
         assertEquals(EnemyType.TANK, enemies.getFirst().getType());
+
+        level.resetLevel();
+
+        level.createEnemyLine(1);
+        List<Enemy> enemies1 = level.getEnemies();
+
+        assertEquals(7, enemies1.size());
+        assertEquals(EnemyType.BASIC, enemies1.get(1).getType());
     }
 
     @Test
@@ -49,12 +72,6 @@ class LevelTwoSpaceTest {
 
         level.setShipHit(true);
         assertTrue(level.isShipHit());
-    }
-
-    @Test
-    void testCooldownPercentCanChange() {
-        level.setCooldownPercent(0.3);
-        assertEquals(0.3, level.getCooldownPercent());
     }
 
     @Test
@@ -83,14 +100,23 @@ class LevelTwoSpaceTest {
     }
 
     @Test
-    void testLastShotTime() {
-        level.setLastShotTime(123L);
-        assertEquals(123L, level.getLastShotTime());
-    }
-
-    @Test
     void testEnemyMoveDelayModifier() {
         level.setEnemyMoveDelayModifier(500);
         assertEquals(500, level.getEnemyMoveDelayModifier());
+    }
+
+    @Test
+    void testShipExists() {
+        assertNotNull(level.getShip());
+    }
+
+    @Test
+    void testGetCooldownPercentDelegatesToShip() throws InterruptedException {
+        assertTrue(level.getCooldownPercent() >= 1.0);
+
+        level.getShip().shoot();
+        assertTrue(level.getCooldownPercent() < 1.0);
+        Thread.sleep(level.getShip().getShotCooldown() + 10);
+        assertTrue(level.getCooldownPercent() >= 1.0);
     }
 }

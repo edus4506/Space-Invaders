@@ -49,16 +49,14 @@ public class LevelOneStateTest {
         levelOneState.getLevelOneSpace().createEnemyLine(1);
         levelOneState.getLevelOneSpace().getBullets().add(new Bullet(10, 10));
         levelOneState.getLevelOneSpace().getShip().takeDamage(1);
-        levelOneState.getLevelOneSpace().setCooldownPercent(10);
-        levelOneState.getLevelOneSpace().setLastShotTime(10);
+
 
         levelOneState.restartLevel();
 
         assertEquals(3, levelOneState.getLevelOneSpace().getShip().getHealth());
         assertEquals(0, levelOneState.getLevelOneSpace().getBullets().size());
         assertEquals(0, levelOneState.getLevelOneSpace().getEnemies().size());
-        assertEquals(0.0, levelOneState.getLevelOneSpace().getCooldownPercent());
-        assertEquals(0, levelOneState.getLevelOneSpace().getLastShotTime());
+        assertTrue(levelOneState.getLevelOneSpace().getCooldownPercent() <= 1.0);
     }
 
     @Test
@@ -71,6 +69,14 @@ public class LevelOneStateTest {
 
         assertDoesNotThrow(() -> levelOneState.handleInput(leftArrow));
         assertDoesNotThrow(() -> levelOneState.handleInput(rightArrow));
+    }
+
+    @Test
+    void handleInputWithUnboundKeyDoesNothing() {
+        KeyStroke unboundKey = mock(KeyStroke.class);
+        when(unboundKey.getKeyType()).thenReturn(KeyType.F1);
+
+        assertDoesNotThrow(() -> levelOneState.handleInput(unboundKey));
     }
 
     @Test

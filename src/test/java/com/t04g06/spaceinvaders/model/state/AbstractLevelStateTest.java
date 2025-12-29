@@ -87,8 +87,6 @@ class AbstractLevelStateTest {
         state.restartLevel();
 
         verify(ship).reset();
-        verify(space).setLastShotTime(0);
-        verify(space).setCooldownPercent(0.0);
 
         assert(bullets.isEmpty());
         assert(enemies.isEmpty());

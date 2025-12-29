@@ -49,16 +49,13 @@ public class LevelThreeStateTest {
         levelThreeState.getLevelThreeSpace().createEnemyLine(1);
         levelThreeState.getLevelThreeSpace().getBullets().add(new Bullet(10, 10));
         levelThreeState.getLevelThreeSpace().getShip().takeDamage(1);
-        levelThreeState.getLevelThreeSpace().setCooldownPercent(10);
-        levelThreeState.getLevelThreeSpace().setLastShotTime(10);
 
         levelThreeState.restartLevel();
 
         assertEquals(3, levelThreeState.getLevelThreeSpace().getShip().getHealth());
         assertEquals(0, levelThreeState.getLevelThreeSpace().getBullets().size());
         assertEquals(0, levelThreeState.getLevelThreeSpace().getEnemies().size());
-        assertEquals(0.0, levelThreeState.getLevelThreeSpace().getCooldownPercent());
-        assertEquals(0, levelThreeState.getLevelThreeSpace().getLastShotTime());
+        assertTrue(levelThreeState.getLevelThreeSpace().getCooldownPercent() <= 1.0);
     }
 
     @Test
@@ -71,6 +68,14 @@ public class LevelThreeStateTest {
 
         assertDoesNotThrow(() -> levelThreeState.handleInput(leftArrow));
         assertDoesNotThrow(() -> levelThreeState.handleInput(rightArrow));
+    }
+
+    @Test
+    void handleInputWithUnboundKeyDoesNothing() {
+        KeyStroke unboundKey = mock(KeyStroke.class);
+        when(unboundKey.getKeyType()).thenReturn(KeyType.F1);
+
+        assertDoesNotThrow(() -> levelThreeState.handleInput(unboundKey));
     }
 
     @Test

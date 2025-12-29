@@ -28,25 +28,19 @@ class ShootCommandTest {
 
     @Test
     void shootsWhenCooldownHasPassed() {
-        long now = System.currentTimeMillis();
-        when(space.getLastShotTime()).thenReturn(now - 1000);
-        when(ship.getShotCooldown()).thenReturn(500);
+        when(ship.canShoot()).thenReturn(true);
 
         shootCommand.execute();
 
         verify(controller, times(1)).shoot(space);
-        verify(space, times(1)).setLastShotTime(anyLong());
     }
 
     @Test
     void doesNotShootWhenCooldownHasNotPassed() {
-        long now = System.currentTimeMillis();
-        when(space.getLastShotTime()).thenReturn(now - 100);
-        when(ship.getShotCooldown()).thenReturn(500);
+        when(ship.canShoot()).thenReturn(false);
 
         shootCommand.execute();
 
         verify(controller, never()).shoot(any());
-        verify(space, never()).setLastShotTime(anyLong());
     }
 }

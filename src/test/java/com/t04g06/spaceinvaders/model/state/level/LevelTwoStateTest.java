@@ -49,16 +49,14 @@ public class LevelTwoStateTest {
         levelTwoState.getLevelTwoSpace().createEnemyLine(1);
         levelTwoState.getLevelTwoSpace().getBullets().add(new Bullet(10, 10));
         levelTwoState.getLevelTwoSpace().getShip().takeDamage(1);
-        levelTwoState.getLevelTwoSpace().setCooldownPercent(10);
-        levelTwoState.getLevelTwoSpace().setLastShotTime(10);
+
 
         levelTwoState.restartLevel();
 
         assertEquals(3, levelTwoState.getLevelTwoSpace().getShip().getHealth());
         assertEquals(0, levelTwoState.getLevelTwoSpace().getBullets().size());
         assertEquals(0, levelTwoState.getLevelTwoSpace().getEnemies().size());
-        assertEquals(0.0, levelTwoState.getLevelTwoSpace().getCooldownPercent());
-        assertEquals(0, levelTwoState.getLevelTwoSpace().getLastShotTime());
+        assertTrue(levelTwoState.getLevelTwoSpace().getCooldownPercent() <= 1.0);
     }
 
     @Test
@@ -71,6 +69,14 @@ public class LevelTwoStateTest {
 
         assertDoesNotThrow(() -> levelTwoState.handleInput(leftArrow));
         assertDoesNotThrow(() -> levelTwoState.handleInput(rightArrow));
+    }
+
+    @Test
+    void handleInputWithUnboundKeyDoesNothing() {
+        KeyStroke unboundKey = mock(KeyStroke.class);
+        when(unboundKey.getKeyType()).thenReturn(KeyType.F1);
+
+        assertDoesNotThrow(() -> levelTwoState.handleInput(unboundKey));
     }
 
     @Test

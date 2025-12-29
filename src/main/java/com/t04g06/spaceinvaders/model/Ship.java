@@ -127,6 +127,7 @@ public class Ship implements Subject<ShipEvent> {
         this.position = new Position(initialPosition.x(), initialPosition.y());
         this.health = maxHealth;
         this.shotCooldown = defaultShotCooldown;
+        this.lastShotTime = System.currentTimeMillis();
 
         notifyObservers(new ShipEvent(ShipEventType.HEALTH_CHANGED, health));
         notifyObservers(new ShipEvent(ShipEventType.SHOT_COOLDOWN_CHANGED, shotCooldown));

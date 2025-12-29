@@ -1,9 +1,10 @@
 package com.t04g06.spaceinvaders.model;
 
 import com.t04g06.spaceinvaders.controller.strategy.shipshooting.SingleShotStrategy;
-import com.t04g06.spaceinvaders.model.observer.Observer;
 import com.t04g06.spaceinvaders.model.observer.ShipEvent;
 import com.t04g06.spaceinvaders.model.observer.ShipEventType;
+import com.t04g06.spaceinvaders.model.observer.Observer;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -13,136 +14,143 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ShipTest {
 
-    static class RecordingObserver implements Observer<ShipEvent> {
-        final List<ShipEvent> events = new ArrayList<>();
-        @Override public void onNotify(ShipEvent event) { events.add(event); }
+    private Ship ship;
+
+    @BeforeEach
+    void setUp() {
+        ship = new Ship(10, 20, 100);
     }
 
     @Test
-    void constructor_setsDefaults() {
-        Ship ship = new Ship(5, 7, 3);
-
-        assertEquals(5, ship.getPosition().x());
-        assertEquals(7, ship.getPosition().y());
-        assertEquals(3, ship.getHealth());
-        assertEquals(3, ship.getMaxHealth());
-
-        assertEquals(ship.getDefaultShotCooldown(), ship.getShotCooldown());
+    void testInitialValues() {
+        assertEquals(10, ship.getPosition().x());
+        assertEquals(20, ship.getPosition().y());
+        assertEquals(100, ship.getHealth());
+        assertEquals(100, ship.getMaxHealth());
+        assertEquals(6, ship.getHitWidth());
+        assertEquals(3, ship.getHitHeight());
         assertTrue(ship.getShootingStrategy() instanceof SingleShotStrategy);
     }
 
     @Test
-    void setPosition_changesPosition() {
-        Ship ship = new Ship(0, 0, 1);
-        ship.setPosition(new Position(10, 20));
-
-        assertEquals(10, ship.getPosition().x());
-        assertEquals(20, ship.getPosition().y());
+    void testSetAndGetPosition() {
+        Position newPos = new Position(15, 25);
+        ship.setPosition(newPos);
+        assertEquals(newPos, ship.getPosition());
     }
 
     @Test
-    void takeDamage_reducesHealth_andClampsToZero() {
-        Ship ship = new Ship(0, 0, 3);
-
-        ship.takeDamage(1);
-        assertEquals(2, ship.getHealth());
+    void testTakeDamageAndDeath() {
+        ship.takeDamage(40);
+        assertEquals(60, ship.getHealth());
         assertFalse(ship.isDead());
 
-        ship.takeDamage(999);
+        ship.takeDamage(60);
         assertEquals(0, ship.getHealth());
         assertTrue(ship.isDead());
+
+        ship.takeDamage(10);
+        assertEquals(0, ship.getHealth());
     }
 
     @Test
-    void takeDamage_notifiesHealthChanged_andNotifiesDeathAtZero() {
-        Ship ship = new Ship(0, 0, 2);
-        RecordingObserver obs = new RecordingObserver();
-        ship.addObserver(obs);
-
-        ship.takeDamage(1);
-
-        assertEquals(1, ship.getHealth());
-        assertEquals(1, obs.events.size());
-        assertEquals(ShipEventType.HEALTH_CHANGED, obs.events.get(0).getType());
-        assertEquals(1, obs.events.get(0).getValue());
-
-        ship.takeDamage(1);
-
-        assertEquals(0, ship.getHealth());
-        assertTrue(ship.isDead());
-        assertEquals(3, obs.events.size());
-
-        assertEquals(ShipEventType.HEALTH_CHANGED, obs.events.get(1).getType());
-        assertEquals(0, obs.events.get(1).getValue());
-
-        assertEquals(ShipEventType.SHIP_DIED, obs.events.get(2).getType());
-        assertEquals(0, obs.events.get(2).getValue());
-    }
-
-    @Test
-    void setHealth_notifiesHealthChanged_andNotifiesDeathWhenZeroOrLess() {
-        Ship ship = new Ship(0, 0, 2);
-        RecordingObserver obs = new RecordingObserver();
-        ship.addObserver(obs);
-
-        ship.setHealth(1);
-        assertEquals(1, ship.getHealth());
-        assertEquals(1, obs.events.size());
-        assertEquals(ShipEventType.HEALTH_CHANGED, obs.events.get(0).getType());
-        assertEquals(1, obs.events.get(0).getValue());
+    void testSetHealth() {
+        ship.setHealth(50);
+        ship.setMaxHealth(100);
+        assertEquals(50, ship.getHealth());
+        assertEquals(100, ship.getMaxHealth());
 
         ship.setHealth(0);
+        assertEquals(0, ship.getHealth());
         assertTrue(ship.isDead());
-        assertEquals(3, obs.events.size()); // + HEALTH_CHANGED(0) + SHIP_DIED
-        assertEquals(ShipEventType.HEALTH_CHANGED, obs.events.get(1).getType());
-        assertEquals(0, obs.events.get(1).getValue());
-        assertEquals(ShipEventType.SHIP_DIED, obs.events.get(2).getType());
     }
 
     @Test
-    void setShotCooldown_updates_andNotifies() {
-        Ship ship = new Ship(0, 0, 1);
-        RecordingObserver obs = new RecordingObserver();
-        ship.addObserver(obs);
+    void testCooldownMechanics() throws InterruptedException {
+        ship.setShotCooldown(50);
+        ship.setDefaultShotCooldown(1000);
 
-        ship.setShotCooldown(123);
+        assertEquals(1000, ship.getDefaultShotCooldown());
+        assertTrue(ship.canShoot());
 
-        assertEquals(123, ship.getShotCooldown());
-        assertEquals(1, obs.events.size());
-        assertEquals(ShipEventType.SHOT_COOLDOWN_CHANGED, obs.events.get(0).getType());
-        assertEquals(123, obs.events.get(0).getValue());
+        ship.shoot();
+        assertFalse(ship.canShoot());
+
+        Thread.sleep(60);
+        assertTrue(ship.canShoot());
     }
 
     @Test
-    void reset_restoresInitialPosition_healthAndCooldown_andNotifies() {
-        Ship ship = new Ship(5, 7, 3);
-        ship.setPosition(new Position(99, 99));
-        ship.takeDamage(2);
-        ship.setShotCooldown(10);
+    void testUpdateCooldownNotifiesObserver() throws InterruptedException {
+        List<ShipEvent> events = new ArrayList<>();
+        ship.addObserver(events::add);
 
-        RecordingObserver obs = new RecordingObserver();
-        ship.addObserver(obs);
+        ship.setShotCooldown(100);
+        ship.shoot();
+        Thread.sleep(50);
+
+        ship.updateCooldown();
+
+        assertFalse(events.isEmpty());
+        ShipEvent lastEvent = events.get(events.size() - 1);
+        assertEquals(ShipEventType.SHOT_COOLDOWN_CHANGED, lastEvent.getType());
+        assertTrue(lastEvent.getValue() >= 0 && lastEvent.getValue() <= 100);
+    }
+
+    @Test
+    void testShootingStrategySetterGetter() {
+        SingleShotStrategy strategy = new SingleShotStrategy();
+        ship.setShootingStrategy(strategy);
+        assertEquals(strategy, ship.getShootingStrategy());
+    }
+
+    @Test
+    void testResetRestoresInitialState() {
+        ship.setPosition(new Position(50, 50));
+        ship.takeDamage(50);
+        ship.setShotCooldown(2000);
 
         ship.reset();
 
-        assertEquals(5, ship.getPosition().x());
-        assertEquals(7, ship.getPosition().y());
-        assertEquals(3, ship.getHealth());
-        assertEquals(ship.getDefaultShotCooldown(), ship.getShotCooldown());
-
-        assertEquals(2, obs.events.size());
-        assertEquals(ShipEventType.HEALTH_CHANGED, obs.events.get(0).getType());
-        assertEquals(ShipEventType.SHOT_COOLDOWN_CHANGED, obs.events.get(1).getType());
+        assertEquals(10, ship.getPosition().x());
+        assertEquals(20, ship.getPosition().y());
+        assertEquals(100, ship.getHealth());
+        assertEquals(1000, ship.getShotCooldown());
     }
 
     @Test
-    void removeObserver_stopsReceivingEvents() {
-        Ship ship = new Ship(0, 0, 2);
-        RecordingObserver obs = new RecordingObserver();
-        ship.addObserver(obs);
-        ship.removeObserver(obs);
+    void testObserverNotifications() {
+        List<ShipEvent> events = new ArrayList<>();
+        Observer<ShipEvent> observer = events::add;
 
-        ship.takeDamage(1);
-        assertEquals(0, obs.events.size());
+        ship.addObserver(observer);
+
+        ship.setHealth(80);
+        ship.setShotCooldown(500);
+
+        ship.takeDamage(80);
+
+        assertEquals(4, events.size());
+        assertEquals(ShipEventType.HEALTH_CHANGED, events.get(0).getType());
+        assertEquals(80, events.get(0).getValue());
+
+        assertEquals(ShipEventType.SHOT_COOLDOWN_CHANGED, events.get(1).getType());
+
+        assertEquals(ShipEventType.HEALTH_CHANGED, events.get(2).getType());
+        assertEquals(0, events.get(2).getValue());
+
+        assertEquals(ShipEventType.SHIP_DIED, events.get(3).getType());
+    }
+
+    @Test
+    void testRemoveObserver() {
+        List<ShipEvent> events = new ArrayList<>();
+        Observer<ShipEvent> observer = events::add;
+
+        ship.addObserver(observer);
+        ship.removeObserver(observer);
+
+        ship.setHealth(50);
+        assertTrue(events.isEmpty());
     }
 }

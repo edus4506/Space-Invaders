@@ -57,9 +57,7 @@ public abstract class AbstractLevelState<T extends EnemyLevelSpace> implements G
     public void restartLevel() {
         levelSpace.getShip().reset();
         levelSpace.getBullets().clear();
-        if (levelSpace instanceof EnemyLevelSpace enemySpace)
-            enemySpace.getEnemies().clear();
-
+        levelSpace.getEnemies().clear();
         wave = 0;
         direction = true;
         currentY = 10;
