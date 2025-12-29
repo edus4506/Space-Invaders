@@ -30,18 +30,19 @@ public class LevelBossSpace extends AbstractLevelSpace {
             EnemyType.SHOOTER
     };
 
+    private final int[] enemyCount = ENEMY_COUNT;
 
     public LevelBossSpace(int width, int height){
         super(width, height, width / 2, height - 7, SHIP_LIVES);
-        ship.setDefaultShotCooldown(SHOT_COOLDOWN);
         ship.setShotCooldown(SHOT_COOLDOWN);
+        ship.setDefaultShotCooldown(SHOT_COOLDOWN);
     }
 
     @Override
     public EnemyType[] getLineTypes() { return lineTypes; }
 
     @Override
-    public int getEnemyCount(int lineIndex) { return ENEMY_COUNT[lineIndex]; }
+    public int getEnemyCount(int lineIndex) { return enemyCount[lineIndex]; }
 
     @Override
     public void createEnemyLine(int linesAdded){
@@ -51,7 +52,7 @@ public class LevelBossSpace extends AbstractLevelSpace {
 
         EnemyType type = lineTypes[linesAdded];
 
-        for (int i = 0; i < ENEMY_COUNT[linesAdded]; i++) {
+        for (int i = 0; i < enemyCount[linesAdded]; i++) {
             if (linesAdded == 0) enemies.add(EnemyFactory.createEnemy(type, startX + i * ENEMY_SPACING + TANK_X_OFFSET, TANK_LINE_Y, ENEMY_MOVE_DELAY));
 
             else if (linesAdded == 1) enemies.add(EnemyFactory.createEnemy(type, startX + i * ENEMY_SPACING + (enemies.size()-1) * BOSS_X_OFFSET_PER_EXISTING_ENEMY, BOSS_LINE_Y, ENEMY_MOVE_DELAY));

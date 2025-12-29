@@ -4,7 +4,7 @@ import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.EnemyShootingS
 import com.t04g06.spaceinvaders.controller.strategy.enemyshooting.NoShooting;
 import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 
-public abstract class Enemy {
+public abstract class Enemy implements Collidable{
 
     private Position position;
     private long lastMove = 0;

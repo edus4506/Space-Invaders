@@ -10,7 +10,7 @@ import com.t04g06.spaceinvaders.model.observer.Subject;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Ship implements Subject<ShipEvent> {
+public class Ship implements Subject<ShipEvent>, Collidable {
 
     private Position position;
     private final Position initialPosition;
