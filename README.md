@@ -1,4 +1,4 @@
--# LDTS_T04_G06 - SPACE INVADERS
+# LDTS_T04_G06 - SPACE INVADERS
 
 ## Game Description
 
@@ -20,15 +20,53 @@ For a more detailed version of this description, see [this file](./docs/README.m
 
 ### Gameplay
 
-![Gameplay](docs/Images/Screenshots/Gameplay.png)
+![Gameplay](docs/Images/Screenshots/Level1.png)
 
-**Fig 2. Gameplay**
+**Fig 2. Gameplay - Level 1**
+
+![Gameplay](docs/Images/Screenshots/Level2.png)
+
+**Fig 3. Gameplay - Level 2**
+
+![Gameplay](docs/Images/Screenshots/Level3.png)
+
+**Fig 4. Gameplay - Level 3**
+
+![Gameplay](docs/Images/Screenshots/BossLevel.png)
+
+**Fig 5. Gameplay - Boss Level**
+
+### Upgrades
+
+![PauseScreen](docs/Images/Screenshots/UpgradeScreen.png)
+
+**Fig 6. Upgrade Menu**
 
 ### Pause Screen
 
 ![PauseScreen](docs/Images/Screenshots/PauseScreen.png)
 
-**Fig 3. PauseScreen**
+**Fig 7. Pause Menu**
+
+### Instructions
+
+![Instructions](docs/Images/Screenshots/Instructions.png)
+
+**Fig 8. Instructions Menu**
+
+### Game Win
+
+![GameWin](docs/Images/Screenshots/GameWin.png)
+
+**Fig 9. Game Win Screen**
+
+### Game Over
+
+![PauseScreen](docs/Images/Screenshots/GameOver.png)
+
+**Fig 10. Game Over Screen**
+
+
 
 --- 
 
