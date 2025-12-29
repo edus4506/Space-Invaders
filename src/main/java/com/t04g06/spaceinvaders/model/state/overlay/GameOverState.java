@@ -11,14 +11,12 @@ import com.t04g06.spaceinvaders.factory.GameStateFactory;
 import com.t04g06.spaceinvaders.model.state.GameState;
 import com.t04g06.spaceinvaders.view.ScreenView;
 import com.t04g06.spaceinvaders.model.state.StateType;
-import com.t04g06.spaceinvaders.view.ScreenViewLevel;
 
 public class GameOverState implements GameState {
 
     private final Game game;
     private final ScreenView gameOverScreen;
     private final InputHandler input;
-    private ScoreManager scoreManager;
 
     public GameOverState(Game game, ScreenView gameOverScreen, ScoreManager scoreManager) {
         this.game = game;

@@ -18,7 +18,6 @@ public class PauseState implements GameState {
     private final Game game;
     private ScreenView pauseScreen;
     private InputHandler input;
-    private ScoreManager scoreManager;
 
     public PauseState(Game game, ScreenView pauseScreen, ScoreManager scoreManager){
         this.game = game;
