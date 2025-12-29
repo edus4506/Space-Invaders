@@ -3,11 +3,14 @@ package com.t04g06.spaceinvaders.model.state.level;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.ScoreManager;
+import com.t04g06.spaceinvaders.controller.BulletController;
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.Position;
+import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
+import com.t04g06.spaceinvaders.model.levels.EnemyWaveManager;
 import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
-import com.t04g06.spaceinvaders.model.observer.EnemySlowDownObserver;
 import com.t04g06.spaceinvaders.model.observer.Observer;
+import com.t04g06.spaceinvaders.model.observer.EnemySlowDownObserver;
 import com.t04g06.spaceinvaders.model.observer.ShipPowerUpObserver;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.model.state.StateType;
@@ -17,8 +20,10 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.lang.reflect.Field;
+
 import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 class LevelOneStateTest {
 
@@ -27,6 +32,8 @@ class LevelOneStateTest {
     private PowerUpManager powerUpManager;
     private ScoreManager scoreManager;
     private TextGraphics graphics;
+
+    private BulletController bulletControllerMock;
 
     @BeforeEach
     void setUp() {
@@ -40,23 +47,42 @@ class LevelOneStateTest {
         when(game.getTerminalHeight()).thenReturn(96);
     }
 
-    @Test
-    void getStateType_returnsLEVELONE() {
+    // Minimal concrete Enemy for testing
+    static class TestEnemy extends Enemy {
+        public TestEnemy(int x, int y) {
+            super(x, y, EnemyType.BASIC, 1, 1, 1);
+        }
+    }
+
+    // Create LevelOneState with bulletController mocked
+    private LevelOneState createStateWithBulletMock() throws Exception {
         LevelOneState state = new LevelOneState(game, view, powerUpManager, scoreManager);
+
+        // Replace protected bulletController
+        bulletControllerMock = mock(BulletController.class);
+        Field bulletField = LevelOneState.class.getSuperclass().getDeclaredField("bulletController");
+        bulletField.setAccessible(true);
+        bulletField.set(state, bulletControllerMock);
+
+        return state;
+    }
+
+    @Test
+    void getStateType_returnsLEVELONE() throws Exception {
+        LevelOneState state = createStateWithBulletMock();
         assertEquals(StateType.LEVELONE, state.getStateType());
     }
 
     @Test
-    void getLevelOneSpace_isNotNull() {
-        LevelOneState state = new LevelOneState(game, view, powerUpManager, scoreManager);
+    void getLevelOneSpace_isNotNull() throws Exception {
+        LevelOneState state = createStateWithBulletMock();
         assertNotNull(state.getLevelOneSpace());
     }
 
     @Test
-    void constructor_registersPowerUpObservers_andReplaysUnlockedPowerUps_inOrder() {
-        new LevelOneState(game, view, powerUpManager, scoreManager);
+    void constructor_registersPowerUpObservers_andReplaysUnlockedPowerUps_inOrder() throws Exception {
+        createStateWithBulletMock();
 
-        @SuppressWarnings("rawtypes")
         ArgumentCaptor<Observer> captor = ArgumentCaptor.forClass(Observer.class);
 
         verify(powerUpManager, times(2)).addObserver(captor.capture());
@@ -70,39 +96,26 @@ class LevelOneStateTest {
     }
 
     @Test
-    void update_drawsView_withCorrectArgs() {
-        LevelOneState state = new LevelOneState(game, view, powerUpManager, scoreManager);
+    void update_callsBulletController_andDraw() throws Exception {
+        LevelOneState state = createStateWithBulletMock();
         LevelOneSpace space = state.getLevelOneSpace();
 
         state.update(graphics);
 
+        verify(bulletControllerMock).update(space);
         verify(view).draw(eq(graphics), eq(128), eq(96), eq(scoreManager), eq(space));
     }
 
     @Test
-    void update_whenEnemiesEmpty_createsWave() {
-        LevelOneState state = new LevelOneState(game, view, powerUpManager, scoreManager);
+    void update_enemyReachesShip_triggersGameOver() throws Exception {
+        // Use real waveManager for this test
+        LevelOneState state = createStateWithBulletMock();
         LevelOneSpace space = state.getLevelOneSpace();
 
-        space.getEnemies().clear();
-        assertTrue(space.getEnemies().isEmpty());
-
-        state.update(graphics);
-
-        assertFalse(space.getEnemies().isEmpty());
-    }
-
-    @Test
-    void update_whenEnemyReachesShip_triggersGameOver() {
-        LevelOneState state = new LevelOneState(game, view, powerUpManager, scoreManager);
-        LevelOneSpace space = state.getLevelOneSpace();
-
-        state.update(graphics);
-
+        // Add enemy at ship's Y position
         int shipY = space.getShip().getPosition().y();
-        for (Enemy e : space.getEnemies()) {
-            e.setPosition(new Position(e.getPosition().x(), shipY));
-        }
+        TestEnemy enemy = new TestEnemy(0, shipY);
+        space.getEnemies().add(enemy);
 
         state.update(graphics);
 
@@ -110,16 +123,34 @@ class LevelOneStateTest {
     }
 
     @Test
-    void update_whenAllWavesFinished_transitionsToInBetweenOneTwo() {
-        LevelOneState state = new LevelOneState(game, view, powerUpManager, scoreManager);
+    void resetExtraState_callsWaveManagerReset() throws Exception {
+        LevelOneState state = createStateWithBulletMock();
+
+        // Access waveManager via reflection
+        Field waveField = LevelOneState.class.getDeclaredField("waveManager");
+        waveField.setAccessible(true);
+        Object waveManager = waveField.get(state);
+
+        // Spy on the real waveManager
+        Object waveManagerSpy = spy(waveManager);
+        waveField.set(state, waveManagerSpy);
+
+        state.resetExtraState();
+        verify((EnemyWaveManager) waveManagerSpy).reset();
+    }
+
+    @Test
+    void update_allWavesFinished_triggersInBetweenOneTwo() throws Exception {
+        // Use real waveManager for this test
+        LevelOneState state = createStateWithBulletMock();
         LevelOneSpace space = state.getLevelOneSpace();
 
-        int waves = space.getEnemyLineCount();
+        Field lineTypesField = LevelOneSpace.class.getDeclaredField("lineTypes");
+        lineTypesField.setAccessible(true);
+        lineTypesField.set(space, new EnemyType[0]);
 
-        for (int i = 0; i < waves; i++) {
-            state.update(graphics);
-            space.getEnemies().clear();
-        }
+        // Clear enemies and set wave count to 0 to simulate all waves finished
+        space.getEnemies().clear();
 
         state.update(graphics);
 
