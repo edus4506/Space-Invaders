@@ -49,18 +49,15 @@ class LevelThreeStateTest {
         when(game.getTerminalHeight()).thenReturn(96);
     }
 
-    // Minimal concrete Enemy for testing
     static class TestEnemy extends Enemy {
         public TestEnemy(int x, int y) {
             super(x, y, EnemyType.BASIC, 1, 1, 1);
         }
     }
 
-    // Create LevelOneState with bulletController mocked
     private LevelThreeState createStateWithBulletMock() throws Exception {
         LevelThreeState state = new LevelThreeState(game, view, powerUpManager, scoreManager);
 
-        // Replace protected bulletController
         bulletControllerMock = mock(BulletController.class);
         Field bulletField = LevelThreeState.class.getSuperclass().getDeclaredField("bulletController");
         bulletField.setAccessible(true);
@@ -110,11 +107,9 @@ class LevelThreeStateTest {
 
     @Test
     void update_enemyReachesShip_triggersGameOver() throws Exception {
-        // Use real waveManager for this test
         LevelThreeState state = createStateWithBulletMock();
         LevelThreeSpace space = state.getLevelThreeSpace();
 
-        // Add enemy at ship's Y position
         int shipY = space.getShip().getPosition().y();
         TestEnemy enemy = new TestEnemy(0, shipY);
         space.getEnemies().add(enemy);
@@ -128,12 +123,10 @@ class LevelThreeStateTest {
     void resetExtraState_callsWaveManagerReset() throws Exception {
         LevelThreeState state = createStateWithBulletMock();
 
-        // Access waveManager via reflection
         Field waveField = LevelThreeState.class.getDeclaredField("waveManager");
         waveField.setAccessible(true);
         Object waveManager = waveField.get(state);
 
-        // Spy on the real waveManager
         Object waveManagerSpy = spy(waveManager);
         waveField.set(state, waveManagerSpy);
 
@@ -143,7 +136,6 @@ class LevelThreeStateTest {
 
     @Test
     void update_allWavesFinished_triggersInBetweenOneTwo() throws Exception {
-        // Use real waveManager for this test
         LevelThreeState state = createStateWithBulletMock();
         LevelThreeSpace space = state.getLevelThreeSpace();
 
@@ -151,7 +143,6 @@ class LevelThreeStateTest {
         lineTypesField.setAccessible(true);
         lineTypesField.set(space, new EnemyType[0]);
 
-        // Clear enemies and set wave count to 0 to simulate all waves finished
         space.getEnemies().clear();
 
         state.update(graphics);
