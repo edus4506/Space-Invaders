@@ -1,11 +1,11 @@
 package com.t04g06.spaceinvaders.model.levels;
 
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.levels.line.ClassicLineCreator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
 
 class ClassicLineCreatorTest {
 

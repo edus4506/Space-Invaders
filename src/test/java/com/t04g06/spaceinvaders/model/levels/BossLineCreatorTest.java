@@ -1,6 +1,8 @@
 package com.t04g06.spaceinvaders.model.levels;
 
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.levels.line.BossLineCreator;
+import com.t04g06.spaceinvaders.model.levels.space.LevelBossSpace;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

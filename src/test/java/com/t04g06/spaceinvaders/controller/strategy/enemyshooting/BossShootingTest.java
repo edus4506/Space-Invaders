@@ -67,7 +67,7 @@ class BossShootingTest {
         Bullet b = bullets.getFirst();
         assertTrue(b.isFromEnemy());
         assertEquals(1, b.getSpeed());
-        assertEquals(enemy.getPosition().x() + 3, b.getPosition().x());
+        assertEquals(enemy.getPosition().x() + 6, b.getPosition().x());
         assertEquals(enemy.getPosition().y() + 4, b.getPosition().y());
         assertEquals(now, enemy.getLastShotTime());
 

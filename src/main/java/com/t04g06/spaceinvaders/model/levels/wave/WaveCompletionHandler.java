@@ -1,4 +1,4 @@
-package com.t04g06.spaceinvaders.model.levels;
+package com.t04g06.spaceinvaders.model.levels.wave;
 
 import com.t04g06.spaceinvaders.Game;
 

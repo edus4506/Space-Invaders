@@ -2,9 +2,11 @@ package com.t04g06.spaceinvaders.model.levels;
 
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.controller.EnemyLineController;
-import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.levels.line.EnemyLineCreator;
+import com.t04g06.spaceinvaders.model.levels.wave.EnemyWaveManager;
+import com.t04g06.spaceinvaders.model.levels.wave.WaveCompletionHandler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

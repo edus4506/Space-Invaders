@@ -3,7 +3,7 @@ package com.t04g06.spaceinvaders.view.level;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.enemytypes.BossEnemy;
-import com.t04g06.spaceinvaders.model.levels.LevelBossSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelBossSpace;
 import com.t04g06.spaceinvaders.utils.ImageCreator;
 import com.t04g06.spaceinvaders.view.ScreenViewAbstractLevel;
 

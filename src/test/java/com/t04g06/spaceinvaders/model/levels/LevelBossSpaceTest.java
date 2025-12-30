@@ -5,6 +5,7 @@ import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.enemytypes.BossEnemy;
 import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
+import com.t04g06.spaceinvaders.model.levels.space.LevelBossSpace;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

@@ -4,7 +4,7 @@ import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.enemytypes.BasicEnemy;
 import com.t04g06.spaceinvaders.model.enemytypes.BossEnemy;
-import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelOneSpace;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

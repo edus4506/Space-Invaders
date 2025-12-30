@@ -20,7 +20,7 @@ public class BossShooting implements EnemyShootingStrategy{
         int numb =  rng.nextInt(250);
         if (numb >= chance)return;
 
-        int x = enemy.getPosition().x() + 3;
+        int x = enemy.getPosition().x() + 6;
         int y = enemy.getPosition().y() + 4;
 
         Bullet bullet = new Bullet(x, y, true);

@@ -5,7 +5,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t04g06.spaceinvaders.ScoreManager;
 import com.t04g06.spaceinvaders.model.*;
 import com.t04g06.spaceinvaders.model.enemytypes.BossEnemy;
-import com.t04g06.spaceinvaders.model.levels.LevelBossSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelBossSpace;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;

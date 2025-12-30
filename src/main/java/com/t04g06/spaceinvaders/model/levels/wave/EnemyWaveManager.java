@@ -1,9 +1,10 @@
-package com.t04g06.spaceinvaders.model.levels;
+package com.t04g06.spaceinvaders.model.levels.wave;
 
 import com.t04g06.spaceinvaders.Game;
 import com.t04g06.spaceinvaders.controller.EnemyLineController;
 import com.t04g06.spaceinvaders.factory.CommandFactory;
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.levels.line.EnemyLineCreator;
 
 public class EnemyWaveManager {
 

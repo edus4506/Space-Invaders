@@ -1,7 +1,7 @@
 # LDTS_T04_G06 - SPACE INVADERS
 
 ## Game Description
-Space Invaders is a modern, modular reimagining of the classic arcade game, built using the Lanterna library to provide a text-based GUI. The game delivers smooth and responsive gameplay, allowing the player to navigate the ship in four directions and shoot at approaching enemies.
+Space Invaders is a modern, modular reimagining of the classic arcade game, built using the Lanterna library to provide a text-based GUI. The game delivers smooth and responsive gameplay, allowing the player to navigate the ship left and right and shoot at approaching enemies.
 
 Enemies move automatically with predictable patterns, creating strategic challenges, while the game features clearly separated screens for Menu, Gameplay, and Pause to ensure a clean and organized user experience.
 

@@ -1,7 +1,7 @@
 package com.t04g06.spaceinvaders.factory;
 
 import com.t04g06.spaceinvaders.model.Ship;
-import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelOneSpace;
 import com.t04g06.spaceinvaders.model.powerups.*;
 import org.junit.jupiter.api.Test;
 

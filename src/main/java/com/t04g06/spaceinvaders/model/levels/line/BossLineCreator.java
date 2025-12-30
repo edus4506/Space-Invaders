@@ -1,6 +1,7 @@
-package com.t04g06.spaceinvaders.model.levels;
+package com.t04g06.spaceinvaders.model.levels.line;
 
 import com.t04g06.spaceinvaders.model.EnemyLevelSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelBossSpace;
 
 public class BossLineCreator implements EnemyLineCreator {
 

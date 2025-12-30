@@ -4,6 +4,7 @@ import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Enemy;
 import com.t04g06.spaceinvaders.model.Position;
 import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
+import com.t04g06.spaceinvaders.model.levels.space.LevelThreeSpace;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -38,6 +39,7 @@ public class LevelThreeSpaceTest {
                 new EnemyType[]{
                         EnemyType.TANK,
                         EnemyType.SHOOTER,
+                        EnemyType.SHOOTER,
                         EnemyType.TANK,
                         EnemyType.SHOOTER
                 },
@@ -48,7 +50,8 @@ public class LevelThreeSpaceTest {
         assertEquals(7, level.getEnemyCount(1));
         assertEquals(7, level.getEnemyCount(2));
         assertEquals(7, level.getEnemyCount(3));
-        assertEquals(4, level.getEnemyLineCount());
+        assertEquals(7, level.getEnemyCount(4));
+        assertEquals(5, level.getEnemyLineCount());
     }
 
     @Test
@@ -94,8 +97,9 @@ public class LevelThreeSpaceTest {
         level.createEnemyLine(1);
         level.createEnemyLine(2);
         level.createEnemyLine(3);
+        level.createEnemyLine(4);
 
-        assertEquals(28, level.getEnemies().size());
+        assertEquals(35, level.getEnemies().size());
     }
 
     @Test
@@ -106,6 +110,7 @@ public class LevelThreeSpaceTest {
         level.createEnemyLine(1);
         level.createEnemyLine(2);
         level.createEnemyLine(3);
+        level.createEnemyLine(4);
 
         List<Enemy> enemies = level.getEnemies();
 
@@ -116,9 +121,12 @@ public class LevelThreeSpaceTest {
             assertEquals(EnemyType.SHOOTER, enemies.get(i).getType());
 
         for (int i = 14; i < 21; i++)
-            assertEquals(EnemyType.TANK, enemies.get(i).getType());
+            assertEquals(EnemyType.SHOOTER, enemies.get(i).getType());
 
         for (int i = 21; i < 28; i++)
+            assertEquals(EnemyType.TANK, enemies.get(i).getType());
+
+        for (int i = 28; i < 35; i++)
             assertEquals(EnemyType.SHOOTER, enemies.get(i).getType());
     }
 

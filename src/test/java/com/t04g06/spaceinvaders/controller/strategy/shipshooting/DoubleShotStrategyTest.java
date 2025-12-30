@@ -2,7 +2,7 @@ package com.t04g06.spaceinvaders.controller.strategy.shipshooting;
 
 import com.t04g06.spaceinvaders.model.Bullet;
 import com.t04g06.spaceinvaders.model.Ship;
-import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelOneSpace;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

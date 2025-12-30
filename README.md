@@ -2,7 +2,7 @@
 
 ## Game Description
 
-Space Invaders is a modern text-based reimagining of the classic arcade game, developed using the Lanterna library. The player controls a ship that can move in four directions and shoot bullets to destroy approaching enemies. The game features modular screens for Menu, Gameplay, and Pause to ensure clear separation of concerns.
+Space Invaders is a modern text-based reimagining of the classic arcade game, developed using the Lanterna library. The player controls a ship that can move left and right and shoot bullets to destroy approaching enemies. The game features modular screens for Menu, Gameplay, and Pause to ensure clear separation of concerns.
 
 This project was developed by David Gomes, Eduardo Santos, and Tiago Ribeiro for LDTS.
 

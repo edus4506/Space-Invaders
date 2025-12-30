@@ -1,4 +1,4 @@
-package com.t04g06.spaceinvaders.model.levels;
+package com.t04g06.spaceinvaders.model.levels.space;
 
 import com.t04g06.spaceinvaders.model.enemytypes.EnemyType;
 import com.t04g06.spaceinvaders.factory.EnemyFactory;

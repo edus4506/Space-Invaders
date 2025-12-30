@@ -1,10 +1,10 @@
 package com.t04g06.spaceinvaders.factory;
 
 import com.t04g06.spaceinvaders.ScoreManager;
-import com.t04g06.spaceinvaders.model.levels.LevelBossSpace;
-import com.t04g06.spaceinvaders.model.levels.LevelOneSpace;
-import com.t04g06.spaceinvaders.model.levels.LevelThreeSpace;
-import com.t04g06.spaceinvaders.model.levels.LevelTwoSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelBossSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelOneSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelThreeSpace;
+import com.t04g06.spaceinvaders.model.levels.space.LevelTwoSpace;
 import com.t04g06.spaceinvaders.model.powerups.PowerUpManager;
 import com.t04g06.spaceinvaders.model.state.GameState;
 import com.t04g06.spaceinvaders.model.state.StateType;
